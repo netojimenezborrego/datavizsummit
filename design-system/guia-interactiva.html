@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía interactiva del Design System DVF</title>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef1f5; --text:#1b2330; --muted:#5a6678;
+  --border:#d8dee7; --accent:#1f5fbf; --accent-text:#ffffff; --ok:#12794a; --ok-bg:#e3f4ec;
+  --warn:#9a5b00; --warn-bg:#fdf0d9; --bad:#b3261e; --bad-bg:#fbe4e1; --code-bg:#0f1722; --code-text:#e6edf6;
+  --radius:12px; --shadow:0 1px 2px rgba(15,23,34,.06),0 4px 14px rgba(15,23,34,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e131b; --surface:#161d28; --surface2:#1d2634; --text:#e7ecf3; --muted:#9aa8bb;
+    --border:#2a3547; --accent:#6aa3ff; --accent-text:#0e131b; --ok:#5fd39b; --ok-bg:#12301f;
+    --warn:#f0b758; --warn-bg:#35280f; --bad:#ff8a80; --bad-bg:#3a1a17; --code-bg:#0a0e14; --code-text:#e6edf6;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 80px}
+header.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px}
+.hero p{margin:0;color:var(--muted);max-width:68ch}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--surface2);border:1px solid var(--border);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+
+/* settings bar */
+.settings{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border)}
+.settings .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.field input,.field select{width:100%;padding:8px 10px;font:inherit;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.field input:focus,.field select:focus,button:focus-visible,summary:focus-visible,.tab:focus-visible,.node:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+@media(max-width:760px){.settings .row{grid-template-columns:1fr 1fr}.settings{position:static}}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 16px;border-bottom:1px solid var(--border)}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--text)}
+.panel[hidden]{display:none}
+
+/* progress */
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--border)}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.progress span{font-size:13px;color:var(--muted);min-width:96px;text-align:right}
+
+/* step cards */
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 14px;padding:18px 18px 16px}
+.step.done{border-color:var(--ok)}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+.step.done .num{background:var(--ok);color:#fff}
+.step h3{margin:0 0 2px;font-size:18px}
+.step .lead{margin:0;color:var(--muted)}
+.check{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.check input{width:20px;height:20px;accent-color:var(--ok)}
+.body{margin:12px 0 0 48px}
+@media(max-width:560px){.body{margin-left:0}.check{margin-left:0}.step-head{flex-wrap:wrap}}
+
+/* code */
+.code{position:relative;background:var(--code-bg);color:var(--code-text);border-radius:10px;margin:10px 0;overflow:hidden}
+.code pre{margin:0;padding:12px 76px 12px 14px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.code .lbl{display:block;padding:6px 14px 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8da0b8}
+.copy{position:absolute;top:8px;right:8px;appearance:none;border:1px solid #33425a;background:#1a2535;color:#dbe6f5;font:inherit;font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer}
+.copy:hover{background:#243349}
+.copy.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* callouts */
+.note{display:flex;gap:10px;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.note b{white-space:nowrap}
+.note.expect{background:var(--ok-bg);color:var(--text);border:1px solid var(--ok)}
+.note.warn{background:var(--warn-bg);border:1px solid var(--warn)}
+.note.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.note.info{background:var(--surface2);border:1px solid var(--border)}
+code.i{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);padding:1px 6px;border-radius:5px;border:1px solid var(--border)}
+
+/* color lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+@media(max-width:700px){.lab{grid-template-columns:1fr}}
+.pick{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:0 0 10px}
+.pick input[type=color]{width:46px;height:36px;padding:0;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer}
+.pick input[type=text]{width:100px;padding:7px 8px;font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;text-transform:uppercase}
+.pick .nm{font-weight:600;font-size:14px}
+.pick .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.chip.no{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.preview{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;color:#1b2330}
+.pv-top{padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.pv-body{padding:14px;display:grid;gap:12px}
+.pv-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-kpi{border:1px solid #d8dee7;border-radius:10px;padding:10px}
+.pv-kpi small{display:block;color:#5a6678;font-size:12px}
+.pv-kpi b{font-size:24px}
+.pv-bars{display:flex;align-items:flex-end;gap:6px;height:70px}
+.pv-bars i{flex:1;border-radius:4px 4px 0 0}
+.pv-btn{display:inline-block;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}
+.pv-link{font-size:14px;font-weight:600;text-decoration:underline}
+.pv-flag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
+.pipe .col{display:grid;gap:8px}
+.pipe .arrow{font-size:26px;color:var(--muted);text-align:center}
+@media(max-width:700px){.pipe{grid-template-columns:1fr}.pipe .arrow{transform:rotate(90deg)}}
+.node{appearance:none;text-align:left;width:100%;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;display:block}
+.node b{display:block;font-size:14px}
+.node span{font-size:12.5px;color:var(--muted)}
+.node:hover{border-color:var(--accent)}
+.node[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2)}
+.node.src{border-style:dashed}
+#nodeInfo{min-height:52px}
+
+/* two routes table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:0 0 8px;padding:0}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .inner{padding:0 14px 12px}
+h2{font-size:22px;margin:30px 0 10px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.rule b{display:block;margin-bottom:4px}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="pill">Design System DVF</span>
+  <h1>Cambiar un color y que llegue a todos los reportes</h1>
+  <p>Guía paso a paso, sin necesidad de leer el README. Escribe tu cliente y tu sistema operativo arriba y todos los comandos se adaptan solos.</p>
+</header>
+
+<section class="settings" aria-label="Ajustes de la guía">
+  <div class="row">
+    <div class="field"><label for="slug">Cliente (nombre del YAML)</label><input id="slug" value="acme" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="dir">Carpeta del generador</label><input id="dir" value="design-system" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="reports">Carpeta de los reportes</label><input id="reports" value="../reports/good" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="os">Sistema</label>
+      <select id="os"><option value="win">Windows</option><option value="unix">macOS / Linux</option></select></div>
+  </div>
+  <p class="hint">Todos los comandos se ejecutan desde la carpeta del generador. Python 3.11 o superior y <code class="i">pip install -r requirements.txt</code> (una sola vez).</p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Qué quieres hacer">
+  <button class="tab" role="tab" id="t-color" aria-controls="p-color" aria-selected="true">Cambiar un color</button>
+  <button class="tab" role="tab" id="t-clean" aria-controls="p-clean" aria-selected="false">Limpiar reportes existentes</button>
+  <button class="tab" role="tab" id="t-new" aria-controls="p-new" aria-selected="false">Dar de alta un cliente</button>
+  <button class="tab" role="tab" id="t-fail" aria-controls="p-fail" aria-selected="false">Si algo falla</button>
+</div>
+
+<!-- ============ CAMBIAR UN COLOR ============ -->
+<section class="panel" id="p-color" role="tabpanel" aria-labelledby="t-color">
+  <div class="progress"><div class="bar"><i data-bar="color"></i></div><span data-count="color">0 de 5</span></div>
+
+  <article class="step" data-flow="color" data-id="c1">
+    <div class="step-head"><div class="num">1</div>
+      <div><h3>Elige el color nuevo en el YAML</h3><p class="lead">Solo se toca el archivo del cliente, y solo los tres colores de marca.</p></div>
+      <label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <p>Abre <code class="i" data-t="clients/{slug}.yaml"></code> y cambia uno de estos valores. Prueba aquí cómo se vería y si el contraste cumple antes de tocar el archivo:</p>
+      <div class="lab">
+        <div>
+          <div class="pick"><input type="color" id="cp" value="#1f3a5f" aria-label="Color primario"><div class="nm">primary<small>El color corporativo. Títulos y superficies de marca.</small></div><input type="text" id="tp" value="#1F3A5F" maxlength="7" aria-label="Primario en hexadecimal"></div>
+          <div class="pick"><input type="color" id="ca" value="#2e86ab" aria-label="Color accent"><div class="nm">accent<small>Interactivo: selección, enlaces, énfasis.</small></div><input type="text" id="ta" value="#2E86AB" maxlength="7" aria-label="Accent en hexadecimal"></div>
+          <div class="pick"><input type="color" id="ch" value="#f18f01" aria-label="Color highlight"><div class="nm">highlight<small>Acento brillante, de uso escaso.</small></div><input type="text" id="th" value="#F18F01" maxlength="7" aria-label="Highlight en hexadecimal"></div>
+          <div id="contrast" aria-live="polite"></div>
+          <p class="hint">Vista orientativa. El build real no solo comprueba: ajusta la luminosidad de lo derivado hasta cumplir el contraste AA.</p>
+        </div>
+        <div class="preview" id="pv" aria-label="Vista previa de un reporte">
+          <div class="pv-top" id="pvTop"><span>Resumen de siniestros</span><span class="pv-flag" id="pvFlag" style="margin:0"></span></div>
+          <div class="pv-body">
+            <div class="pv-kpis"><div class="pv-kpi"><small>Siniestros</small><b id="pvK1">50.000</b></div><div class="pv-kpi"><small>Pagado</small><b id="pvK2">68 %</b></div></div>
+            <div class="pv-bars" id="pvBars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pv-btn" id="pvBtn">Filtrar</span>
+            <span class="pv-link" id="pvLink">Ver detalle</span>
+          </div>
+        </div>
+      </div>
+      <div class="code"><span class="lbl">Pega esto en el YAML</span><pre id="yamlOut"></pre><button class="copy" data-copy-id="yamlOut">Copiar</button></div>
+      <div class="note warn"><b>Ojo</b><span>Edita el YAML, <em>no</em> los archivos de <code class="i">out/</code>. Todo lo que hay ahí se regenera en cada build.</span></div>
+    </div>
+  </article>
+
+  <article class="step" data-flow="color" data-id="c2">
+    <div class="step-head"><div class="num">2</div>
+      <div><h3>Genera todo con un comando</h3><p class="lead">Un solo build produce el tema, el Excel, las medidas y la documentación.</p></div>
+      <label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <div class="code"><span class="lbl">Terminal</span><pre data-t="cd {dir}&#10;python build.py --client {slug}"></pre><button class="copy">Copiar</button></div>
+      <div class="note expect"><b>Deberías ver</b><span>El resumen del validador y, al final, <code class="i">RESULT: PASSED</code>.</span></div>
+    </div>
+  </article>
+
+  <article class="step" data-flow="color" data-id="c3">
+    <div class="step-head"><div class="num">3</div>
+      <div><h3>Revisa el resultado</h3><p class="lead">El log dice si el color nuevo es accesible. Si no, hay que ajustarlo.</p></div>
+      <label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <p>Abre <code class="i" data-t="out/{slug}/validation.log"></code> y comprueba que termina así:</p>
+      <div class="code"><span class="lbl">validation.log</span><pre>[5] TEXT CONTRAST - 0 below 4.5:1
+    OK: no text below AA
+...
+RESULT: PASSED</pre></div>
+      <div class="note bad"><b>Si dice FINDINGS</b><span>Algún color no alcanza el contraste. El log indica cuál. Vuelve al paso 1, ajusta el color y repite el build. Los archivos se escriben igualmente, para que puedas leer el log, pero <strong>no los uses</strong> hasta que pase.</span></div>
+      <p>Para verlo en grande, abre <code class="i" data-t="out/{slug}/design-system.html"></code> en el navegador: es la paleta completa, el documento que se enseña al cliente.</p>
+    </div>
+  </article>
+
+  <article class="step" data-flow="color" data-id="c4">
+    <div class="step-head"><div class="num">4</div>
+      <div><h3>Sube el Excel al Lakehouse y actualiza el modelo</h3><p class="lead">Esta es la vía que cambia lo enlazado por <em>fx</em>, sin republicar el reporte.</p></div>
+      <label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <ol>
+        <li>En el workspace de Fabric, abre el Lakehouse del cliente.</li>
+        <li>Ve a <strong>Files</strong> y pulsa <strong>Upload → Upload files</strong>.</li>
+        <li>Elige <code class="i" data-t="out/{slug}/Tokens.xlsx"></code> y acepta sobrescribir el existente.</li>
+        <li>Vuelve al workspace y en el modelo semántico pulsa <strong>Actualizar ahora</strong>.</li>
+      </ol>
+      <div class="note expect"><b>Deberías ver</b><span>Los elementos del reporte con color enlazado por <em>fx</em> (<em>Valor de campo</em>) cambian al terminar la actualización.</span></div>
+      <div class="note info"><b>Con SharePoint</b><span>Si el cliente guarda el Excel en SharePoint en lugar de un Lakehouse, el paso es el mismo: reemplazar el archivo y actualizar el modelo.</span></div>
+    </div>
+  </article>
+
+  <article class="step" data-flow="color" data-id="c5">
+    <div class="step-head"><div class="num">5</div>
+      <div><h3>Reparte el tema a los reportes y publícalos</h3><p class="lead">Esta segunda vía cambia todo lo demás: series, textos y valores por defecto.</p></div>
+      <label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <div class="code"><span class="lbl">Terminal</span><pre data-t="python build.py --client {slug} --apply {reports}"></pre><button class="copy">Copiar</button></div>
+      <p>Después sube los cambios al repositorio y sincroniza el workspace (<strong>Update</strong>) o publica desde Power BI Desktop.</p>
+      <div class="note info"><b>Cómo funciona</b><span><code class="i">--apply</code> busca todas las carpetas <code class="i">*.Report</code> bajo la ruta. Si un reporte ya tiene un tema propio, lo reemplaza; si no, lo copia y lo registra. Nunca toca los visuales, y no hace nada si la validación tiene errores.</span></div>
+    </div>
+  </article>
+
+  <h2>Dos vías, dos momentos</h2>
+  <p>Un color llega al reporte por dos caminos. Los dos salen del mismo build, así que siempre coinciden si los actualizas juntos.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Vía</th><th>Qué cubre</th><th>Cuándo se ve el cambio</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Excel</strong> en el Lakehouse</td><td>Lo enlazado por <em>fx</em></td><td>Al actualizar el modelo</td></tr>
+      <tr><td><strong>Tema</strong> (<code class="i">Main_Theme.json</code>)</td><td>Todo lo demás: series, textos, valores por defecto</td><td>Al publicar el reporte</td></tr>
+    </tbody></table></div>
+  <div class="note warn"><b>Importante</b><span>Si actualizas solo una de las dos, el reporte queda con colores distintos según el elemento. Es el error más común: haz siempre los pasos 4 y 5.</span></div>
+</section>
+
+<!-- ============ LIMPIAR ============ -->
+<section class="panel" id="p-clean" role="tabpanel" aria-labelledby="t-clean" hidden>
+  <div class="progress"><div class="bar"><i data-bar="clean"></i></div><span data-count="clean">0 de 6</span></div>
+  <div class="note info"><b>Para qué sirve</b><span>Un tema solo decide lo que el visual no decide por sí mismo. Un reporte hecho a mano lleva colores y fuentes dentro de cada visual, y esos ganan. El limpiador los quita para que mande el tema.</span></div>
+  <div class="note warn"><b>Antes de empezar</b><span>Los reportes deben estar en formato <strong>PBIP</strong> (carpetas <code class="i">*.Report</code> y <code class="i">*.SemanticModel</code>). Trabaja en una rama de git: <code class="i">--write</code> modifica archivos.</span></div>
+
+  <article class="step" data-flow="clean" data-id="l1">
+    <div class="step-head"><div class="num">1</div><div><h3>Instala el tema en los reportes</h3><p class="lead">Antes de limpiar, el reporte debe tener el tema del cliente.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl">Terminal</span><pre data-t="python build.py --client {slug} --apply {reports}"></pre><button class="copy">Copiar</button></div></div>
+  </article>
+
+  <article class="step" data-flow="clean" data-id="l2">
+    <div class="step-head"><div class="num">2</div><div><h3>Simula la limpieza</h3><p class="lead">No escribe nada. Solo te dice qué quitaría.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl">Terminal</span><pre data-t="python clean.py --client {slug} --report {reports}"></pre><button class="copy">Copiar</button></div>
+    <div class="note expect"><b>Deberías ver</b><span>Un informe con las propiedades que se quitarían por tipo de visual y lo que quedará escrito a mano.</span></div></div>
+  </article>
+
+  <article class="step" data-flow="clean" data-id="l3">
+    <div class="step-head"><div class="num">3</div><div><h3>Lee el informe y decide qué conservar</h3><p class="lead">Si algo debe quedarse como está, díselo al limpiador.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <div class="code"><span class="lbl">Opciones útiles</span><pre>--keep-type slicer         # deja intacto un tipo de visual
+--keep-object background   # deja intacto un grupo de formato
+--series                   # quita también los colores puestos a una serie</pre></div>
+      <div class="tblwrap"><table><thead><tr><th>Tipo de visual</th><th>Qué hace el limpiador</th></tr></thead><tbody>
+        <tr><td>Datos (slicers, tarjetas, tablas, gráficos)</td><td>Quita todo el formato de apariencia</td></tr>
+        <tr><td>Decorativos (formas, cajas de texto, imágenes, botones)</td><td>Solo quita lo que ya coincide con el tema</td></tr>
+        <tr><td>Visuales personalizados</td><td>No los toca</td></tr></tbody></table></div>
+      <div class="note info"><b>Nunca quita</b><span>Lo enlazado por <em>fx</em>, el contenido (textos de títulos, mostrar u ocultar, modo del slicer) y los colores de una serie concreta, salvo con <code class="i">--series</code>.</span></div>
+    </div>
+  </article>
+
+  <article class="step" data-flow="clean" data-id="l4">
+    <div class="step-head"><div class="num">4</div><div><h3>Aplica la limpieza</h3><p class="lead">Con las mismas opciones del paso 2 y 3, más <code class="i">--write</code>.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl">Terminal</span><pre data-t="python clean.py --client {slug} --report {reports} --write"></pre><button class="copy">Copiar</button></div>
+    <div class="note info"><b>Alternativa segura</b><span>Con <code class="i">--out &lt;carpeta&gt;</code> en lugar de <code class="i">--write</code> se genera una copia limpia y no se toca el original.</span></div></div>
+  </article>
+
+  <article class="step" data-flow="clean" data-id="l5">
+    <div class="step-head"><div class="num">5</div><div><h3>Abre cada reporte en Power BI Desktop y revísalo</h3><p class="lead">Este paso no se puede saltar.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="note warn"><b>Por qué</b><span>El aspecto cambia y ninguna herramienta de aquí lo dibuja. La validación es estructural, no visual: hay que mirar página por página.</span></div></div>
+  </article>
+
+  <article class="step" data-flow="clean" data-id="l6">
+    <div class="step-head"><div class="num">6</div><div><h3>Corrige a mano lo que quedó señalado y asigna presets</h3><p class="lead">El informe lista lo que el tema no alcanza.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><ul>
+      <li>Colores que no están en el Design System.</li>
+      <li>Textos con estilo dentro de cajas de texto: el tema no llega ahí.</li>
+      <li>Asigna los presets <code class="i">DVF …</code> en tablas, matrices, tarjetas nuevas y botones, desde el panel <em>Formato</em>.</li>
+      <li>Guarda y publica.</li></ul></div>
+  </article>
+</section>
+
+<!-- ============ CLIENTE NUEVO ============ -->
+<section class="panel" id="p-new" role="tabpanel" aria-labelledby="t-new" hidden>
+  <div class="progress"><div class="bar"><i data-bar="new"></i></div><span data-count="new">0 de 4</span></div>
+  <article class="step" data-flow="new" data-id="n1">
+    <div class="step-head"><div class="num">1</div><div><h3>Copia la plantilla</h3><p class="lead">Un archivo por cliente.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl">Terminal</span><pre data-t="cd {dir}&#10;{cp} clients/_template.yaml clients/{slug}.yaml"></pre><button class="copy">Copiar</button></div></div>
+  </article>
+  <article class="step" data-flow="new" data-id="n2">
+    <div class="step-head"><div class="num">2</div><div><h3>Rellena solo la parte uno</h3><p class="lead">Nombre, tres colores de marca, color de fondo y tipografía.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl" data-t="clients/{slug}.yaml"></span><pre>client: Nombre del cliente
+seeds:
+  brand:
+    primary:   "#1F3A5F"
+    accent:    "#2E86AB"
+    highlight: "#F18F01"
+  surface:
+    base:      "#FFFFFF"
+typography:
+  family: Segoe UI</pre></div>
+    <div class="note info"><b>Parte dos</b><span>Tiene valores por defecto que funcionan. Cámbialos solo con un motivo, y anótalo, porque todo lo demás los asume.</span></div></div>
+  </article>
+  <article class="step" data-flow="new" data-id="n3">
+    <div class="step-head"><div class="num">3</div><div><h3>Genera y revisa</h3><p class="lead">Debe terminar en <code class="i">RESULT: PASSED</code>.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body"><div class="code"><span class="lbl">Terminal</span><pre data-t="python build.py --client {slug}"></pre><button class="copy">Copiar</button></div></div>
+  </article>
+  <article class="step" data-flow="new" data-id="n4">
+    <div class="step-head"><div class="num">4</div><div><h3>Qué obtienes</h3><p class="lead">Todo en <code class="i" data-t="out/{slug}/"></code>. Toca cada pieza para ver para qué sirve.</p></div><label class="check"><input type="checkbox"> Hecho</label></div>
+    <div class="body">
+      <div class="pipe">
+        <div class="col"><button class="node src" data-info="Es lo único que se edita a mano. Cuatro colores y una tipografía; todo lo demás se calcula." aria-pressed="false"><b>clients/cliente.yaml</b><span>Lo que tú editas</span></button></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="col">
+          <button class="node" data-info="El tema de Power BI. Se instala en los reportes con --apply y cubre series, textos y valores por defecto." aria-pressed="false"><b>Main_Theme.json</b><span>El tema de Power BI</span></button>
+          <button class="node" data-info="Los colores como tabla. Se sube al Lakehouse (o SharePoint) y el modelo lo lee para los colores enlazados por fx." aria-pressed="false"><b>Tokens.xlsx</b><span>Colores como tabla</span></button>
+          <button class="node" data-info="Una medida por color, ocultas y agrupadas en la carpeta _Colours. Se pegan en la vista TMDL de Desktop, una vez por modelo." aria-pressed="false"><b>tokens_measures.tmdl</b><span>Medidas para fx</span></button>
+          <button class="node" data-info="La paleta completa en HTML. Es el documento que se enseña al cliente." aria-pressed="false"><b>design-system.html</b><span>Documentación visual</span></button>
+          <button class="node" data-info="El resultado de las comprobaciones de accesibilidad. Aquí está el trabajo real: debe terminar en RESULT: PASSED." aria-pressed="false"><b>validation.log</b><span>Comprobaciones de accesibilidad</span></button>
+        </div>
+      </div>
+      <div class="note info" id="nodeInfo"><b>Pista</b><span>Toca una pieza.</span></div>
+    </div>
+  </article>
+
+  <h2>Tres reglas que no se negocian</h2>
+  <div class="rules">
+    <div class="rule"><b>1. Solo se edita el YAML</b>Todo lo demás se genera.</div>
+    <div class="rule"><b>2. Nada de <code class="i">out/</code> se toca a mano</b>El siguiente build lo sobrescribe, y el tema dejaría de coincidir con el Excel.</div>
+    <div class="rule"><b>3. El formato manual gana al tema</b>Por eso existe el limpiador.</div>
+  </div>
+</section>
+
+<!-- ============ SI ALGO FALLA ============ -->
+<section class="panel" id="p-fail" role="tabpanel" aria-labelledby="t-fail" hidden>
+  <p>Abre el síntoma que ves:</p>
+  <details><summary>El build termina con error y dice FINDINGS</summary><div class="inner">Algún color no alcanza el contraste. El log (<code class="i">out/&lt;cliente&gt;/validation.log</code>) indica cuál. Ajusta el color en el YAML y vuelve a generar.</div></details>
+  <details><summary>Apliqué el tema y el reporte no cambia</summary><div class="inner">Los visuales tienen formato manual, y eso gana al tema. Ejecuta el limpiador (pestaña "Limpiar reportes existentes").</div></details>
+  <details><summary>Un color cambió en el Excel pero no en el reporte</summary><div class="inner">Esa propiedad no está enlazada por <em>fx</em>, o falta actualizar el modelo. Recuerda: el Excel solo cubre lo enlazado por <em>fx</em>; el resto viene del tema.</div></details>
+  <details><summary>Las medidas <code class="i">_Color</code> dan vacío</summary><div class="inner">La tabla no se llama <code class="i">Tokens</code> o no viene de la hoja <code class="i">Tokens_Import</code> del Excel. Cárgala de nuevo con ese nombre exacto.</div></details>
+  <details><summary>"No theme for &lt;cliente&gt;" al limpiar</summary><div class="inner">Falta generar el tema. Ejecuta primero <code class="i">python build.py --client &lt;cliente&gt;</code>.</div></details>
+  <details><summary>Quiero un color concreto que el cliente exige</summary><div class="inner">Añádelo en <code class="i">exceptions</code> dentro del YAML, con el motivo. La excepción se propaga a todo lo que deriva de ese token y su contraste se sigue validando.
+    <div class="code"><pre>exceptions:
+  - token: table.header.background
+    value: "#406A98"
+    reason: "Aprobado por el cliente"</pre></div></div></details>
+  <h2>Lo que el sistema no hace</h2>
+  <ul>
+    <li>No cambia el estilo de los textos dentro de cajas de texto: ningún tema llega ahí. El limpiador los cuenta pero no los toca.</li>
+    <li>No cambia la relación de aspecto del lienzo. Eso es un rediseño, no un reescalado.</li>
+    <li>No dibuja: la validación es estructural. Abrir Power BI Desktop sigue siendo necesario.</li>
+  </ul>
+</section>
+
+<footer>Guía generada a partir del README del Design System DVF. Si algo aquí contradice al README, manda el README.</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  /* ---------- command templating ---------- */
+  var slug=$('#slug'),dir=$('#dir'),reports=$('#reports'),os=$('#os');
+  ['slug','dir','reports','os'].forEach(function(id){var v=store.get('dvf-'+id);if(v!==null&&$('#'+id)){$('#'+id).value=v;}});
+  function vals(){
+    var win=os.value==='win';
+    var rp=(reports.value||'').trim()||'<carpeta-de-reportes>';
+    if(win)rp=rp.replace(/\//g,'\\');
+    var rq=/\s/.test(rp)?'"'+rp+'"':rp;
+    return {slug:(slug.value||'').trim()||'<cliente>',dir:(dir.value||'').trim()||'<carpeta>',reports:rq,cp:win?'Copy-Item':'cp'};
+  }
+  function fill(s,v){return s.replace(/\{(\w+)\}/g,function(m,k){return v[k]!==undefined?v[k]:m})}
+  function render(){
+    var v=vals();
+    $$('[data-t]').forEach(function(el){el.textContent=fill(el.getAttribute('data-t'),v)});
+    ['slug','dir','reports','os'].forEach(function(id){store.set('dvf-'+id,$('#'+id).value)});
+    renderYaml();
+  }
+  ['input','change'].forEach(function(ev){[slug,dir,reports,os].forEach(function(el){el.addEventListener(ev,render)})});
+
+  /* ---------- copy buttons ---------- */
+  function copyText(t,btn){
+    function ok(){var o=btn.textContent;btn.textContent='Copiado';btn.classList.add('ok');setTimeout(function(){btn.textContent=o;btn.classList.remove('ok')},1400)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fallback(t,ok)})}else{fallback(t,ok)}
+  }
+  function fallback(t,done){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  $$('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var pre=b.getAttribute('data-copy-id')?document.getElementById(b.getAttribute('data-copy-id')):$('pre',b.parentNode);
+    copyText(pre.textContent,b);
+  })});
+
+  /* ---------- tabs ---------- */
+  var tabs=$$('.tab');
+  function selectTab(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});
+    store.set('dvf-tab',t.id);if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){selectTab(t)});
+    t.addEventListener('keydown',function(e){
+      var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();selectTab(n,true)}
+    });
+  });
+  var saved=store.get('dvf-tab');selectTab((saved&&document.getElementById(saved))||tabs[0]);
+
+  /* ---------- progress checklist ---------- */
+  var steps=$$('.step[data-id]');
+  function updateProgress(){
+    var flows={};steps.forEach(function(s){var f=s.getAttribute('data-flow');flows[f]=flows[f]||{t:0,d:0};flows[f].t++;if($('input[type=checkbox]',s).checked)flows[f].d++});
+    Object.keys(flows).forEach(function(f){
+      var bar=$('[data-bar="'+f+'"]'),cnt=$('[data-count="'+f+'"]');
+      if(bar)bar.style.width=(flows[f].d/flows[f].t*100)+'%';
+      if(cnt)cnt.textContent=flows[f].d+' de '+flows[f].t;
+    });
+  }
+  steps.forEach(function(s){
+    var cb=$('input[type=checkbox]',s),id='dvf-step-'+s.getAttribute('data-id');
+    cb.checked=store.get(id)==='1';s.classList.toggle('done',cb.checked);
+    cb.addEventListener('change',function(){store.set(id,cb.checked?'1':'0');s.classList.toggle('done',cb.checked);updateProgress()});
+  });
+
+  /* ---------- colour lab ---------- */
+  function hexOk(h){return /^#[0-9a-fA-F]{6}$/.test(h)}
+  function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+  function ratio(a,b){var l1=lum(a),l2=lum(b);if(l1<l2){var t=l1;l1=l2;l2=t}return (l1+0.05)/(l2+0.05)}
+  var pairs=[['cp','tp'],['ca','ta'],['ch','th']];
+  function labVals(){return pairs.map(function(p){var t=$('#'+p[1]).value;return hexOk(t)?t:$('#'+p[0]).value})}
+  function chip(label,r,min){var ok=r>=min;return '<div style="margin:3px 0;font-size:14px">'+label+'<span class="chip '+(ok?'ok':'no')+'">'+r.toFixed(2)+':1 '+(ok?'cumple':'no cumple')+'</span></div>'}
+  function renderYaml(){
+    var c=labVals(),sl=(slug.value||'').trim()||'cliente';
+    $('#yamlOut').textContent='# clients/'+sl+'.yaml\nseeds:\n  brand:\n    primary:   "'+c[0].toUpperCase()+'"\n    accent:    "'+c[1].toUpperCase()+'"\n    highlight: "'+c[2].toUpperCase()+'"';
+  }
+  function renderLab(){
+    var c=labVals(),W='#ffffff',K='#000000';
+    var onP=Math.max(ratio(W,c[0]),ratio(K,c[0])),onA=Math.max(ratio(W,c[1]),ratio(K,c[1]));
+    var html=chip('Texto sobre el primario (mejor de blanco o negro)',onP,4.5)+chip('Primario como texto sobre blanco (títulos)',ratio(c[0],W),4.5)+chip('Texto sobre el accent (botones)',onA,4.5)+chip('Accent como texto sobre blanco (enlaces)',ratio(c[1],W),4.5)+chip('Highlight como relleno sobre blanco',ratio(c[2],W),3);
+    $('#contrast').innerHTML=html;
+    function tc(bg){return ratio(W,bg)>=ratio(K,bg)?'#fff':'#000'}
+    var top=$('#pvTop');top.style.background=c[0];top.style.color=tc(c[0]);
+    $('#pvFlag').style.background=c[2];
+    var b=$('#pvBtn');b.style.background=c[1];b.style.color=tc(c[1]);
+    $('#pvLink').style.color=c[1];
+    var kk=$$('.pv-kpi b');kk.forEach(function(e){e.style.color=c[0]});
+    $$('#pvBars i').forEach(function(e,i){e.style.background=i===4?c[2]:c[1];e.style.height=[40,62,48,70,56,34][i]+'%';e.style.opacity=i===4?'1':'.85'});
+    renderYaml();
+  }
+  pairs.forEach(function(p){
+    var pk=$('#'+p[0]),tx=$('#'+p[1]);
+    pk.addEventListener('input',function(){tx.value=pk.value.toUpperCase();renderLab()});
+    tx.addEventListener('input',function(){var v=tx.value.trim();if(v&&v.charAt(0)!=='#')v='#'+v;if(hexOk(v)){pk.value=v.toLowerCase()}renderLab()});
+  });
+
+  /* ---------- pipeline nodes ---------- */
+  $$('.node').forEach(function(n){n.addEventListener('click',function(){
+    $$('.node').forEach(function(x){x.setAttribute('aria-pressed','false')});n.setAttribute('aria-pressed','true');
+    var info=$('#nodeInfo');info.innerHTML='';var b=document.createElement('b');b.textContent=$('b',n).textContent;var s=document.createElement('span');s.textContent=n.getAttribute('data-info');info.appendChild(b);info.appendChild(s);
+  })});
+
+  render();renderLab();updateProgress();
+})();
+</script>
+</body>
+</html>

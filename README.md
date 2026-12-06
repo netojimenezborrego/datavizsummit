@@ -7,6 +7,7 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | Carpeta | Contenido |
 |---|---|
 | `design-system/` | Generador DVF: un YAML por cliente produce tema, Excel de tokens, medidas DAX y documentación |
+| `design-system/guia-interactiva.html` | Guía paso a paso interactiva (ábrela en el navegador) |
 | `design-system/clients/acme.yaml` | Marca ficticia de la demo |
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
