@@ -89,6 +89,7 @@ def vco(title=None, alt=None, preset=None, padding=None):
     o = {}
     if title:
         o["title"] = [{"properties": {"show": boolean(True), "text": s(title)}}]
+        o["subTitle"] = [{"properties": {"show": boolean(False)}}]  # evita el subtitulo automatico en ingles
     if alt:
         o["general"] = [{"properties": {"altText": s(alt)}}]
     if preset:
@@ -320,13 +321,13 @@ def page3():
     textbox(p, "text_source", region(1, 2, 5, 8),
             "Una fuente de verdad. El color vive en el archivo del cliente (tres colores de "
             "marca y una tipografía). El build genera el tema, el Excel de tokens, las medidas "
-            "y la documentación.", size="18px")
+            "y la documentación.", size="26px")
     textbox(p, "text_routes", region(5, 2, 9, 8),
             "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el "
-            "modelo. El tema cambia todo lo demás al aplicarlo y sincronizar.", size="18px")
+            "modelo. El tema cambia todo lo demás al aplicarlo y sincronizar.", size="26px")
     textbox(p, "text_checklist", region(9, 2, 13, 8),
             "Antes de publicar. Validación en PASSED, Excel y tema actualizados a la vez, "
-            "reporte revisado página por página en Power BI Desktop.", size="18px")
+            "reporte revisado página por página en Power BI Desktop.", size="26px")
     table(p, "token_table", region(1, 8, 13, 13), "Tokens leídos del Lakehouse", [
         ("col", "Tokens", "category"), ("col", "Tokens", "token_id"),
         ("col", "Tokens", "value"), ("col", "Tokens", "tier")],
