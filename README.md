@@ -9,7 +9,7 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | `design-system/` | Generador DVF: un YAML por cliente produce tema, Excel de tokens, medidas DAX y documentación |
 | `design-system/clients/acme.yaml` | Marca ficticia de la demo |
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
-| `data/` | Generador del dataset sintético (pendiente) |
+| `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
 | `reports/bad/` | Reporte mal diseñado, generado a partir del bueno (pendiente) |
 | `reports/good/` | Reporte bien organizado con el tema (pendiente) |
 
@@ -27,7 +27,7 @@ Debe terminar con `RESULT: PASSED` en `out/acme/validation.log`.
 
 - [x] Generador DVF copiado, sin datos de clientes reales.
 - [x] Marca Acme definida y tema validado.
-- [ ] Dataset sintético de seguros.
+- [x] Dataset sintético de seguros (50.000 siniestros, 2024-2025).
 - [ ] Reporte bien organizado.
 - [ ] Reporte mal diseñado y limpieza.
 - [ ] Prueba en Power BI Desktop y publicación en el workspace de trial.
