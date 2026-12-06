@@ -1,0 +1,58 @@
+# =============================================================================
+#  DVF - Cleaner rules
+#
+#  What counts as "appearance" in a visual.json, and which visuals are allowed
+#  to keep theirs. Property and object names come from real PBIP reports.
+#
+#  The cleaner works by ALLOW-list: a property is removed only if a rule here
+#  says it is appearance. Anything it does not recognise is left alone.
+# =============================================================================
+
+# Visuals whose format IS the design: a red line, a white panel, a button.
+# Their properties are removed only when they already equal the theme default.
+decorative:
+  - shape
+  - basicShape
+  - textbox
+  - image
+  - actionButton
+  - pageNavigator
+  - bookmarkNavigator
+  - group
+
+# Format objects that are appearance from top to bottom, "show" included.
+style_objects:
+  - background
+  - border
+  - dropShadow
+  - divider
+  - padding
+  - spacing
+
+# Property names (full match, regular expressions) that are appearance wherever
+# they appear. Any colour typed in by hand is appearance too, whatever its name.
+style_properties:
+  - fontFamily
+  - fontSize
+  - textSize
+  - bold
+  - italic
+  - underline
+  - transparency
+  - outlineStyle
+  - outlineWeight
+  - weight
+  - radius
+  - '[a-z]+Font(Family|Size)'      # titleFontSize, valueFontFamily...
+
+# Never removed, even if a rule above would match: content and behaviour.
+keep_properties:
+  - show
+  - text
+  - paragraphs
+  - mode
+  - orientation
+  - alignment
+  - position
+  - labelDisplayUnits
+  - labelPrecision

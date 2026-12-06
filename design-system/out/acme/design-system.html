@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Seguros — Power BI Design System</title>
+<style>
+  :root{
+    --brand:#1F3A5F; --heading:#1F3A5F; --body:#4E555F;
+    --surface:#FFFFFF; --border:#B9BEC6; --subtle:#EEEFF1;
+    --pos:#308C9A; --neg:#B34E4E; --warn:#E59F3B;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --r:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--surface);color:var(--body);
+    font-family:Segoe UI,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.55}
+  header{background:var(--brand);color:#fff;padding:56px 40px 44px}
+  header h1{margin:0 0 6px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+  header p{margin:0;opacity:.85;font-size:14px}
+  .facts{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
+  .facts div{font-size:13px}
+  .facts b{display:block;opacity:.7;font-weight:400;font-size:11px;
+    text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px}
+  nav{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);
+    padding:11px 40px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;z-index:10}
+  nav a{color:var(--body);text-decoration:none;opacity:.72}
+  nav a:hover{opacity:1;color:var(--brand)}
+  main{max-width:1120px;margin:0 auto;padding:40px 40px 90px}
+  section{margin-bottom:50px;scroll-margin-top:60px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--heading);
+    margin:0 0 4px;font-weight:600}
+  .sub{font-size:12px;opacity:.55;margin:0 0 16px;padding-bottom:9px;
+    border-bottom:1px solid var(--border)}
+  h3{font-size:14px;color:var(--heading);margin:24px 0 10px;font-weight:600}
+  p{margin:0 0 12px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+  .sw{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:#fff}
+  .chip{min-width:94px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px}
+  .meta{padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .meta code{font-family:var(--mono);font-size:12px;color:var(--heading)}
+  .meta span{font-size:11px;opacity:.6;line-height:1.35}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+  th{text-align:left;background:var(--brand);color:#fff;padding:8px 12px;
+    font-weight:600;font-size:11.5px;letter-spacing:.04em}
+  td{padding:7px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  code{font-family:var(--mono);font-size:12.5px}
+  pre{background:var(--subtle);border:1px solid var(--border);border-radius:var(--r);
+    padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5}
+  .note{background:var(--subtle);border:1px solid var(--border);border-left:3px solid var(--brand);
+    border-radius:6px;padding:13px 17px;font-size:13px;margin:0 0 24px}
+  .warn{border-left-color:var(--warn)}
+  .bad{border-left-color:var(--neg)}
+  .cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;background:#fff}
+  .card h4{margin:0 0 6px;font-size:13px;color:var(--heading)}
+  .card p{font-size:12.5px;margin:0;opacity:.8}
+  .shadowdemo{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+  .shadowdemo div{background:#fff;border-radius:var(--r);padding:14px 18px;
+    font-size:11.5px;font-family:var(--mono);border:1px solid var(--border)}
+  .radii{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+  .radii div{background:var(--brand);color:#fff;width:74px;height:56px;display:flex;
+    align-items:center;justify-content:center;font-size:11px;font-family:var(--mono)}
+  .layout{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+    display:flex;height:132px;font-size:10px;color:#fff;margin-bottom:6px}
+  .layout .pane{background:var(--heading);display:flex;align-items:center;
+    justify-content:center;padding:6px;text-align:center}
+  .layout .main{flex:1;display:flex;flex-direction:column;background:var(--subtle);color:var(--body)}
+  .layout .row{display:flex;gap:5px;padding:5px;flex:1}
+  .layout .box{flex:1;background:#fff;border:1px solid var(--border);border-radius:4px;
+    display:flex;align-items:center;justify-content:center}
+  footer{border-top:1px solid var(--border);padding:22px 40px;font-size:12px;
+    opacity:.6;max-width:1120px;margin:0 auto}
+  .pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10.5px;
+    background:var(--subtle);border:1px solid var(--border);margin-right:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Acme Seguros</h1>
+  <p>Power BI Design System</p>
+  <div class="facts">
+    <div><b>Version</b>1.0</div>
+    <div><b>Base theme</b>Fluent2-CY26SU08</div>
+    <div><b>Canvas</b>1920x1080 → 1920×1080</div>
+    <div><b>Typeface</b>Segoe UI</div>
+    <div><b>Generated</b>2026-12-06</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#arch">Architecture</a>
+  <a href="#palette">Palette</a>
+  <a href="#datacolors">ThemeDataColor</a>
+  <a href="#type">Typography</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#elevation">Elevation</a>
+  <a href="#sentiment">Sentiment</a>
+  <a href="#components">Components</a>
+  <a href="#ibcs">IBCS</a>
+  <a href="#layouts">Layouts</a>
+  <a href="#fluent">Fluent 2</a>
+  <a href="#rebrand">Rebranding</a>
+  <a href="#lessons">Lessons</a>
+  <a href="#tokens">Tokens</a>
+</nav>
+
+
+<main>
+
+<div class="note">
+  This document is <strong>generated</strong>. It is not edited by hand: it is
+  regenerated from the client YAML by running the build. Any manual edit is lost on
+  the next run. To change a colour, edit the seed and regenerate.
+</div>
+
+<section id="arch">
+  <h2>Token architecture</h2>
+  <p class="sub">Seed → Derived → Alias → Component</p>
+
+  <p>The system starts from a very small number of decisions and computes the rest.
+  That computation is what makes it possible to change a corporate colour by editing
+  a single value.</p>
+
+  <div class="cols">
+    <div class="card"><h4>Seed</h4><p>The only brand decisions. They depend on nothing
+      else. These are the values that live in the client YAML.</p></div>
+    <div class="card"><h4>Derived</h4><p>Computed from a seed by a rule: luminosity
+      ramps or contrast resolution.</p></div>
+    <div class="card"><h4>Alias</h4><p>A semantic name pointing at another token. This
+      is the only layer that gets remapped when rebranding.</p></div>
+    <div class="card"><h4>Component</h4><p>The concrete destination in the theme JSON.
+      Never carries a value of its own: it always points at an alias.</p></div>
+  </div>
+
+  <h3>Why three tiers and not one</h3>
+  <p>A flat list of colours cannot answer the question that matters when a client
+  changes their identity: <em>which of these values were decisions, and which were
+  consequences?</em> Without that distinction every rebrand is a manual sweep through
+  every value, and every sweep is a chance to miss one.</p>
+  <p>With tiers, a rebrand touches the alias layer only. Global values are the raw
+  material, component tokens inherit automatically, and nothing has to be chased by
+  hand.</p>
+  <table><tr><th style='width:180px'>Tier</th><th style='width:300px'>Role</th><th>Examples</th></tr><tr><td><strong>Tier 1 — Global</strong></td><td>Raw values. Do not change per client.</td><td><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E3238;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>neutral.900</code> #2E3238</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#328DB4;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>accent.500</code> #328DB4</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#9F4747;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>sentiment.negative.600</code> #9F4747</div></td></tr><tr><td><strong>Tier 2 — Alias</strong></td><td>Semantic roles. THIS is where rebranding happens.</td><td><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>text.heading</code> #1F3A5F</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>surface.brand</code> #1F3A5F</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E86AB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>state.selected</code> #2E86AB</div></td></tr><tr><td><strong>Tier 3 — Component</strong></td><td>Specific application. Inherits from alias.</td><td><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>table.header.background</code> #1F3A5F</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>slicer.header.foreground</code> #FFFFFF</div><div style="margin-bottom:3px"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>button.background</code> #1F3A5F</div></td></tr></table>
+
+  <h3>Constraint-based derivation</h3>
+  <p>Rather than fixing a value, the system fixes a contrast target and solves for the
+  luminosity that satisfies it. The brand colour is kept untouched when it already
+  passes; it is only adjusted when it fails, and only by the minimum needed.</p>
+  <pre>text.heading = brand.primary
+    kept as-is if it already reaches 7.0:1 over surface.page
+    otherwise shifted in L to the first value that reaches it</pre>
+  <p>This is why the system works with any brand — light, dark, saturated or muted.
+  The rules are not calibrated to one particular colour. A rule written as
+  <em>"heading text is the primary darkened to L=28%"</em> works for one navy blue and
+  breaks on a yellow; a rule written as a contrast target survives both.</p>
+  <table><tr><th style='width:170px'>Token</th><th style='width:90px'>Target</th><th style='width:170px'>Resolved</th><th style='width:90px'>Actual</th><th>Rule</th></tr><tr><td><code>text.heading</code></td><td>&ge; 7.0:1</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>11.48:1</td><td>brand.primary, constrained to >=7.0:1 on surface.page</td></tr><tr><td><code>text.body</code></td><td>&ge; 4.5:1</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>7.53:1</td><td>neutral.700, constrained to >=4.5:1 on surface.page</td></tr><tr><td><code>text.muted</code></td><td>&ge; 4.5:1</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>4.54:1</td><td>neutral.400, constrained to >=4.5:1</td></tr><tr><td><code>text.onBrand</code></td><td>&ge; 4.5:1</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>11.48:1</td><td>highest-contrast extreme over surface.brand</td></tr></table>
+
+  <h3>Surfaces that carry text</h3>
+  <p>A colour can be valid as a fill and at the same time unable to hold text: if it
+  sits in the middle luminosity band it fails against white text and against dark text
+  at once. When that happens the surface is adjusted until one of the two extremes
+  passes.</p>
+  <div class="note warn"><strong>Applied in this identity.</strong> <code>brand.accent</code> #2E86AB reaches neither 4.5:1 with light text nor with dark text, so the selection surface resolved to <code>#308BB1</code>.</div>
+</section>
+
+<section id="palette">
+  <h2>Palette</h2>
+  <p class="sub">Seeds and derived ramps</p>
+
+  <h3>Seeds</h3>
+  <p>These are the only colour decisions in the system. Everything else on this page
+  is computed from them.</p>
+  <div class="grid"><div class="sw"><div class="chip" style="background:#2E86AB;color:#1A1A1A">#2E86AB</div><div class="meta"><code>seed.brand.accent</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#F18F01;color:#1A1A1A">#F18F01</div><div class="meta"><code>seed.brand.highlight</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#1F3A5F;color:#FFFFFF">#1F3A5F</div><div class="meta"><code>seed.brand.primary</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#C09B66;color:#1A1A1A">#C09B66</div><div class="meta"><code>seed.categorical.warm</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#B34E4E;color:#FFFFFF">#B34E4E</div><div class="meta"><code>seed.sentiment.negative</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#308C9A;color:#1A1A1A">#308C9A</div><div class="meta"><code>seed.sentiment.positive</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#4E9972;color:#1A1A1A">#4E9972</div><div class="meta"><code>seed.sentiment.positive_alt</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#E59F3B;color:#1A1A1A">#E59F3B</div><div class="meta"><code>seed.sentiment.warning</code><span>seed</span></div></div><div class="sw"><div class="chip" style="background:#FFFFFF;color:#1A1A1A">#FFFFFF</div><div class="meta"><code>seed.surface.base</code><span>seed</span></div></div></div>
+
+  <h3>Usage guidance</h3>
+  <table><tr><th style='width:260px'>Seed</th><th style='width:110px'>Value</th><th>Where it is used</th></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>brand.primary</code></td><td><code>#1F3A5F</code></td><td>Headings, brand surfaces, first data series, button fill. Its hue tints the neutrals.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E86AB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>brand.accent</code></td><td><code>#2E86AB</code></td><td>Interactive elements: selection, links, emphasis. Second data series.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F18F01;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>brand.highlight</code></td><td><code>#F18F01</code></td><td>Sparing emphasis. Focus rings, callouts, a single highlighted series.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#308C9A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>sentiment.positive</code></td><td><code>#308C9A</code></td><td>Favourable variance only. Never a series colour: it is not in dataColors.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B34E4E;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>sentiment.negative</code></td><td><code>#B34E4E</code></td><td>Unfavourable variance only. Always paired with a symbol.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E59F3B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>sentiment.warning</code></td><td><code>#E59F3B</code></td><td>Thresholds and attention states.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C09B66;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>categorical.warm</code></td><td><code>#C09B66</code></td><td>Contrast series when two families are not enough.</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>surface.base</code></td><td><code>#FFFFFF</code></td><td>Canvas and visual background. Drives the whole light/dark decision.</td></tr></table>
+
+  <h3>Ramps</h3>
+  <p>For accent and highlight, hue and saturation are inherited from the seed; only luminosity steps. Neutrals keep only the hue of the primary, at a fixed low saturation, so they stay neutral whatever the brand is. Saturation
+  falls off toward the ends so that light and dark extremes do not look muddy. Step
+  names follow the luminosity convention: <code>900</code> is always the dark end and
+  <code>025</code> the near-white end, regardless of whether the brand itself is light
+  or dark.</p>
+  <h4 style="font-size:12.5px;margin:14px 0 6px;opacity:.75">Neutrals - from brand.primary</h4><div style="display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)"><div style="flex:1;min-width:58px;background:#2E3238;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">900<br>#2E3238</div><div style="flex:1;min-width:58px;background:#40464F;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">800<br>#40464F</div><div style="flex:1;min-width:58px;background:#4E555F;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">700<br>#4E555F</div><div style="flex:1;min-width:58px;background:#5A626D;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">600<br>#5A626D</div><div style="flex:1;min-width:58px;background:#67717E;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">500<br>#67717E</div><div style="flex:1;min-width:58px;background:#788391;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">400<br>#788391</div><div style="flex:1;min-width:58px;background:#89929F;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">300<br>#89929F</div><div style="flex:1;min-width:58px;background:#9DA4AF;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">250<br>#9DA4AF</div><div style="flex:1;min-width:58px;background:#B9BEC6;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">200<br>#B9BEC6</div><div style="flex:1;min-width:58px;background:#D2D6DA;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">150<br>#D2D6DA</div><div style="flex:1;min-width:58px;background:#E3E5E8;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">100<br>#E3E5E8</div><div style="flex:1;min-width:58px;background:#EEEFF1;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">075<br>#EEEFF1</div><div style="flex:1;min-width:58px;background:#F4F5F6;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">050<br>#F4F5F6</div><div style="flex:1;min-width:58px;background:#F9FAFA;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">025<br>#F9FAFA</div></div><h4 style="font-size:12.5px;margin:14px 0 6px;opacity:.75">Accent - from brand.accent</h4><div style="display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)"><div style="flex:1;min-width:58px;background:#1A3D4C;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">900<br>#1A3D4C</div><div style="flex:1;min-width:58px;background:#22576C;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">800<br>#22576C</div><div style="flex:1;min-width:58px;background:#286A86;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">700<br>#286A86</div><div style="flex:1;min-width:58px;background:#2C7A9B;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">600<br>#2C7A9B</div><div style="flex:1;min-width:58px;background:#328DB4;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">500<br>#328DB4</div><div style="flex:1;min-width:58px;background:#43A0C7;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">400<br>#43A0C7</div><div style="flex:1;min-width:58px;background:#5DAACB;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">300<br>#5DAACB</div><div style="flex:1;min-width:58px;background:#7AB8D1;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">250<br>#7AB8D1</div><div style="flex:1;min-width:58px;background:#A3CBDC;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">200<br>#A3CBDC</div><div style="flex:1;min-width:58px;background:#C5DDE7;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">150<br>#C5DDE7</div><div style="flex:1;min-width:58px;background:#DCEAEF;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">100<br>#DCEAEF</div><div style="flex:1;min-width:58px;background:#EAF2F5;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">075<br>#EAF2F5</div><div style="flex:1;min-width:58px;background:#F1F6F9;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">050<br>#F1F6F9</div><div style="flex:1;min-width:58px;background:#F8FBFC;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">025<br>#F8FBFC</div></div><h4 style="font-size:12.5px;margin:14px 0 6px;opacity:.75">Highlight - from brand.highlight</h4><div style="display:flex;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)"><div style="flex:1;min-width:58px;background:#5C3B0A;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">900<br>#5C3B0A</div><div style="flex:1;min-width:58px;background:#85530A;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">800<br>#85530A</div><div style="flex:1;min-width:58px;background:#A56509;color:#FFFFFF;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">700<br>#A56509</div><div style="flex:1;min-width:58px;background:#C07407;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">600<br>#C07407</div><div style="flex:1;min-width:58px;background:#E38703;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">500<br>#E38703</div><div style="flex:1;min-width:58px;background:#FA9A0F;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">400<br>#FA9A0F</div><div style="flex:1;min-width:58px;background:#F6A631;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">300<br>#F6A631</div><div style="flex:1;min-width:58px;background:#F4B458;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">250<br>#F4B458</div><div style="flex:1;min-width:58px;background:#F3C98C;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">200<br>#F3C98C</div><div style="flex:1;min-width:58px;background:#F5DCB8;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">150<br>#F5DCB8</div><div style="flex:1;min-width:58px;background:#F7E9D4;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">100<br>#F7E9D4</div><div style="flex:1;min-width:58px;background:#FAF2E5;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">075<br>#FAF2E5</div><div style="flex:1;min-width:58px;background:#FCF6EE;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">050<br>#FCF6EE</div><div style="flex:1;min-width:58px;background:#FDFBF7;color:#1A1A1A;padding:14px 4px;text-align:center;font-size:10px;font-family:var(--mono)">025<br>#FDFBF7</div></div>
+</section>
+
+<section id="datacolors">
+  <h2>ThemeDataColor map</h2>
+  <p class="sub">32 slots · in a visual.json, ColorId 0 is the background, 1 the foreground and the palette starts at 2</p>
+  <div class="note">
+    32 colours are emitted because that is the convention across Power BI themes. With
+    fewer, Desktop auto-generates the remainder and stores them in the report: colours
+    nobody chose start appearing in charts. The first 8 slots are the base families and
+    are the ones actually consumed in practice; the rest are luminosity variants.
+  </div>
+  <div class="note warn">
+    Keep the leading slots monochromatic. Charts consume <code>dataColors</code>
+    sequentially, so a chart with many series will reach the later slots — and if
+    semantic colours live there, red and green appear in ordinary business series and
+    imply a variance that is not there.
+  </div>
+  <table><tr><th style='width:110px'>dataColors</th><th style='width:140px'>In visual.json</th><th style='width:170px'>Colour</th><th>Role</th></tr><tr><td><code>1</code></td><td><code>ColorId 2</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>base family - brand.primary</td></tr><tr><td><code>2</code></td><td><code>ColorId 3</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E86AB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2E86AB</code></td><td>base family - brand.accent</td></tr><tr><td><code>3</code></td><td><code>ColorId 4</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D78001;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D78001</code></td><td>base family - brand.highlight</td></tr><tr><td><code>4</code></td><td><code>ColorId 5</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B78D51;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B78D51</code></td><td>base family - categorical.warm</td></tr><tr><td><code>5</code></td><td><code>ColorId 6</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#9234B2;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#9234B2</code></td><td>base family - generated - free hue 285</td></tr><tr><td><code>6</code></td><td><code>ColorId 7</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6AA430;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6AA430</code></td><td>base family - generated - free hue 90</td></tr><tr><td><code>7</code></td><td><code>ColorId 8</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4934B2;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4934B2</code></td><td>base family - generated - free hue 250</td></tr><tr><td><code>8</code></td><td><code>ColorId 9</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B23488;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B23488</code></td><td>base family - generated - free hue 320</td></tr><tr><td><code>9</code></td><td><code>ColorId 10</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#3C659D;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#3C659D</code></td><td>variant of brand.primary</td></tr><tr><td><code>10</code></td><td><code>ColorId 11</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#68AFCD;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#68AFCD</code></td><td>variant of brand.accent</td></tr><tr><td><code>11</code></td><td><code>ColorId 12</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F2AA42;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F2AA42</code></td><td>variant of brand.highlight</td></tr><tr><td><code>12</code></td><td><code>ColorId 13</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#CEB796;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#CEB796</code></td><td>variant of categorical.warm</td></tr><tr><td><code>13</code></td><td><code>ColorId 14</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B774CE;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B774CE</code></td><td>variant of generated - free hue 285</td></tr><tr><td><code>14</code></td><td><code>ColorId 15</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#98C966;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#98C966</code></td><td>variant of generated - free hue 90</td></tr><tr><td><code>15</code></td><td><code>ColorId 16</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#8374CE;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#8374CE</code></td><td>variant of generated - free hue 250</td></tr><tr><td><code>16</code></td><td><code>ColorId 17</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#CE74B0;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#CE74B0</code></td><td>variant of generated - free hue 320</td></tr><tr><td><code>17</code></td><td><code>ColorId 18</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#111E30;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#111E30</code></td><td>variant of brand.primary</td></tr><tr><td><code>18</code></td><td><code>ColorId 19</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#255F77;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#255F77</code></td><td>variant of brand.accent</td></tr><tr><td><code>19</code></td><td><code>ColorId 20</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#945B07;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#945B07</code></td><td>variant of brand.highlight</td></tr><tr><td><code>20</code></td><td><code>ColorId 21</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#8C6C3F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#8C6C3F</code></td><td>variant of categorical.warm</td></tr><tr><td><code>21</code></td><td><code>ColorId 22</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#692A7F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#692A7F</code></td><td>variant of generated - free hue 285</td></tr><tr><td><code>22</code></td><td><code>ColorId 23</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4B7126;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4B7126</code></td><td>variant of generated - free hue 90</td></tr><tr><td><code>23</code></td><td><code>ColorId 24</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#382A7F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#382A7F</code></td><td>variant of generated - free hue 250</td></tr><tr><td><code>24</code></td><td><code>ColorId 25</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7F2A63;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#7F2A63</code></td><td>variant of generated - free hue 320</td></tr><tr><td><code>25</code></td><td><code>ColorId 26</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#658ABC;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#658ABC</code></td><td>variant of brand.primary</td></tr><tr><td><code>26</code></td><td><code>ColorId 27</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#A1CADB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#A1CADB</code></td><td>variant of brand.accent</td></tr><tr><td><code>27</code></td><td><code>ColorId 28</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F0C78B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F0C78B</code></td><td>variant of brand.highlight</td></tr><tr><td><code>28</code></td><td><code>ColorId 29</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E3D8C8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E3D8C8</code></td><td>variant of categorical.warm</td></tr><tr><td><code>29</code></td><td><code>ColorId 30</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D1ACDE;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D1ACDE</code></td><td>variant of generated - free hue 285</td></tr><tr><td><code>30</code></td><td><code>ColorId 31</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#BCD89F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#BCD89F</code></td><td>variant of generated - free hue 90</td></tr><tr><td><code>31</code></td><td><code>ColorId 32</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B4ACDE;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B4ACDE</code></td><td>variant of generated - free hue 250</td></tr><tr><td><code>32</code></td><td><code>ColorId 33</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#DEACCD;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#DEACCD</code></td><td>variant of generated - free hue 320</td></tr></table>
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p class="sub">Segoe UI · the unit of truth is the point</p>
+  <div class="note">
+    Power BI writes <strong>points</strong> into the theme, not pixels. The pixel
+    equivalent below is shown for reference only (pt × 4/3). Confusing the two units
+    shifts the entire type scale by 25% in one direction or the other.
+  </div>
+  <table><tr><th>Level</th><th style='width:90px'>Base</th><th style='width:120px'>Scaled x1.0</th><th style='width:120px'>px equivalent</th></tr><tr><td>page_header</td><td>22 pt</td><td>22.0 pt</td><td>29.3 px</td></tr><tr><td>subheader_1</td><td>13 pt</td><td>13.0 pt</td><td>17.3 px</td></tr><tr><td>subheader_2</td><td>12 pt</td><td>12.0 pt</td><td>16.0 px</td></tr><tr><td>viz_title</td><td>12 pt</td><td>12.0 pt</td><td>16.0 px</td></tr><tr><td>viz_subtitle</td><td>11 pt</td><td>11.0 pt</td><td>14.7 px</td></tr><tr><td>body</td><td>11 pt</td><td>11.0 pt</td><td>14.7 px</td></tr><tr><td>data_label</td><td>10 pt</td><td>10.0 pt</td><td>13.3 px</td></tr><tr><td>axis_label</td><td>10 pt</td><td>10.0 pt</td><td>13.3 px</td></tr><tr><td>card_callout</td><td>22 pt</td><td>22.0 pt</td><td>29.3 px</td></tr><tr><td>footnote</td><td>9 pt</td><td>9.0 pt</td><td>12.0 px</td></tr></table>
+
+  <h3>Usage per level</h3>
+  <table><tr><th style='width:170px'>Level</th><th style='width:90px'>Size</th><th>Where it is used</th></tr><tr><td><code>page_header</code></td><td>22.0 pt</td><td>Page title. One per page, top left.</td></tr><tr><td><code>subheader_1</code></td><td>13.0 pt</td><td>Section headings inside a page.</td></tr><tr><td><code>subheader_2</code></td><td>12.0 pt</td><td>Sub-section headings and group labels.</td></tr><tr><td><code>viz_title</code></td><td>12.0 pt</td><td>Visual titles. On by default under Fluent 2.</td></tr><tr><td><code>viz_subtitle</code></td><td>11.0 pt</td><td>Visual subtitles: units, filters applied, as-of dates.</td></tr><tr><td><code>body</code></td><td>11.0 pt</td><td>Table values, slicer items, general reading text.</td></tr><tr><td><code>data_label</code></td><td>10.0 pt</td><td>Values drawn on the plot area.</td></tr><tr><td><code>axis_label</code></td><td>10.0 pt</td><td>Axis tick labels.</td></tr><tr><td><code>card_callout</code></td><td>22.0 pt</td><td>The headline number on a KPI card.</td></tr><tr><td><code>footnote</code></td><td>9.0 pt</td><td>Sources, caveats, last-refresh stamps.</td></tr></table>
+
+  <h3>Theme text classes</h3>
+  <p>Power BI needs only four root classes: <code>callout</code>, <code>title</code>,
+  <code>header</code> and <code>label</code>. The light, small, semibold and bold
+  variants are derived automatically. Declaring all twelve is unnecessary work and a
+  source of inconsistency, because the derived variants stop tracking their root.</p>
+  <table><tr><th>Class</th><th>Size</th><th>Family</th><th>Colour</th></tr><tr><td><code>callout</code></td><td>22.0 pt</td><td>Segoe UI</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td></tr><tr><td><code>title</code></td><td>12.0 pt</td><td>Segoe UI</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td></tr><tr><td><code>header</code></td><td>13.0 pt</td><td>Segoe UI</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td></tr><tr><td><code>label</code></td><td>11.0 pt</td><td>Segoe UI</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td></tr></table>
+
+  <div class="note warn">
+    Slicers are the exception worth memorising: they render from
+    <code>textSize</code>, not <code>fontSize</code>. Setting <code>fontSize</code> on
+    a slicer changes the JSON and changes nothing on screen.
+  </div>
+</section>
+
+<section id="spacing">
+  <h2>Spacing and canvas</h2>
+  <p class="sub">8-point grid · padding · canvas scale</p>
+  <table><tr><th style='width:230px'>Setting</th><th>Value</th></tr><tr><td>System canvas</td><td><code>1920x1080</code></td></tr><tr><td>Client scale</td><td><code>×1.0</code></td></tr><tr><td>Effective resolution</td><td><code>1920×1080</code></td></tr><tr><td>Base theme</td><td><code>Fluent2-CY26SU08</code></td></tr><tr><td>Standard radius</td><td><code>8 pt</code></td></tr></table>
+
+  <h3>8-point grid</h3>
+  <p>Every visual position and size should land on a multiple of the base unit. It is
+  what makes a page look ordered without anyone being able to say why.</p>
+  <table><tr><th style='width:150px'>Token</th><th style='width:110px'>Value</th><th>Usage</th></tr><tr><td><code>space.xs</code></td><td>8 pt</td><td>minimum internal separation</td></tr><tr><td><code>space.sm</code></td><td>16 pt</td><td>between items in a group</td></tr><tr><td><code>space.md</code></td><td>24 pt</td><td>between groups</td></tr><tr><td><code>space.lg</code></td><td>32 pt</td><td>between content blocks</td></tr><tr><td><code>space.xl</code></td><td>40 pt</td><td>between sections</td></tr><tr><td><code>space.xxl</code></td><td>48 pt</td><td>page margins</td></tr></table>
+
+  <h3>Visual padding</h3>
+  <table><tr><th style='width:150px'>Side</th><th>Value</th></tr><tr><td>bottom</td><td>15 pt</td></tr><tr><td>left</td><td>18 pt</td></tr><tr><td>right</td><td>15 pt</td></tr><tr><td>top</td><td>15 pt</td></tr></table>
+
+  <div class="note warn">
+    Resizing the canvas does not rescale type. Visuals with no explicit size have
+    nothing to multiply, so the value has to be injected rather than scaled. The canvas
+    scale in the client YAML handles this at build time.
+  </div>
+</section>
+
+<section id="elevation">
+  <h2>Elevation and shape</h2>
+  <p class="sub">Shadows · corner radius · stroke</p>
+
+  <h3>Dual-layer shadow system</h3>
+  <p>Fluent 2 combines two layers for realistic depth: a <em>key</em> layer, tight and
+  directional, and an <em>ambient</em> layer, diffuse and omnidirectional. Power BI has
+  no native dual-layer shadow, so the ambient layer is simulated by raising blur and
+  lowering opacity.</p>
+  <div class="shadowdemo"><div style="box-shadow:0 1px 2px rgba(0,0,0,.14)">shadow2</div><div style="box-shadow:0 2px 4px rgba(0,0,0,.14)">shadow4</div><div style="box-shadow:0 4px 8px rgba(0,0,0,.14)">shadow8</div><div style="box-shadow:0 8px 16px rgba(0,0,0,.14)">shadow16</div><div style="box-shadow:0 14px 28px rgba(0,0,0,.18)">shadow28</div></div>
+  <table><tr><th style='width:110px'>Token</th><th style='width:80px'>Blur</th><th style='width:90px'>Offset Y</th><th style='width:70px'>Key</th><th style='width:80px'>Ambient</th><th>Usage</th></tr><tr><td><code>shadow2</code></td><td>2 pt</td><td>1 pt</td><td>14%</td><td>8%</td><td>badges and chips</td></tr><tr><td><code>shadow4</code></td><td>4 pt</td><td>2 pt</td><td>14%</td><td>8%</td><td>cards and containers - standard</td></tr><tr><td><code>shadow8</code></td><td>8 pt</td><td>4 pt</td><td>14%</td><td>8%</td><td>navigation pane, floating panels</td></tr><tr><td><code>shadow16</code></td><td>16 pt</td><td>8 pt</td><td>14%</td><td>10%</td><td>tooltips and callouts</td></tr><tr><td><code>shadow28</code></td><td>28 pt</td><td>14 pt</td><td>18%</td><td>10%</td><td>side panels and drawers</td></tr></table>
+
+  <h3>Opacity relative to background</h3>
+  <p>A fixed-opacity shadow looks muddy over a dark background and disappears over a
+  light one. Opacity is computed from the luminosity of the surface it falls on:</p>
+  <pre>L  = 0.2126×R + 0.7152×G + 0.0722×B
+S1 = round(42 − 0.116×L)      key layer
+S2 = round(34 − 0.090×L)      ambient layer</pre>
+  <table><tr><th style='width:190px'>Background</th><th style='width:190px'>Colour</th><th style='width:110px'>Key layer</th><th style='width:120px'>Ambient layer</th></tr><tr><td>Page</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>12%</td><td>11%</td></tr><tr><td>Brand surface</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>36%</td><td>29%</td></tr><tr><td>Raised surface</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4F5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4F5F6</code></td><td>14%</td><td>12%</td></tr></table>
+
+  <h3>Corner radius taxonomy</h3>
+  <div class="radii"><div style="border-radius:2px">2pt</div><div style="border-radius:4px">4pt</div><div style="border-radius:8px">8pt</div><div style="border-radius:12px">12pt</div><div style="border-radius:50%">50%</div></div>
+  <table><tr><th style='width:170px'>Token</th><th style='width:100px'>Value</th><th>Usage</th></tr><tr><td><code>radius.small</code></td><td>2</td><td>badges, tags, small indicators</td></tr><tr><td><code>radius.medium</code></td><td>4</td><td>buttons, slicers, dropdowns</td></tr><tr><td><code>radius.large</code></td><td>8</td><td>cards and containers - standard</td></tr><tr><td><code>radius.xlarge</code></td><td>12</td><td>side panels, drawers, popovers</td></tr><tr><td><code>radius.circle</code></td><td>50%</td><td>avatars and circular indicators</td></tr></table>
+  <div class="note warn">
+    No radius on elements that run to the canvas edge, and none on borders shared
+    between adjacent components.
+  </div>
+
+  <h3>Stroke weight</h3>
+  <table><tr><th style='width:170px'>Token</th><th style='width:100px'>Value</th><th>Usage</th></tr><tr><td><code>stroke.thin</code></td><td>1 pt</td><td>gridlines, dividers, internal separators</td></tr><tr><td><code>stroke.thick</code></td><td>2 pt</td><td>card and container borders</td></tr><tr><td><code>stroke.thicker</code></td><td>3 pt</td><td>accent bars on selection</td></tr><tr><td><code>stroke.thickest</code></td><td>4 pt</td><td>focus rings and selected state</td></tr></table>
+</section>
+
+<section id="sentiment">
+  <h2>Sentiment and highlighting</h2>
+  <p class="sub">Positive · negative · attention</p>
+  <div class="note bad">
+    <strong>Colour is never the only indicator of state.</strong> Every variance also
+    carries a symbol (▲ ▼) and text. Roughly one in twelve people cannot reliably
+    separate the red/green pair.
+  </div>
+  <table><tr><th>Scenario</th><th>Base</th><th>Light background</th><th>Contrast on page</th></tr><tr><td>Positive ▲</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#308C9A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#308C9A</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#EEF5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#EEF5F6</code></td><td>3.93:1</td></tr><tr><td>Negative ▼</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B34E4E;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B34E4E</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F6EFEF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F6EFEF</code></td><td>5.10:1</td></tr><tr><td>Attention</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E59F3B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E59F3B</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F9F4EB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F9F4EB</code></td><td>2.25:1</td></tr></table>
+  <p>The sentiment variant is chosen in the client YAML rather than by editing colours
+  individually. A brand whose corporate colour is already red or green needs a
+  different pair, or sentiment competes with identity.</p>
+  <div class="note warn">
+    Semantic colours do not belong in the leading <code>dataColors</code> slots. Their
+    place is conditional formatting and the later palette positions.
+  </div>
+</section>
+
+<section id="components">
+  <h2>Component specification</h2>
+  <p class="sub">Resolved tokens per component</p>
+  <h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">axis</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>axis.label.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>text.muted</td></tr><tr><td><code>axis.title.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">button</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>button.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>button.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">card</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>card.label.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>text.muted</td></tr><tr><td><code>card.value.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>text.heading</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">legend</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>legend.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">slicer</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>slicer.header.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>slicer.header.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand - fixes the long-standing 1.83:1 failure</td></tr><tr><td><code>slicer.item.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>surface.visual</td></tr><tr><td><code>slicer.item.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">table</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>table.grid.color</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E3E5E8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E3E5E8</code></td><td>grid.line</td></tr><tr><td><code>table.header.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>table.header.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand</td></tr><tr><td><code>table.values.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr></table><h4 style="font-size:12.5px;margin:16px 0 6px;opacity:.75">tooltip</h4><table><tr><th style='width:260px'>Token</th><th style='width:170px'>Value</th><th>Origin</th></tr><tr><td><code>tooltip.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4F5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4F5F6</code></td><td>surface.raised</td></tr><tr><td><code>tooltip.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>text.heading, constrained on tooltip.background</td></tr></table>
+
+  <h3>Style presets</h3>
+  <p>A preset is a named set of properties, declared in the theme and selectable from
+  the format pane. It is declared as a sibling key of <code>"*"</code> and assigned on
+  the visual:</p>
+  <pre>"visual": {
+  "visualContainerObjects": {
+    "stylePreset": [
+      { "properties": { "name": { "expr": { "Literal": {
+            "Value": "'DVF KPI Primary'" } } } } }
+    ]
+  }
+}</pre>
+  <div class="note warn">
+    Three details that break it if missed: it goes under
+    <code>visualContainerObjects</code>, not <code>objects</code>; the literal carries
+    single quotes inside the string; and <em>Default</em> is the
+    <strong>absence</strong> of the key, not the value <code>'Default'</code>.
+  </div>
+  <table><tr><th style='width:220px'>Visual</th><th style='width:200px'>Preset</th><th>Objects it defines</th></tr><tr><td><code>cardVisual</code></td><td><code>DVF KPI Primary</code></td><td>value, label, outline</td></tr><tr><td><code>cardVisual</code></td><td><code>DVF KPI Secondary</code></td><td>value, label, outline</td></tr><tr><td><code>cardVisual</code></td><td><code>DVF KPI Emphasis</code></td><td>value, label, fillCustom, outline</td></tr><tr><td><code>tableEx</code></td><td><code>DVF Comfortable</code></td><td>columnHeaders, values, grid</td></tr><tr><td><code>tableEx</code></td><td><code>DVF Dense</code></td><td>columnHeaders, values, grid</td></tr><tr><td><code>pivotTable</code></td><td><code>DVF Comfortable</code></td><td>columnHeaders, values</td></tr><tr><td><code>pivotTable</code></td><td><code>DVF Dense</code></td><td>columnHeaders, values</td></tr><tr><td><code>actionButton</code></td><td><code>DVF Primary</code></td><td>fill, text</td></tr><tr><td><code>actionButton</code></td><td><code>DVF Secondary</code></td><td>fill, text, outline</td></tr><tr><td><code>actionButton</code></td><td><code>DVF Nav Selected</code></td><td>fill, text</td></tr><tr><td><code>barChart</code></td><td><code>DVF IBCS Actual</code></td><td>dataPoint</td></tr><tr><td><code>barChart</code></td><td><code>DVF IBCS Previous Year</code></td><td>dataPoint</td></tr><tr><td><code>barChart</code></td><td><code>DVF IBCS Plan</code></td><td>dataPoint</td></tr><tr><td><code>barChart</code></td><td><code>DVF IBCS Forecast</code></td><td>dataPoint</td></tr><tr><td><code>columnChart</code></td><td><code>DVF IBCS Actual</code></td><td>dataPoint</td></tr><tr><td><code>columnChart</code></td><td><code>DVF IBCS Previous Year</code></td><td>dataPoint</td></tr><tr><td><code>columnChart</code></td><td><code>DVF IBCS Plan</code></td><td>dataPoint</td></tr><tr><td><code>columnChart</code></td><td><code>DVF IBCS Forecast</code></td><td>dataPoint</td></tr><tr><td><code>clusteredBarChart</code></td><td><code>DVF IBCS Actual</code></td><td>dataPoint</td></tr><tr><td><code>clusteredBarChart</code></td><td><code>DVF IBCS Previous Year</code></td><td>dataPoint</td></tr><tr><td><code>clusteredBarChart</code></td><td><code>DVF IBCS Plan</code></td><td>dataPoint</td></tr><tr><td><code>clusteredBarChart</code></td><td><code>DVF IBCS Forecast</code></td><td>dataPoint</td></tr><tr><td><code>clusteredColumnChart</code></td><td><code>DVF IBCS Actual</code></td><td>dataPoint</td></tr><tr><td><code>clusteredColumnChart</code></td><td><code>DVF IBCS Previous Year</code></td><td>dataPoint</td></tr><tr><td><code>clusteredColumnChart</code></td><td><code>DVF IBCS Plan</code></td><td>dataPoint</td></tr><tr><td><code>clusteredColumnChart</code></td><td><code>DVF IBCS Forecast</code></td><td>dataPoint</td></tr></table>
+  <div class="note">
+    Card visuals carry several selectors. Setting a colour on the default selector
+    alone leaves the measure-specific ones inheriting from the theme, and the change
+    appears to apply only halfway.
+  </div>
+</section>
+
+<section id="ibcs">
+  <h2>IBCS notation</h2>
+  <p class="sub">Actual · previous year · plan · forecast</p>
+  <p>IBCS is not decoration: it is a reading convention. The same chart means different
+  things depending on which scenario is applied, and the fill communicates the scenario
+  before the legend does.</p>
+  <table><tr><th style='width:170px'>Scenario</th><th style='width:140px'>Style</th><th style='width:200px'>Token</th><th>Usage</th></tr><tr><td>AC - Actual</td><td>solid fill</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#40464F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>neutral.800</code></td><td>current period</td></tr><tr><td>PY - Previous year</td><td>light / hatched</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#89929F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>neutral.300</code></td><td>year-on-year comparison</td></tr><tr><td>PL - Plan</td><td>outline only</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>surface.page</code></td><td>budget and targets</td></tr><tr><td>FC - Forecast</td><td>light solid</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B9BEC6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>neutral.200</code></td><td>forward-looking estimate</td></tr></table>
+  <h3>Choosing a visual for the story</h3>
+  <table><tr><th>Story the data tells</th><th>Recommended visual</th><th>Avoid</th></tr><tr><td>Time series / trend</td><td>vertical columns over time</td><td>lines with few points</td></tr><tr><td>Ranking / comparison</td><td>horizontal bars</td><td>columns with long labels</td></tr><tr><td>Part to whole</td><td>stacked bar or waterfall</td><td>pie or donut</td></tr><tr><td>Variance analysis</td><td>grouped bars with a variance column</td><td>dual axis</td></tr><tr><td>Composition change</td><td>waterfall / bridge</td><td>stacked area</td></tr><tr><td>Correlation</td><td>scatter plot</td><td>radar</td></tr></table>
+  <div class="note bad">
+    <strong>Always avoid:</strong> pie charts, donuts, gauges, 3D charts, radar charts,
+    and dual axes unless genuinely necessary.
+  </div>
+</section>
+
+<section id="layouts">
+  <h2>Layout patterns</h2>
+  <p class="sub">Four base arrangements</p>
+
+  <h3>1 — Dark left pane <span class="pill">most common</span></h3>
+  <div class="layout">
+    <div class="pane" style="width:28%">Logo · Navigation · Filters</div>
+    <div class="main"><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>Pane at roughly 28% width. Best for reports with heavy filtering needs.</p>
+
+  <h3>2 — Dark top pane</h3>
+  <div class="layout" style="flex-direction:column">
+    <div class="pane" style="height:26%">Top navigation</div>
+    <div class="main"><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>Pane at roughly 12% height. Good when horizontal space is needed for wide tables.</p>
+
+  <h3>3 — Full light layout</h3>
+  <div class="layout" style="flex-direction:column">
+    <div class="main"><div class="row"><div class="box">Logo + navigation</div></div><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>No dark panels. Clean and light. Works well for executive audiences.</p>
+
+  <h3>4 — Dark left + dark top <span class="pill">use sparingly</span></h3>
+  <div class="layout">
+    <div class="pane" style="width:24%">Navigation</div>
+    <div class="main"><div class="row" style="flex:0 0 30%"><div class="box" style="background:var(--heading);color:#fff">Top pane</div></div><div class="row"><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Analysis</div></div></div>
+  </div>
+  <p>The heaviest variant visually. Very colour-intense: worth reserving.</p>
+</section>
+
+<section id="fluent">
+  <h2>Fluent 2 foundation</h2>
+  <p class="sub">What the base provides and what the system overrides</p>
+
+  <p>From the <code>Fluent2-CY26SU08</code> base, Power BI already resolves much of the
+  structure: uniform padding, rounded corners, titles and subtitles on, axis titles off,
+  a 1920×1080 canvas, and button states for default, hover and pressed.</p>
+
+  <p>The system builds on that and overrides <strong>only what is identity</strong>:
+  colour, typography and its own presets. Every property left undeclared is one that
+  does not have to be maintained or validated.</p>
+
+  <table><tr><th style='width:260px'>Aspect</th><th style='width:130px'>Resolved by</th><th>Why</th></tr><tr><td>Padding, corners, base shadows</td><td>Fluent 2</td><td>shared structure, not identity</td></tr><tr><td>Button states (hover, press)</td><td>Fluent 2</td><td>behaviour, not brand</td></tr><tr><td>Titles and subtitles on</td><td>Fluent 2</td><td>platform convention</td></tr><tr><td>Colour</td><td>the system</td><td>client identity</td></tr><tr><td>Typography</td><td>the system</td><td>client identity</td></tr><tr><td>Own presets</td><td>the system</td><td>in-house design decisions</td></tr><tr><td>Canvas scale</td><td>the system</td><td>client-dependent</td></tr></table>
+
+  <h3>Where the base lives</h3>
+  <p>Power BI packages the base theme inside the project, under
+  <code>StaticResources/SharedResources/BaseThemes/</code>. It is not a black box: it
+  can be read, diffed and audited — which is how the whitelist of valid block names in
+  this system was built.</p>
+
+  <div class="note">
+    The theme declares <code>"baseTheme": "Fluent2-CY26SU08"</code>. The identifier
+    carries a release version, so it behaves like a dependency lock: if the base changes
+    in a future release, reports do not drift on their own.
+  </div>
+
+  <h3>Inherited principles</h3>
+  <div class="cols">
+    <div class="card"><h4>Never colour alone</h4><p>Every state is also carried by
+      shape, symbol or text, so meaning survives colour blindness and greyscale
+      printing.</p></div>
+    <div class="card"><h4>Hierarchy by weight</h4><p>Size and weight order the reading
+      before colour does. Colour is the last signal to reach for, not the first.</p></div>
+    <div class="card"><h4>Intentional density</h4><p>Spacing is a design decision, not
+      whatever was left over. The grid exists to be obeyed.</p></div>
+    <div class="card"><h4>Verified contrast</h4><p>No text below 4.5:1. Checked on
+      every build rather than trusted to review.</p></div>
+    <div class="card"><h4>Structure before decoration</h4><p>Padding, radius and
+      elevation carry more of the polish than any colour choice.</p></div>
+    <div class="card"><h4>Consistency over novelty</h4><p>A visual that behaves like
+      every other visual costs the reader nothing to learn.</p></div>
+  </div>
+</section>
+
+<section id="rebrand">
+  <h2>Rebranding guide</h2>
+  <p class="sub">From YAML to report</p>
+
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:36px">#</th><th>Step</th><th style="width:190px">Where</th></tr>
+    <tr><td>1</td><td>Edit the brand seeds</td><td><code>clients/&lt;slug&gt;.yaml</code></td></tr>
+    <tr><td>2</td><td>Run the build</td><td><code>python build.py</code></td></tr>
+    <tr><td>3</td><td>Read the validation report — this is the real work</td><td><code>validation.log</code></td></tr>
+    <tr><td>4</td><td>Upload the token workbook and refresh the model</td><td>SharePoint</td></tr>
+    <tr><td>5</td><td>Apply the theme</td><td><code>Main_Theme.json</code></td></tr>
+    <tr><td>6</td><td>Review by eye: slicers, dense pages, numeric sliders</td><td>Desktop</td></tr>
+  </table>
+
+  <div class="note warn">
+    Applying a theme <strong>does not override</strong> formatting set by hand on a
+    visual: those properties always win. A report with accumulated manual formatting
+    has to be cleaned before it can adopt the system.
+  </div>
+
+  <h3>Pre-delivery checks</h3>
+  <table>
+    <tr><th>Check</th><th style="width:190px">Automated</th></tr>
+    <tr><td>Block names valid</td><td>yes</td></tr>
+    <tr><td><code>baseTheme</code> declared</td><td>yes</td></tr>
+    <tr><td>32 data colours</td><td>yes</td></tr>
+    <tr><td>Single type family</td><td>yes</td></tr>
+    <tr><td>No text below 4.5:1</td><td>yes</td></tr>
+    <tr><td>Canvas scale applied</td><td>yes</td></tr>
+    <tr><td>Leading palette slots monochromatic</td><td>yes</td></tr>
+    <tr><td>Slicers and dense pages</td><td>no — needs Desktop</td></tr>
+    <tr><td>Numeric sliders readable</td><td>no — needs Desktop</td></tr>
+    <tr><td>Button states on hover</td><td>no — needs Desktop</td></tr>
+    <tr><td>Card selectors all covered</td><td>no — needs Desktop</td></tr>
+  </table>
+</section>
+
+<section id="lessons">
+  <h2>Lessons learned</h2>
+  <p class="sub">Failure modes observed on real projects</p>
+
+  <p>Each of these is a real failure, not a hypothetical. Most share a family
+  resemblance: Power BI fails silently rather than loudly, so the cost is not the bug
+  itself but the days spent before anyone notices it.</p>
+
+  <h3>1 — Reports without a registered theme</h3>
+  <p><strong>Symptom:</strong> charts show Microsoft's default rainbow — blue, orange,
+  grey, yellow — regardless of what the design says.</p>
+  <p><strong>Cause:</strong> the report was built on the shared base theme only. No
+  custom theme file was ever created or registered.</p>
+  <p><strong>Fix:</strong> create the theme and register it in the report definition.
+  Nothing downstream works until this exists.</p>
+
+  <h3>2 — Semantic colours bleeding into data series</h3>
+  <p><strong>Symptom:</strong> red and green bars appear among ordinary business
+  series, implying a variance that is not there.</p>
+  <p><strong>Cause:</strong> charts consume <code>dataColors</code> sequentially. A
+  chart with a dozen series reaches the slots where semantic colours were placed.</p>
+  <p><strong>Fix:</strong> keep the leading slots monochromatic. Semantic colours
+  belong in conditional formatting and in the later palette positions.</p>
+
+  <h3>3 — Slicer font size: textSize, not fontSize</h3>
+  <p><strong>Symptom:</strong> the font size is updated and the slicer looks exactly
+  the same.</p>
+  <p><strong>Cause:</strong> slicers render from <code>textSize</code>.
+  <code>fontSize</code> exists in the JSON and is simply not the controlling
+  property.</p>
+  <p><strong>Fix:</strong> set <code>textSize</code>. And size slicers per context —
+  different slicer types and different pages need different values, so bulk updates
+  cause regressions where the text was already correct.</p>
+
+  <h3>4 — Card selectors inherit silently</h3>
+  <p><strong>Symptom:</strong> after a rebrand some card values become unreadable,
+  occasionally white on white.</p>
+  <p><strong>Cause:</strong> cards with several measures carry a separate colour entry
+  per selector. Setting only the default leaves the rest inheriting from the theme's
+  structural foreground.</p>
+  <p><strong>Fix:</strong> cover every entry, not just the first.</p>
+
+  <h3>5 — Canvas resizing does not rescale type</h3>
+  <p><strong>Symptom:</strong> fonts look microscopic after enlarging the canvas.</p>
+  <p><strong>Cause:</strong> visuals with no explicit font size have nothing to scale.
+  There is no value to multiply.</p>
+  <p><strong>Fix:</strong> inject the value rather than scale it. The canvas scale in
+  the client YAML does this at build time.</p>
+
+  <h3>6 — Invalid block names are ignored silently</h3>
+  <p><strong>Symptom:</strong> a whole block of theme configuration has no effect and
+  no error appears.</p>
+  <p><strong>Cause:</strong> the block name does not exist in the schema. Common
+  near-misses are the plain-language name instead of the internal one.</p>
+  <p><strong>Fix:</strong> validate against a whitelist extracted from the real base
+  theme. This is the single highest-value check in the validator.</p>
+
+  <h3>7 — Manual formatting outranks the theme</h3>
+  <p><strong>Symptom:</strong> a new theme is applied, most of the report changes, and
+  a handful of visuals keep the old identity.</p>
+  <p><strong>Cause:</strong> anything set through the format pane is stored on the
+  visual itself and takes precedence over any theme, forever.</p>
+  <p><strong>Fix:</strong> strip the inline properties the theme now covers. Until then
+  a legacy report cannot adopt the system just by having the theme applied.</p>
+
+  <h3>8 — A brand colour that cannot carry text</h3>
+  <p><strong>Symptom:</strong> a button or header looks right to the designer and is
+  unreadable to part of the audience.</p>
+  <p><strong>Cause:</strong> a colour in the middle luminosity band fails against light
+  text and dark text simultaneously. Nothing flags it.</p>
+  <p><strong>Fix:</strong> resolve text-bearing surfaces by constraint instead of
+  choosing them. The graph does this automatically.</p>
+
+  <h3>9 — Changing visual type by editing JSON</h3>
+  <p><strong>Symptom:</strong> the file no longer opens, or the visual renders empty.</p>
+  <p><strong>Cause:</strong> the JSON structures of different visual types are not
+  interchangeable.</p>
+  <p><strong>Fix:</strong> change the type in Desktop and read the file back.</p>
+
+  <h3>10 — Structural validation is not visual validation</h3>
+  <p><strong>Symptom:</strong> everything passes and something still looks wrong.</p>
+  <p><strong>Cause:</strong> a structurally valid theme can still render badly. Text
+  can collide, a slicer can clip, a dense page can crowd.</p>
+  <p><strong>Fix:</strong> no build replaces opening the report. Treat the validation
+  report as the floor, not the ceiling.</p>
+</section>
+
+<section id="tokens">
+  <h2>Índice de tokens</h2>
+  <p class="sub">Todos los tokens con su origen y regla</p>
+  <table><tr><th style='width:270px'>Token</th><th style='width:170px'>Value</th><th>Origin / rule</th></tr><tr><td><code>accent.025</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F8FBFC;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F8FBFC</code></td><td>ramp from brand.accent at L=98</td></tr><tr><td><code>accent.050</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F1F6F9;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F1F6F9</code></td><td>ramp from brand.accent at L=96</td></tr><tr><td><code>accent.075</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#EAF2F5;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#EAF2F5</code></td><td>ramp from brand.accent at L=94</td></tr><tr><td><code>accent.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#DCEAEF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#DCEAEF</code></td><td>ramp from brand.accent at L=90</td></tr><tr><td><code>accent.150</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C5DDE7;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#C5DDE7</code></td><td>ramp from brand.accent at L=84</td></tr><tr><td><code>accent.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#A3CBDC;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#A3CBDC</code></td><td>ramp from brand.accent at L=75</td></tr><tr><td><code>accent.250</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7AB8D1;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#7AB8D1</code></td><td>ramp from brand.accent at L=65</td></tr><tr><td><code>accent.300</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#5DAACB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#5DAACB</code></td><td>ramp from brand.accent at L=58</td></tr><tr><td><code>accent.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#43A0C7;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#43A0C7</code></td><td>ramp from brand.accent at L=52</td></tr><tr><td><code>accent.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#328DB4;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#328DB4</code></td><td>ramp from brand.accent at L=45</td></tr><tr><td><code>accent.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2C7A9B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2C7A9B</code></td><td>ramp from brand.accent at L=39</td></tr><tr><td><code>accent.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#286A86;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#286A86</code></td><td>ramp from brand.accent at L=34</td></tr><tr><td><code>accent.800</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#22576C;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#22576C</code></td><td>ramp from brand.accent at L=28</td></tr><tr><td><code>accent.900</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1A3D4C;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1A3D4C</code></td><td>ramp from brand.accent at L=20</td></tr><tr><td><code>axis.label.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>text.muted</td></tr><tr><td><code>axis.title.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr><tr><td><code>border.default</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B9BEC6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B9BEC6</code></td><td>neutral.200</td></tr><tr><td><code>border.strong</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#89929F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#89929F</code></td><td>neutral.300</td></tr><tr><td><code>border.subtle</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D2D6DA;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D2D6DA</code></td><td>neutral.150</td></tr><tr><td><code>button.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>button.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand</td></tr><tr><td><code>card.label.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>text.muted</td></tr><tr><td><code>card.value.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>text.heading</td></tr><tr><td><code>divider.color</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D2D6DA;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D2D6DA</code></td><td>neutral.150</td></tr><tr><td><code>grid.line</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E3E5E8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E3E5E8</code></td><td>neutral.100 - decorative, no AA target</td></tr><tr><td><code>highlight.025</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FDFBF7;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FDFBF7</code></td><td>ramp from brand.highlight at L=98</td></tr><tr><td><code>highlight.050</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FCF6EE;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FCF6EE</code></td><td>ramp from brand.highlight at L=96</td></tr><tr><td><code>highlight.075</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FAF2E5;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FAF2E5</code></td><td>ramp from brand.highlight at L=94</td></tr><tr><td><code>highlight.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F7E9D4;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F7E9D4</code></td><td>ramp from brand.highlight at L=90</td></tr><tr><td><code>highlight.150</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F5DCB8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F5DCB8</code></td><td>ramp from brand.highlight at L=84</td></tr><tr><td><code>highlight.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F3C98C;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F3C98C</code></td><td>ramp from brand.highlight at L=75</td></tr><tr><td><code>highlight.250</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4B458;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4B458</code></td><td>ramp from brand.highlight at L=65</td></tr><tr><td><code>highlight.300</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F6A631;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F6A631</code></td><td>ramp from brand.highlight at L=58</td></tr><tr><td><code>highlight.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FA9A0F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FA9A0F</code></td><td>ramp from brand.highlight at L=52</td></tr><tr><td><code>highlight.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E38703;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E38703</code></td><td>ramp from brand.highlight at L=45</td></tr><tr><td><code>highlight.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C07407;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#C07407</code></td><td>ramp from brand.highlight at L=39</td></tr><tr><td><code>highlight.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#A56509;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#A56509</code></td><td>ramp from brand.highlight at L=34</td></tr><tr><td><code>highlight.800</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#85530A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#85530A</code></td><td>ramp from brand.highlight at L=28</td></tr><tr><td><code>highlight.900</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#5C3B0A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#5C3B0A</code></td><td>ramp from brand.highlight at L=20</td></tr><tr><td><code>legend.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr><tr><td><code>neutral.025</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F9FAFA;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F9FAFA</code></td><td>hue of brand.primary, saturation <=10%, L=98</td></tr><tr><td><code>neutral.050</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4F5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4F5F6</code></td><td>hue of brand.primary, saturation <=10%, L=96</td></tr><tr><td><code>neutral.075</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#EEEFF1;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#EEEFF1</code></td><td>hue of brand.primary, saturation <=10%, L=94</td></tr><tr><td><code>neutral.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E3E5E8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E3E5E8</code></td><td>hue of brand.primary, saturation <=10%, L=90</td></tr><tr><td><code>neutral.150</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D2D6DA;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D2D6DA</code></td><td>hue of brand.primary, saturation <=10%, L=84</td></tr><tr><td><code>neutral.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B9BEC6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B9BEC6</code></td><td>hue of brand.primary, saturation <=10%, L=75</td></tr><tr><td><code>neutral.250</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#9DA4AF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#9DA4AF</code></td><td>hue of brand.primary, saturation <=10%, L=65</td></tr><tr><td><code>neutral.300</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#89929F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#89929F</code></td><td>hue of brand.primary, saturation <=10%, L=58</td></tr><tr><td><code>neutral.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#788391;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#788391</code></td><td>hue of brand.primary, saturation <=10%, L=52</td></tr><tr><td><code>neutral.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#67717E;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#67717E</code></td><td>hue of brand.primary, saturation <=10%, L=45</td></tr><tr><td><code>neutral.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#5A626D;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#5A626D</code></td><td>hue of brand.primary, saturation <=10%, L=39</td></tr><tr><td><code>neutral.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>hue of brand.primary, saturation <=10%, L=34</td></tr><tr><td><code>neutral.800</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#40464F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#40464F</code></td><td>hue of brand.primary, saturation <=10%, L=28</td></tr><tr><td><code>neutral.900</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E3238;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2E3238</code></td><td>hue of brand.primary, saturation <=10%, L=20</td></tr><tr><td><code>padding.bottom</code></td><td><code>15</code></td><td>visual padding, canvas scale 1.0</td></tr><tr><td><code>padding.left</code></td><td><code>18</code></td><td>visual padding, canvas scale 1.0</td></tr><tr><td><code>padding.right</code></td><td><code>15</code></td><td>visual padding, canvas scale 1.0</td></tr><tr><td><code>padding.top</code></td><td><code>15</code></td><td>visual padding, canvas scale 1.0</td></tr><tr><td><code>radius.circle</code></td><td><code>50%</code></td><td>corner radius taxonomy</td></tr><tr><td><code>radius.large</code></td><td><code>8</code></td><td>corner radius taxonomy</td></tr><tr><td><code>radius.medium</code></td><td><code>4</code></td><td>corner radius taxonomy</td></tr><tr><td><code>radius.small</code></td><td><code>2</code></td><td>corner radius taxonomy</td></tr><tr><td><code>radius.xlarge</code></td><td><code>12</code></td><td>corner radius taxonomy</td></tr><tr><td><code>seed.brand.accent</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E86AB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2E86AB</code></td><td>seed</td></tr><tr><td><code>seed.brand.highlight</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F18F01;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F18F01</code></td><td>seed</td></tr><tr><td><code>seed.brand.primary</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>seed</td></tr><tr><td><code>seed.categorical.warm</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C09B66;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#C09B66</code></td><td>seed</td></tr><tr><td><code>seed.sentiment.negative</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B34E4E;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B34E4E</code></td><td>seed</td></tr><tr><td><code>seed.sentiment.positive</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#308C9A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#308C9A</code></td><td>seed</td></tr><tr><td><code>seed.sentiment.positive_alt</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E9972;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E9972</code></td><td>seed</td></tr><tr><td><code>seed.sentiment.warning</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E59F3B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E59F3B</code></td><td>seed</td></tr><tr><td><code>seed.surface.base</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>seed</td></tr><tr><td><code>sentiment.negative.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F6EFEF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F6EFEF</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#D9B5B5;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#D9B5B5</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#BC6B6B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#BC6B6B</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B55454;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B55454</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#9F4747;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#9F4747</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#843D3D;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#843D3D</code></td><td>ramp from sentiment.negative</td></tr><tr><td><code>sentiment.negative.base</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B34E4E;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B34E4E</code></td><td>sentiment seed</td></tr><tr><td><code>sentiment.positive.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#EEF5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#EEF5F6</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B1D7DD;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#B1D7DD</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#63B8C5;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#63B8C5</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4AB0BF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4AB0BF</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#399DAD;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#399DAD</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2F8693;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2F8693</code></td><td>ramp from sentiment.positive</td></tr><tr><td><code>sentiment.positive.base</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#308C9A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#308C9A</code></td><td>sentiment seed</td></tr><tr><td><code>sentiment.warning.100</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F9F4EB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F9F4EB</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.200</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ECCDA2;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#ECCDA2</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.400</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E5A243;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E5A243</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.500</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#DF952A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#DF952A</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.600</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C48122;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#C48122</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.700</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#A26C20;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#A26C20</code></td><td>ramp from sentiment.warning</td></tr><tr><td><code>sentiment.warning.base</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E59F3B;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E59F3B</code></td><td>sentiment seed</td></tr><tr><td><code>shadow.color</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#89929F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#89929F</code></td><td>neutral.300</td></tr><tr><td><code>shadow.on.brand.ambient</code></td><td><code>29</code></td><td>luminosity formula over #1F3A5F</td></tr><tr><td><code>shadow.on.brand.key</code></td><td><code>36</code></td><td>luminosity formula over #1F3A5F</td></tr><tr><td><code>shadow.on.page.ambient</code></td><td><code>11</code></td><td>luminosity formula over #FFFFFF</td></tr><tr><td><code>shadow.on.page.key</code></td><td><code>12</code></td><td>luminosity formula over #FFFFFF</td></tr><tr><td><code>shadow.on.raised.ambient</code></td><td><code>12</code></td><td>luminosity formula over #F4F5F6</td></tr><tr><td><code>shadow.on.raised.key</code></td><td><code>14</code></td><td>luminosity formula over #F4F5F6</td></tr><tr><td><code>shadow16.ambientOpacity</code></td><td><code>10</code></td><td>simulated ambient layer</td></tr><tr><td><code>shadow16.blur</code></td><td><code>16</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow16.distance</code></td><td><code>8</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow16.keyOpacity</code></td><td><code>14</code></td><td>key layer</td></tr><tr><td><code>shadow2.ambientOpacity</code></td><td><code>8</code></td><td>simulated ambient layer</td></tr><tr><td><code>shadow2.blur</code></td><td><code>2</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow2.distance</code></td><td><code>1</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow2.keyOpacity</code></td><td><code>14</code></td><td>key layer</td></tr><tr><td><code>shadow28.ambientOpacity</code></td><td><code>10</code></td><td>simulated ambient layer</td></tr><tr><td><code>shadow28.blur</code></td><td><code>28</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow28.distance</code></td><td><code>14</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow28.keyOpacity</code></td><td><code>18</code></td><td>key layer</td></tr><tr><td><code>shadow4.ambientOpacity</code></td><td><code>8</code></td><td>simulated ambient layer</td></tr><tr><td><code>shadow4.blur</code></td><td><code>4</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow4.distance</code></td><td><code>2</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow4.keyOpacity</code></td><td><code>14</code></td><td>key layer</td></tr><tr><td><code>shadow8.ambientOpacity</code></td><td><code>8</code></td><td>simulated ambient layer</td></tr><tr><td><code>shadow8.blur</code></td><td><code>8</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow8.distance</code></td><td><code>4</code></td><td>Fluent 2 scale x1.0</td></tr><tr><td><code>shadow8.keyOpacity</code></td><td><code>14</code></td><td>key layer</td></tr><tr><td><code>slicer.header.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>slicer.header.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand - fixes the long-standing 1.83:1 failure</td></tr><tr><td><code>slicer.item.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>surface.visual</td></tr><tr><td><code>slicer.item.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr><tr><td><code>space.lg</code></td><td><code>32</code></td><td>8pt grid x4, canvas scale 1.0</td></tr><tr><td><code>space.md</code></td><td><code>24</code></td><td>8pt grid x3, canvas scale 1.0</td></tr><tr><td><code>space.sm</code></td><td><code>16</code></td><td>8pt grid x2, canvas scale 1.0</td></tr><tr><td><code>space.xl</code></td><td><code>40</code></td><td>8pt grid x5, canvas scale 1.0</td></tr><tr><td><code>space.xs</code></td><td><code>8</code></td><td>8pt grid x1, canvas scale 1.0</td></tr><tr><td><code>space.xxl</code></td><td><code>48</code></td><td>8pt grid x6, canvas scale 1.0</td></tr><tr><td><code>state.focus</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F18F01;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F18F01</code></td><td>brand.highlight</td></tr><tr><td><code>state.hover</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C5DDE7;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#C5DDE7</code></td><td>accent.150</td></tr><tr><td><code>state.pressed</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#286A86;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#286A86</code></td><td>accent.700</td></tr><tr><td><code>state.selected</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2E86AB;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#2E86AB</code></td><td>brand.accent</td></tr><tr><td><code>stroke.thick</code></td><td><code>2</code></td><td>stroke weight</td></tr><tr><td><code>stroke.thicker</code></td><td><code>3</code></td><td>stroke weight</td></tr><tr><td><code>stroke.thickest</code></td><td><code>4</code></td><td>stroke weight</td></tr><tr><td><code>stroke.thin</code></td><td><code>1</code></td><td>stroke weight</td></tr><tr><td><code>surface.brand</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>brand.primary</td></tr><tr><td><code>surface.page</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>seed</td></tr><tr><td><code>surface.raised</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4F5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4F5F6</code></td><td>one step of separation from the page</td></tr><tr><td><code>surface.selected</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#308BB1;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#308BB1</code></td><td>brand.accent, adjusted until it can carry AA text</td></tr><tr><td><code>surface.subtle</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#EEEFF1;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#EEEFF1</code></td><td>neutral.075</td></tr><tr><td><code>surface.visual</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>same as surface.page</td></tr><tr><td><code>table.grid.color</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E3E5E8;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#E3E5E8</code></td><td>grid.line</td></tr><tr><td><code>table.header.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>surface.brand</td></tr><tr><td><code>table.header.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>text.onBrand</td></tr><tr><td><code>table.values.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>text.body</td></tr><tr><td><code>text.body</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>neutral.700, constrained to >=4.5:1 on surface.page</td></tr><tr><td><code>text.disabled</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#89929F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#89929F</code></td><td>neutral.300 at >=3:1</td></tr><tr><td><code>text.heading</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>brand.primary, constrained to >=7.0:1 on surface.page</td></tr><tr><td><code>text.link</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#AC6601;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#AC6601</code></td><td>brand.highlight at >=4.5:1</td></tr><tr><td><code>text.linkVisited</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#A56509;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#A56509</code></td><td>highlight.700, constrained to >=4.5:1 on surface.page</td></tr><tr><td><code>text.muted</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#6D7785;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#6D7785</code></td><td>neutral.400, constrained to >=4.5:1</td></tr><tr><td><code>text.onAccent</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1A1A1A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1A1A1A</code></td><td>over brand.accent</td></tr><tr><td><code>text.onBrand</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFFFFF;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#FFFFFF</code></td><td>highest-contrast extreme over surface.brand</td></tr><tr><td><code>text.onRaised</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>neutral.700, constrained on surface.raised</td></tr><tr><td><code>text.onSelected</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1A1A1A;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1A1A1A</code></td><td>highest-contrast extreme over surface.selected</td></tr><tr><td><code>text.onSubtle</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#4E555F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#4E555F</code></td><td>neutral.700, constrained on surface.subtle</td></tr><tr><td><code>tooltip.background</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4F5F6;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#F4F5F6</code></td><td>surface.raised</td></tr><tr><td><code>tooltip.foreground</code></td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1F3A5F;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)"></span><code>#1F3A5F</code></td><td>text.heading, constrained on tooltip.background</td></tr></table>
+</section>
+
+</main>
+
+<footer>
+  Generated by the design system build. The origin column states which seed each
+  token derives from and under which rule. To reproduce this document:
+  <code>python build.py --client acme</code>
+</footer>
+
+</body>
+</html>

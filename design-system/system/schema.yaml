@@ -1,0 +1,300 @@
+# =============================================================================
+#  DVF - Token to theme-JSON destination map
+#
+#  This is the piece that tells the build WHERE to write each token.
+#  A token absent from this file is still computed, but not emitted: it exists
+#  for the workbook, the HTML and fx bindings, not for the theme.
+#
+#  STRATEGY: lean on Fluent 2 for structure (padding, corners, shadows, sizes)
+#  and override ONLY what is brand identity. Every property left undeclared is
+#  one that does not have to be maintained.
+#
+#  Format:
+#    <block>:
+#      <object>:
+#        <property>: <token>  |  {value: <literal>}
+# =============================================================================
+
+# --- root structural colours (modern naming, as used by Fluent 2)
+root:
+  foreground:                 text.heading
+  foregroundNeutralSecondary: text.body
+  foregroundNeutralTertiary:  text.muted
+  foregroundNeutralLight:     text.disabled
+  background:                 surface.page
+  backgroundLight:            neutral.100
+  backgroundNeutral:          neutral.150
+  backgroundDark:             neutral.200
+  secondaryBackground:        surface.subtle
+  tableAccent:                state.selected
+  accent:                     seed.brand.accent
+  shapeStroke:                border.default
+  disabledText:               text.disabled
+  good:                       sentiment.positive.base
+  bad:                        sentiment.negative.base
+  neutral:                    neutral.250
+  maximum:                    sentiment.positive.600
+  center:                     neutral.150
+  minimum:                    sentiment.negative.600
+  null:                       text.disabled
+  hyperlink:                  text.link
+  visitedHyperlink:           text.linkVisited
+
+# --- text classes. Only 4: these are the roots, Power BI derives the rest.
+textClasses:
+  callout: {color: card.value.foreground,  size: card_callout}
+  title:   {color: text.heading,           size: viz_title}
+  header:  {color: text.heading,           size: subheader_1}
+  label:   {color: text.body,              size: body}
+
+# --- visualStyles blocks
+visualStyles:
+
+  "*":
+    visualHeader:
+      foreground:   text.body
+      background:   surface.visual
+    visualTooltip:
+      titleFontColor: tooltip.foreground
+      valueFontColor: tooltip.foreground
+      background:     tooltip.background
+    visualHeaderTooltip:
+      titleFontColor: tooltip.foreground
+      background:     tooltip.background
+    outspacePane:
+      backgroundColor: surface.subtle
+      foregroundColor: text.onSubtle
+      borderColor:     border.default
+    filterCard:
+      backgroundColor: surface.subtle
+      foregroundColor: text.onSubtle
+      borderColor:     border.default
+
+  page:
+    background:
+      color: surface.page
+    outspace:
+      color: surface.subtle
+
+  # Classic slicer. Property names taken from real visual.json files. The
+  # container title is off because the slicer header already names the field.
+  slicer:
+    general:
+      outlineColor: border.default
+    header:
+      fontColor:  slicer.header.foreground
+      background: slicer.header.background
+      textSize:   body
+    items:
+      fontColor:  slicer.item.foreground
+      background: slicer.item.background
+      textSize:   body
+      fontFamily: font.family
+    date:
+      fontColor:  slicer.item.foreground
+      textSize:   body
+    title:
+      show:      {value: false}
+      fontColor: text.heading
+    background:
+      show:         {value: true}
+      color:        surface.visual
+      transparency: {value: 0}
+    border:
+      show: {value: false}
+
+  advancedSlicerVisual:
+    label:
+      fontColor: slicer.item.foreground
+    value:
+      fontColor: text.body
+    title:
+      fontColor: text.heading
+
+  listSlicer:
+    title:
+      fontColor: text.heading
+
+  textSlicer:
+    title:
+      fontColor: text.heading
+
+  tableEx:
+    columnHeaders:
+      fontColor:  table.header.foreground
+      backColor:  table.header.background
+    values:
+      fontColor:  table.values.foreground
+    total:
+      fontColor:  text.heading
+    grid:
+      gridHorizontalColor: table.grid.color
+      gridVerticalColor:   table.grid.color
+      outlineColor:        border.subtle
+    title:
+      fontColor: text.heading
+
+  pivotTable:
+    columnHeaders:
+      fontColor:  table.header.foreground
+      backColor:  table.header.background
+    rowHeaders:
+      fontColor:  text.heading
+    values:
+      fontColor:  table.values.foreground
+    grid:
+      gridHorizontalColor: table.grid.color
+      gridVerticalColor:   table.grid.color
+    title:
+      fontColor: text.heading
+
+  # New card. Fluent 2 addresses value, label and outline through the
+  # "default" state selector, so the same selector is used here.
+  cardVisual:
+    value:
+      $id:        {value: default}
+      fontColor:  card.value.foreground
+      fontSize:   card_callout
+      fontFamily: font.family
+    label:
+      $id:        {value: default}
+      fontColor:  card.label.foreground
+      fontSize:   body
+      fontFamily: font.family
+    outline:
+      $id:        {value: default}
+      lineColor:  border.subtle
+    title:
+      fontColor: text.heading
+
+  # Classic card: a bordered tile on the visual surface.
+  card:
+    labels:
+      color:      card.value.foreground
+      fontSize:   card_callout
+      fontFamily: font.family
+    categoryLabels:
+      color:      card.label.foreground
+      fontSize:   body
+      fontFamily: font.family
+    background:
+      show:         {value: true}
+      color:        surface.visual
+      transparency: {value: 0}
+    border:
+      show:   {value: true}
+      color:  border.subtle
+      radius: radius.large
+      width:  stroke.thin
+    title:
+      fontColor: text.heading
+
+  multiRowCard:
+    dataLabels:
+      color: card.value.foreground
+    categoryLabels:
+      color: card.label.foreground
+    title:
+      fontColor: text.heading
+
+  actionButton:
+    # The fill is declared explicitly: a design system should not rely on the
+    # base theme picking ColorId 0 on its own.
+    fill:
+      fillColor: button.background
+    text:
+      fontColor: button.foreground
+    outline:
+      lineColor: border.default
+    title:
+      fontColor: text.heading
+
+  # Shapes are brand surfaces by default: bands, section bars, containers.
+  shape:
+    fill:
+      show:         {value: true}
+      fillColor:    surface.brand
+      transparency: {value: 0}
+    outline:
+      show: {value: false}
+    text:
+      fontColor:  text.onBrand
+      fontFamily: font.family
+      fontSize:   body
+    title:
+      fontColor: text.heading
+
+  basicShape:
+    title:
+      fontColor: text.heading
+
+  image:
+    title:
+      fontColor: text.heading
+
+  group:
+    title:
+      fontColor: text.heading
+
+  textbox:
+    title:
+      fontColor: text.heading
+
+  pageNavigator:
+    fill:
+      fillColor: button.background
+    text:
+      fontColor: button.foreground
+    title:
+      fontColor: text.heading
+
+  bookmarkNavigator:
+    fill:
+      fillColor: button.background
+    text:
+      fontColor: button.foreground
+    title:
+      fontColor: text.heading
+
+# --- chart blocks: they all share the same property set
+chart_defaults:
+  categoryAxis:
+    labelColor: axis.label.foreground
+    titleColor: axis.title.foreground
+    gridlineColor: grid.line
+  valueAxis:
+    labelColor: axis.label.foreground
+    titleColor: axis.title.foreground
+    gridlineColor: grid.line
+  legend:
+    labelColor: legend.foreground
+    titleColor: axis.title.foreground
+  labels:
+    color: text.body
+  title:
+    fontColor: text.heading
+
+chart_blocks:
+  - barChart
+  - columnChart
+  - clusteredBarChart
+  - clusteredColumnChart
+  - hundredPercentStackedBarChart
+  - hundredPercentStackedColumnChart
+  - lineChart
+  - areaChart
+  - stackedAreaChart
+  - hundredPercentStackedAreaChart
+  - lineClusteredColumnComboChart
+  - lineStackedColumnComboChart
+  - ribbonChart
+  - waterfallChart
+  - scatterChart
+  - pieChart
+  - donutChart
+  - treemap
+  - funnel
+  - gauge
+  - kpi
+  - map
+  - decompositionTreeVisual

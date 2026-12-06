@@ -1,0 +1,138 @@
+# =============================================================================
+#  DVF DESIGN SYSTEM — CLIENT FILE
+#
+#  This is the only file you edit. Everything else is generated:
+#      python build.py --client <slug>
+#
+#  Copy this file to clients/<slug>.yaml and fill in PART ONE.
+#  PART TWO has working defaults. Leave it alone unless you have a reason.
+# =============================================================================
+
+
+# #############################################################################
+#  PART ONE — WHAT YOU EDIT
+# #############################################################################
+
+client: Acme Seguros
+version: 1.0
+
+# -----------------------------------------------------------------------------
+#  BRAND COLOURS — the only colour decisions in the system.
+#  Every other colour on the design system page is computed from these.
+# -----------------------------------------------------------------------------
+seeds:
+  brand:
+    primary:   "#1F3A5F"    # REQUIRED. The corporate colour. Drives the whole
+                            # neutral ramp, headings and brand surfaces.
+    accent:    "#2E86AB"    # REQUIRED. Interactive: selection, links, emphasis.
+    highlight: "#F18F01"    # REQUIRED. Bright accent for sparing emphasis.
+
+  surface:
+    base:      "#FFFFFF"    # Canvas. Set a dark value here for a dark identity
+                            # and the whole graph inverts on its own.
+
+# -----------------------------------------------------------------------------
+#  TYPEFACE AND CANVAS
+# -----------------------------------------------------------------------------
+typography:
+  family: Segoe UI           # Must be installed for everyone opening the report.
+
+canvas:
+  base:  "1920x1080"        # The system standard. Leave as is.
+  scale: 1.0                # Set this if the client's reports run at another
+                            # 16:9 resolution. 2350x1321 -> 1.224
+                            # A change of ASPECT RATIO is a redesign, not a
+                            # rescale, and is deliberately not supported.
+
+# -----------------------------------------------------------------------------
+#  SENTIMENT — pick a variant. Only change the colours below if the client's
+#  brand clashes with the default pair.
+# -----------------------------------------------------------------------------
+sentiment:
+  variant: red-teal         # red-teal | red-green
+                            # Use red-green only if the brand has no green.
+                            # Use red-teal when green is already a brand colour.
+
+# -----------------------------------------------------------------------------
+#  EXCEPTIONS — colours the client insists on that the graph would compute
+#  differently. They survive every rebuild and are excluded from normalisation,
+#  but their contrast is still validated.
+#  Use sparingly: each exception is a token that stops deriving.
+# -----------------------------------------------------------------------------
+exceptions: []
+#  - token: table.header.background
+#    value: "#406A98"
+#    reason: "Client sign-off, matches their print collateral"
+
+
+# #############################################################################
+#  PART TWO — DEFAULTS
+#  These work. Change them only with a specific reason, and write the reason
+#  down, because everything downstream assumes them.
+# #############################################################################
+
+# Sentiment and categorical seeds. The defaults are accessible and brand-neutral.
+# Override only when they clash with the client's identity.
+sentiment_seeds:
+  negative:     "#B34E4E"
+  positive:     "#308C9A"
+  warning:      "#E59F3B"
+  positive_alt: "#4E9972"   # used when variant is red-green
+
+categorical:
+  warm:         "#C09B66"   # contrast series when two families are not enough
+
+# How ramps behave.
+derivation:
+  neutrals_from: brand.primary
+  saturation_falloff: 0.45  # 0 = saturation stays flat across the ramp
+                            # 1 = the ends go almost grey
+  saturation_floor: 9
+  neutral_saturation: 10    # Neutrals keep the HUE of brand.primary at this
+                            # saturation at most. Raise it for tinted greys,
+                            # set 0 for pure greys.
+  body_from: neutral        # neutral | accent
+                            # neutral: reading text comes from the neutral ramp.
+                            # accent: reading text is the accent colour - every
+                            # table and label takes the brand colour.
+
+# Contrast targets. These are WCAG minimums, not preferences.
+# Lowering them produces a theme that passes validation and fails users.
+contrast:
+  heading:  7.0             # AAA
+  body:     4.5             # AA
+  muted:    4.5             # secondary text is STILL text
+  on_brand: 4.5             # text over brand surfaces
+  data:     3.0             # ColorId 0-7 against the canvas
+  enforce:  true            # false = colours are left as derived; the
+                            # validator still reports and fails the build
+
+# Type scale in POINTS. Power BI writes pt, never px.
+# These are the values already in production; they are not px numbers.
+typography_scale:
+  page_header:    22
+  subheader_1:    13
+  subheader_2:    12
+  viz_title:      12
+  viz_subtitle:   11
+  body:           11
+  data_label:     10
+  axis_label:     10
+  card_callout:   22
+  footnote:        9
+
+# Canvas detail.
+canvas_detail:
+  base_theme: Fluent2-CY26SU08   # Pins the Power BI base theme version, so a
+                                 # future release cannot shift your reports.
+  radius:     8
+  padding:    {left: 18, right: 15, top: 15, bottom: 15}
+
+# Which artefacts to emit.
+outputs:
+  filter_pane:  true       # false = leave the filter pane in Power BI's own colours
+  theme:         true       # Main_Theme.json      -> applied in Power BI
+  tokens_import: true       # Tokens.xlsx          -> SharePoint -> model -> fx
+  color_scheme:  true       # same workbook, readable sheet
+  design_system: true       # design-system.html   -> client-facing documentation
+  tmdl_measures: true       # tokens_measures.tmdl -> colour measures for fx

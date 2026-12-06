@@ -1,0 +1,106 @@
+# =============================================================================
+#  DVF - Style preset catalogue
+#
+#  CONTRACT, verified against a real PBIP (visualContainer schema 2.12.0):
+#
+#  Declaration in the theme
+#  ------------------------
+#    "cardVisual": {
+#      "*":            { ...estilo por defecto... },
+#      "DVF Compact":  { ...propiedades del preset... }
+#    }
+#  The preset name is a sibling key of "*". Fluent 2 also declares a
+#  "stylePreset": [{"name": "..."}] array inside "*" for tableEx and
+#  pivotTable, but not for the others: the sibling key is enough.
+#
+#  Assignment in visual.json
+#  -------------------------
+#    "visual": {
+#      "visualContainerObjects": {
+#        "stylePreset": [
+#          { "properties": { "name": { "expr": { "Literal": {
+#                "Value": "'DVF Compact'" } } } } }
+#        ]
+#      }
+#    }
+#  Three details that break it if missed:
+#    - it lives in visualContainerObjects, NOT in objects
+#    - the literal carries single quotes inside the string: "'Outline'"
+#    - Default = ABSENCE of the key, not the value 'Default'
+#
+#  NAMES RESERVED by Fluent 2 - do not redefine:
+#    charts:       Data labels, Straight line, Data labels - straight line
+#    tableEx:      None, None sparse, None condensed, Minimal, Sparse, Condensed
+#    pivotTable:   (los mismos que tableEx)
+#    actionButton: Outline, Transparent, Icon & Text
+#    navigators:   Tab
+#    advancedSlicerVisual: Tab
+#
+#  All DVF presets carry the "DVF " prefix to avoid collisions.
+#
+#  NOTE: the classic slicer does NOT expose presets in the format pane
+#  (verified in Desktop, August 2026). Its variants are applied by direct
+#  replacement in visual.json, not through presets.
+# =============================================================================
+
+cardVisual:
+  "DVF KPI Primary":
+    value:   {$id: default, fontSize: card_callout, fontColor: card.value.foreground}
+    label:   {$id: default, fontSize: body,         fontColor: card.label.foreground}
+    outline: {$id: default, show: true, lineColor: border.subtle}
+  "DVF KPI Secondary":
+    value:   {$id: default, fontSize: subheader_1, fontColor: text.body}
+    label:   {$id: default, fontSize: footnote,    fontColor: card.label.foreground}
+    outline: {$id: default, show: false}
+  "DVF KPI Emphasis":
+    value:   {$id: default, fontSize: card_callout, fontColor: text.onBrand}
+    label:   {$id: default, fontSize: body,         fontColor: text.onBrand}
+    fillCustom: {show: true, fillColor: surface.brand}
+    outline: {$id: default, show: false}
+
+tableEx:
+  "DVF Comfortable":
+    columnHeaders: {fontColor: table.header.foreground, backColor: table.header.background}
+    values:        {fontColor: table.values.foreground, fontSize: body}
+    grid:          {gridHorizontalColor: table.grid.color, rowPadding: 6}
+  "DVF Dense":
+    columnHeaders: {fontColor: table.header.foreground, backColor: table.header.background}
+    values:        {fontColor: table.values.foreground, fontSize: footnote}
+    grid:          {gridHorizontalColor: table.grid.color, rowPadding: 2}
+
+pivotTable:
+  "DVF Comfortable":
+    columnHeaders: {fontColor: table.header.foreground, backColor: table.header.background}
+    values:        {fontColor: table.values.foreground, fontSize: body}
+  "DVF Dense":
+    columnHeaders: {fontColor: table.header.foreground, backColor: table.header.background}
+    values:        {fontColor: table.values.foreground, fontSize: footnote}
+
+actionButton:
+  "DVF Primary":
+    fill: {fillColor: button.background}
+    text: {fontColor: text.onBrand, fontSize: body}
+  "DVF Secondary":
+    fill: {fillColor: surface.page}
+    text: {fontColor: text.body, fontSize: body}
+    outline: {lineColor: border.strong}
+  "DVF Nav Selected":
+    fill: {fillColor: surface.selected}
+    text: {fontColor: text.onSelected, fontSize: body}
+
+# IBCS presets for charts. The AC/PY/PL/FC notations are not decorative
+# styling: they are a reading convention. The same chart changes meaning
+# depending on which one is applied.
+barChart: &ibcs
+  "DVF IBCS Actual":
+    dataPoint: {fill: neutral.800}
+  "DVF IBCS Previous Year":
+    dataPoint: {fill: neutral.300}
+  "DVF IBCS Plan":
+    dataPoint: {fill: surface.page}
+  "DVF IBCS Forecast":
+    dataPoint: {fill: neutral.200}
+
+columnChart: *ibcs
+clusteredBarChart: *ibcs
+clusteredColumnChart: *ibcs

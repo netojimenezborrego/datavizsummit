@@ -1,0 +1,30 @@
+====================================================================
+DVF - VALIDATION REPORT
+====================================================================
+theme: Acme Seguros DVF   baseTheme: Fluent2-CY26SU08
+
+[1] BLOCK NAMES - 42 declared
+    OK: all names are valid
+
+[2] BASE THEME
+    OK: pinned to Fluent2-CY26SU08
+
+[3] DATA PALETTE - 32 colours
+    OK: 32 colours, no auto-generation
+    OK: no repeated colours
+    OK: the first 8 colours reach 3.0:1 on the page
+    note: 11 variants (after the first 8) are tints below 3.0:1 - fills only, not lines or small marks
+
+[4] TYPOGRAPHY
+    families in use: Segoe UI
+    textClasses: callout, title, header, label
+
+[5] TEXT CONTRAST - 0 below 4.5:1
+    OK: no text below AA
+
+[6] ROOT TEXT COLOURS - 0 below 4.5:1
+    OK: root colours and textClasses reach AA on the page
+
+====================================================================
+RESULT: PASSED
+====================================================================

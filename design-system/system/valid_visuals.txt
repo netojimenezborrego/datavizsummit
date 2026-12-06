@@ -1,0 +1,56 @@
+# Lista blanca de nombres de bloque de visualStyles.
+# Fuente primaria: Fluent2-CY26SU08.json extraido de un PBIP real (38 bloques).
+# Ampliada con tipos validos que la base no redefine.
+# Power BI IGNORA EN SILENCIO cualquier nombre fuera de esta lista.
+
+*
+page
+
+actionButton
+advancedSlicerVisual
+areaChart
+azureMap
+barChart
+basicShape
+bookmarkNavigator
+card   # no redefinido por Fluent2
+cardVisual
+clusteredBarChart
+clusteredColumnChart
+columnChart
+decompositionTreeVisual   # no redefinido por Fluent2
+donutChart
+esriVisual   # no redefinido por Fluent2
+filledMap   # no redefinido por Fluent2
+funnel   # no redefinido por Fluent2
+gauge   # no redefinido por Fluent2
+group
+hundredPercentStackedAreaChart
+hundredPercentStackedBarChart
+hundredPercentStackedColumnChart
+image
+keyDriversVisual   # no redefinido por Fluent2
+kpi
+lineChart
+lineClusteredColumnComboChart
+lineStackedColumnComboChart
+listSlicer
+map
+multiRowCard
+pageNavigator
+pieChart
+pivotTable
+pythonVisual   # no redefinido por Fluent2
+qnaVisual   # no redefinido por Fluent2
+ribbonChart
+scatterChart
+scriptVisual   # no redefinido por Fluent2
+shape
+shapeMap   # no redefinido por Fluent2
+slicer
+stackedAreaChart
+tableEx
+textSlicer
+textbox
+treemap   # no redefinido por Fluent2
+waterfallChart

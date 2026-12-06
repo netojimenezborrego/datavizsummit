@@ -1,0 +1,5 @@
+# Generated. Only real clients are kept in git; the reference and example
+# clients are test fixtures and are rebuilt on demand.
+out/reference/
+out/example-*/
+__pycache__/

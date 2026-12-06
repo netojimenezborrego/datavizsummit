@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{CLIENT}} — Power BI Design System</title>
+<style>
+  :root{
+    --brand:{{PRIMARY}}; --heading:{{HEADING}}; --body:{{BODY}};
+    --surface:{{SURFACE}}; --border:{{BORDER}}; --subtle:{{SUBTLE}};
+    --pos:{{POSITIVE}}; --neg:{{NEGATIVE}}; --warn:{{WARNING}};
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    --r:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--surface);color:var(--body);
+    font-family:{{FAMILY}},"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.55}
+  header{background:var(--brand);color:#fff;padding:56px 40px 44px}
+  header h1{margin:0 0 6px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+  header p{margin:0;opacity:.85;font-size:14px}
+  .facts{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
+  .facts div{font-size:13px}
+  .facts b{display:block;opacity:.7;font-weight:400;font-size:11px;
+    text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px}
+  nav{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);
+    padding:11px 40px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px;z-index:10}
+  nav a{color:var(--body);text-decoration:none;opacity:.72}
+  nav a:hover{opacity:1;color:var(--brand)}
+  main{max-width:1120px;margin:0 auto;padding:40px 40px 90px}
+  section{margin-bottom:50px;scroll-margin-top:60px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--heading);
+    margin:0 0 4px;font-weight:600}
+  .sub{font-size:12px;opacity:.55;margin:0 0 16px;padding-bottom:9px;
+    border-bottom:1px solid var(--border)}
+  h3{font-size:14px;color:var(--heading);margin:24px 0 10px;font-weight:600}
+  p{margin:0 0 12px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+  .sw{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:#fff}
+  .chip{min-width:94px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px}
+  .meta{padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .meta code{font-family:var(--mono);font-size:12px;color:var(--heading)}
+  .meta span{font-size:11px;opacity:.6;line-height:1.35}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+  th{text-align:left;background:var(--brand);color:#fff;padding:8px 12px;
+    font-weight:600;font-size:11.5px;letter-spacing:.04em}
+  td{padding:7px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  code{font-family:var(--mono);font-size:12.5px}
+  pre{background:var(--subtle);border:1px solid var(--border);border-radius:var(--r);
+    padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5}
+  .note{background:var(--subtle);border:1px solid var(--border);border-left:3px solid var(--brand);
+    border-radius:6px;padding:13px 17px;font-size:13px;margin:0 0 24px}
+  .warn{border-left-color:var(--warn)}
+  .bad{border-left-color:var(--neg)}
+  .cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;background:#fff}
+  .card h4{margin:0 0 6px;font-size:13px;color:var(--heading)}
+  .card p{font-size:12.5px;margin:0;opacity:.8}
+  .shadowdemo{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+  .shadowdemo div{background:#fff;border-radius:var(--r);padding:14px 18px;
+    font-size:11.5px;font-family:var(--mono);border:1px solid var(--border)}
+  .radii{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+  .radii div{background:var(--brand);color:#fff;width:74px;height:56px;display:flex;
+    align-items:center;justify-content:center;font-size:11px;font-family:var(--mono)}
+  .layout{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+    display:flex;height:132px;font-size:10px;color:#fff;margin-bottom:6px}
+  .layout .pane{background:var(--heading);display:flex;align-items:center;
+    justify-content:center;padding:6px;text-align:center}
+  .layout .main{flex:1;display:flex;flex-direction:column;background:var(--subtle);color:var(--body)}
+  .layout .row{display:flex;gap:5px;padding:5px;flex:1}
+  .layout .box{flex:1;background:#fff;border:1px solid var(--border);border-radius:4px;
+    display:flex;align-items:center;justify-content:center}
+  footer{border-top:1px solid var(--border);padding:22px 40px;font-size:12px;
+    opacity:.6;max-width:1120px;margin:0 auto}
+  .pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10.5px;
+    background:var(--subtle);border:1px solid var(--border);margin-right:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>{{CLIENT}}</h1>
+  <p>Power BI Design System</p>
+  <div class="facts">
+    <div><b>Version</b>{{VERSION}}</div>
+    <div><b>Base theme</b>{{BASETHEME}}</div>
+    <div><b>Canvas</b>{{CANVAS}}</div>
+    <div><b>Typeface</b>{{FAMILY}}</div>
+    <div><b>Generated</b>{{DATE}}</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#arch">Architecture</a>
+  <a href="#palette">Palette</a>
+  <a href="#datacolors">ThemeDataColor</a>
+  <a href="#type">Typography</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#elevation">Elevation</a>
+  <a href="#sentiment">Sentiment</a>
+  <a href="#components">Components</a>
+  <a href="#ibcs">IBCS</a>
+  <a href="#layouts">Layouts</a>
+  <a href="#fluent">Fluent 2</a>
+  <a href="#rebrand">Rebranding</a>
+  <a href="#lessons">Lessons</a>
+  <a href="#tokens">Tokens</a>
+</nav>
+
+
+<main>
+
+<div class="note">
+  This document is <strong>generated</strong>. It is not edited by hand: it is
+  regenerated from the client YAML by running the build. Any manual edit is lost on
+  the next run. To change a colour, edit the seed and regenerate.
+</div>
+
+<section id="arch">
+  <h2>Token architecture</h2>
+  <p class="sub">Seed → Derived → Alias → Component</p>
+
+  <p>The system starts from a very small number of decisions and computes the rest.
+  That computation is what makes it possible to change a corporate colour by editing
+  a single value.</p>
+
+  <div class="cols">
+    <div class="card"><h4>Seed</h4><p>The only brand decisions. They depend on nothing
+      else. These are the values that live in the client YAML.</p></div>
+    <div class="card"><h4>Derived</h4><p>Computed from a seed by a rule: luminosity
+      ramps or contrast resolution.</p></div>
+    <div class="card"><h4>Alias</h4><p>A semantic name pointing at another token. This
+      is the only layer that gets remapped when rebranding.</p></div>
+    <div class="card"><h4>Component</h4><p>The concrete destination in the theme JSON.
+      Never carries a value of its own: it always points at an alias.</p></div>
+  </div>
+
+  <h3>Why three tiers and not one</h3>
+  <p>A flat list of colours cannot answer the question that matters when a client
+  changes their identity: <em>which of these values were decisions, and which were
+  consequences?</em> Without that distinction every rebrand is a manual sweep through
+  every value, and every sweep is a chance to miss one.</p>
+  <p>With tiers, a rebrand touches the alias layer only. Global values are the raw
+  material, component tokens inherit automatically, and nothing has to be chased by
+  hand.</p>
+  {{TIERTABLE}}
+
+  <h3>Constraint-based derivation</h3>
+  <p>Rather than fixing a value, the system fixes a contrast target and solves for the
+  luminosity that satisfies it. The brand colour is kept untouched when it already
+  passes; it is only adjusted when it fails, and only by the minimum needed.</p>
+  <pre>text.heading = brand.primary
+    kept as-is if it already reaches {{C_HEADING}}:1 over surface.page
+    otherwise shifted in L to the first value that reaches it</pre>
+  <p>This is why the system works with any brand — light, dark, saturated or muted.
+  The rules are not calibrated to one particular colour. A rule written as
+  <em>"heading text is the primary darkened to L=28%"</em> works for one navy blue and
+  breaks on a yellow; a rule written as a contrast target survives both.</p>
+  {{CONTRASTTABLE}}
+
+  <h3>Surfaces that carry text</h3>
+  <p>A colour can be valid as a fill and at the same time unable to hold text: if it
+  sits in the middle luminosity band it fails against white text and against dark text
+  at once. When that happens the surface is adjusted until one of the two extremes
+  passes.</p>
+  {{TBSNOTE}}
+</section>
+
+<section id="palette">
+  <h2>Palette</h2>
+  <p class="sub">Seeds and derived ramps</p>
+
+  <h3>Seeds</h3>
+  <p>These are the only colour decisions in the system. Everything else on this page
+  is computed from them.</p>
+  <div class="grid">{{SEEDS}}</div>
+
+  <h3>Usage guidance</h3>
+  {{PALETTEUSE}}
+
+  <h3>Ramps</h3>
+  <p>For accent and highlight, hue and saturation are inherited from the seed; only luminosity steps. Neutrals keep only the hue of the primary, at a fixed low saturation, so they stay neutral whatever the brand is. Saturation
+  falls off toward the ends so that light and dark extremes do not look muddy. Step
+  names follow the luminosity convention: <code>900</code> is always the dark end and
+  <code>025</code> the near-white end, regardless of whether the brand itself is light
+  or dark.</p>
+  {{RAMPS}}
+</section>
+
+<section id="datacolors">
+  <h2>ThemeDataColor map</h2>
+  <p class="sub">32 slots · in a visual.json, ColorId 0 is the background, 1 the foreground and the palette starts at 2</p>
+  <div class="note">
+    32 colours are emitted because that is the convention across Power BI themes. With
+    fewer, Desktop auto-generates the remainder and stores them in the report: colours
+    nobody chose start appearing in charts. The first 8 slots are the base families and
+    are the ones actually consumed in practice; the rest are luminosity variants.
+  </div>
+  <div class="note warn">
+    Keep the leading slots monochromatic. Charts consume <code>dataColors</code>
+    sequentially, so a chart with many series will reach the later slots — and if
+    semantic colours live there, red and green appear in ordinary business series and
+    imply a variance that is not there.
+  </div>
+  {{DATACOLORS}}
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p class="sub">{{FAMILY}} · the unit of truth is the point</p>
+  <div class="note">
+    Power BI writes <strong>points</strong> into the theme, not pixels. The pixel
+    equivalent below is shown for reference only (pt × 4/3). Confusing the two units
+    shifts the entire type scale by 25% in one direction or the other.
+  </div>
+  {{TYPEROWS}}
+
+  <h3>Usage per level</h3>
+  {{TYPEUSE}}
+
+  <h3>Theme text classes</h3>
+  <p>Power BI needs only four root classes: <code>callout</code>, <code>title</code>,
+  <code>header</code> and <code>label</code>. The light, small, semibold and bold
+  variants are derived automatically. Declaring all twelve is unnecessary work and a
+  source of inconsistency, because the derived variants stop tracking their root.</p>
+  {{TEXTCLASSES}}
+
+  <div class="note warn">
+    Slicers are the exception worth memorising: they render from
+    <code>textSize</code>, not <code>fontSize</code>. Setting <code>fontSize</code> on
+    a slicer changes the JSON and changes nothing on screen.
+  </div>
+</section>
+
+<section id="spacing">
+  <h2>Spacing and canvas</h2>
+  <p class="sub">8-point grid · padding · canvas scale</p>
+  {{CANVASTABLE}}
+
+  <h3>8-point grid</h3>
+  <p>Every visual position and size should land on a multiple of the base unit. It is
+  what makes a page look ordered without anyone being able to say why.</p>
+  {{SPACING}}
+
+  <h3>Visual padding</h3>
+  {{PADDING}}
+
+  <div class="note warn">
+    Resizing the canvas does not rescale type. Visuals with no explicit size have
+    nothing to multiply, so the value has to be injected rather than scaled. The canvas
+    scale in the client YAML handles this at build time.
+  </div>
+</section>
+
+<section id="elevation">
+  <h2>Elevation and shape</h2>
+  <p class="sub">Shadows · corner radius · stroke</p>
+
+  <h3>Dual-layer shadow system</h3>
+  <p>Fluent 2 combines two layers for realistic depth: a <em>key</em> layer, tight and
+  directional, and an <em>ambient</em> layer, diffuse and omnidirectional. Power BI has
+  no native dual-layer shadow, so the ambient layer is simulated by raising blur and
+  lowering opacity.</p>
+  <div class="shadowdemo">{{SHADOWDEMO}}</div>
+  {{SHADOWS}}
+
+  <h3>Opacity relative to background</h3>
+  <p>A fixed-opacity shadow looks muddy over a dark background and disappears over a
+  light one. Opacity is computed from the luminosity of the surface it falls on:</p>
+  <pre>L  = 0.2126×R + 0.7152×G + 0.0722×B
+S1 = round(42 − 0.116×L)      key layer
+S2 = round(34 − 0.090×L)      ambient layer</pre>
+  {{SHADOWON}}
+
+  <h3>Corner radius taxonomy</h3>
+  <div class="radii">{{RADIIDEMO}}</div>
+  {{RADIUS}}
+  <div class="note warn">
+    No radius on elements that run to the canvas edge, and none on borders shared
+    between adjacent components.
+  </div>
+
+  <h3>Stroke weight</h3>
+  {{STROKE}}
+</section>
+
+<section id="sentiment">
+  <h2>Sentiment and highlighting</h2>
+  <p class="sub">Positive · negative · attention</p>
+  <div class="note bad">
+    <strong>Colour is never the only indicator of state.</strong> Every variance also
+    carries a symbol (▲ ▼) and text. Roughly one in twelve people cannot reliably
+    separate the red/green pair.
+  </div>
+  {{SENTIMENT}}
+  <p>The sentiment variant is chosen in the client YAML rather than by editing colours
+  individually. A brand whose corporate colour is already red or green needs a
+  different pair, or sentiment competes with identity.</p>
+  <div class="note warn">
+    Semantic colours do not belong in the leading <code>dataColors</code> slots. Their
+    place is conditional formatting and the later palette positions.
+  </div>
+</section>
+
+<section id="components">
+  <h2>Component specification</h2>
+  <p class="sub">Resolved tokens per component</p>
+  {{COMPONENTS}}
+
+  <h3>Style presets</h3>
+  <p>A preset is a named set of properties, declared in the theme and selectable from
+  the format pane. It is declared as a sibling key of <code>"*"</code> and assigned on
+  the visual:</p>
+  <pre>"visual": {
+  "visualContainerObjects": {
+    "stylePreset": [
+      { "properties": { "name": { "expr": { "Literal": {
+            "Value": "'DVF KPI Primary'" } } } } }
+    ]
+  }
+}</pre>
+  <div class="note warn">
+    Three details that break it if missed: it goes under
+    <code>visualContainerObjects</code>, not <code>objects</code>; the literal carries
+    single quotes inside the string; and <em>Default</em> is the
+    <strong>absence</strong> of the key, not the value <code>'Default'</code>.
+  </div>
+  {{PRESETS}}
+  <div class="note">
+    Card visuals carry several selectors. Setting a colour on the default selector
+    alone leaves the measure-specific ones inheriting from the theme, and the change
+    appears to apply only halfway.
+  </div>
+</section>
+
+<section id="ibcs">
+  <h2>IBCS notation</h2>
+  <p class="sub">Actual · previous year · plan · forecast</p>
+  <p>IBCS is not decoration: it is a reading convention. The same chart means different
+  things depending on which scenario is applied, and the fill communicates the scenario
+  before the legend does.</p>
+  {{IBCS}}
+  <h3>Choosing a visual for the story</h3>
+  {{IBCSCHART}}
+  <div class="note bad">
+    <strong>Always avoid:</strong> pie charts, donuts, gauges, 3D charts, radar charts,
+    and dual axes unless genuinely necessary.
+  </div>
+</section>
+
+<section id="layouts">
+  <h2>Layout patterns</h2>
+  <p class="sub">Four base arrangements</p>
+
+  <h3>1 — Dark left pane <span class="pill">most common</span></h3>
+  <div class="layout">
+    <div class="pane" style="width:28%">Logo · Navigation · Filters</div>
+    <div class="main"><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>Pane at roughly 28% width. Best for reports with heavy filtering needs.</p>
+
+  <h3>2 — Dark top pane</h3>
+  <div class="layout" style="flex-direction:column">
+    <div class="pane" style="height:26%">Top navigation</div>
+    <div class="main"><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>Pane at roughly 12% height. Good when horizontal space is needed for wide tables.</p>
+
+  <h3>3 — Full light layout</h3>
+  <div class="layout" style="flex-direction:column">
+    <div class="main"><div class="row"><div class="box">Logo + navigation</div></div><div class="row"><div class="box">KPI</div><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Core analysis</div></div></div>
+  </div>
+  <p>No dark panels. Clean and light. Works well for executive audiences.</p>
+
+  <h3>4 — Dark left + dark top <span class="pill">use sparingly</span></h3>
+  <div class="layout">
+    <div class="pane" style="width:24%">Navigation</div>
+    <div class="main"><div class="row" style="flex:0 0 30%"><div class="box" style="background:var(--heading);color:#fff">Top pane</div></div><div class="row"><div class="box">KPI</div><div class="box">KPI</div></div><div class="row"><div class="box">Analysis</div></div></div>
+  </div>
+  <p>The heaviest variant visually. Very colour-intense: worth reserving.</p>
+</section>
+
+<section id="fluent">
+  <h2>Fluent 2 foundation</h2>
+  <p class="sub">What the base provides and what the system overrides</p>
+
+  <p>From the <code>{{BASETHEME}}</code> base, Power BI already resolves much of the
+  structure: uniform padding, rounded corners, titles and subtitles on, axis titles off,
+  a 1920×1080 canvas, and button states for default, hover and pressed.</p>
+
+  <p>The system builds on that and overrides <strong>only what is identity</strong>:
+  colour, typography and its own presets. Every property left undeclared is one that
+  does not have to be maintained or validated.</p>
+
+  {{FLUENTTABLE}}
+
+  <h3>Where the base lives</h3>
+  <p>Power BI packages the base theme inside the project, under
+  <code>StaticResources/SharedResources/BaseThemes/</code>. It is not a black box: it
+  can be read, diffed and audited — which is how the whitelist of valid block names in
+  this system was built.</p>
+
+  <div class="note">
+    The theme declares <code>"baseTheme": "{{BASETHEME}}"</code>. The identifier
+    carries a release version, so it behaves like a dependency lock: if the base changes
+    in a future release, reports do not drift on their own.
+  </div>
+
+  <h3>Inherited principles</h3>
+  <div class="cols">
+    <div class="card"><h4>Never colour alone</h4><p>Every state is also carried by
+      shape, symbol or text, so meaning survives colour blindness and greyscale
+      printing.</p></div>
+    <div class="card"><h4>Hierarchy by weight</h4><p>Size and weight order the reading
+      before colour does. Colour is the last signal to reach for, not the first.</p></div>
+    <div class="card"><h4>Intentional density</h4><p>Spacing is a design decision, not
+      whatever was left over. The grid exists to be obeyed.</p></div>
+    <div class="card"><h4>Verified contrast</h4><p>No text below 4.5:1. Checked on
+      every build rather than trusted to review.</p></div>
+    <div class="card"><h4>Structure before decoration</h4><p>Padding, radius and
+      elevation carry more of the polish than any colour choice.</p></div>
+    <div class="card"><h4>Consistency over novelty</h4><p>A visual that behaves like
+      every other visual costs the reader nothing to learn.</p></div>
+  </div>
+</section>
+
+<section id="rebrand">
+  <h2>Rebranding guide</h2>
+  <p class="sub">From YAML to report</p>
+
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:36px">#</th><th>Step</th><th style="width:190px">Where</th></tr>
+    <tr><td>1</td><td>Edit the brand seeds</td><td><code>clients/&lt;slug&gt;.yaml</code></td></tr>
+    <tr><td>2</td><td>Run the build</td><td><code>python build.py</code></td></tr>
+    <tr><td>3</td><td>Read the validation report — this is the real work</td><td><code>validation.log</code></td></tr>
+    <tr><td>4</td><td>Upload the token workbook and refresh the model</td><td>SharePoint</td></tr>
+    <tr><td>5</td><td>Apply the theme</td><td><code>Main_Theme.json</code></td></tr>
+    <tr><td>6</td><td>Review by eye: slicers, dense pages, numeric sliders</td><td>Desktop</td></tr>
+  </table>
+
+  <div class="note warn">
+    Applying a theme <strong>does not override</strong> formatting set by hand on a
+    visual: those properties always win. A report with accumulated manual formatting
+    has to be cleaned before it can adopt the system.
+  </div>
+
+  <h3>Pre-delivery checks</h3>
+  <table>
+    <tr><th>Check</th><th style="width:190px">Automated</th></tr>
+    <tr><td>Block names valid</td><td>yes</td></tr>
+    <tr><td><code>baseTheme</code> declared</td><td>yes</td></tr>
+    <tr><td>32 data colours</td><td>yes</td></tr>
+    <tr><td>Single type family</td><td>yes</td></tr>
+    <tr><td>No text below 4.5:1</td><td>yes</td></tr>
+    <tr><td>Canvas scale applied</td><td>yes</td></tr>
+    <tr><td>Leading palette slots monochromatic</td><td>yes</td></tr>
+    <tr><td>Slicers and dense pages</td><td>no — needs Desktop</td></tr>
+    <tr><td>Numeric sliders readable</td><td>no — needs Desktop</td></tr>
+    <tr><td>Button states on hover</td><td>no — needs Desktop</td></tr>
+    <tr><td>Card selectors all covered</td><td>no — needs Desktop</td></tr>
+  </table>
+</section>
+
+<section id="lessons">
+  <h2>Lessons learned</h2>
+  <p class="sub">Failure modes observed on real projects</p>
+
+  <p>Each of these is a real failure, not a hypothetical. Most share a family
+  resemblance: Power BI fails silently rather than loudly, so the cost is not the bug
+  itself but the days spent before anyone notices it.</p>
+
+  <h3>1 — Reports without a registered theme</h3>
+  <p><strong>Symptom:</strong> charts show Microsoft's default rainbow — blue, orange,
+  grey, yellow — regardless of what the design says.</p>
+  <p><strong>Cause:</strong> the report was built on the shared base theme only. No
+  custom theme file was ever created or registered.</p>
+  <p><strong>Fix:</strong> create the theme and register it in the report definition.
+  Nothing downstream works until this exists.</p>
+
+  <h3>2 — Semantic colours bleeding into data series</h3>
+  <p><strong>Symptom:</strong> red and green bars appear among ordinary business
+  series, implying a variance that is not there.</p>
+  <p><strong>Cause:</strong> charts consume <code>dataColors</code> sequentially. A
+  chart with a dozen series reaches the slots where semantic colours were placed.</p>
+  <p><strong>Fix:</strong> keep the leading slots monochromatic. Semantic colours
+  belong in conditional formatting and in the later palette positions.</p>
+
+  <h3>3 — Slicer font size: textSize, not fontSize</h3>
+  <p><strong>Symptom:</strong> the font size is updated and the slicer looks exactly
+  the same.</p>
+  <p><strong>Cause:</strong> slicers render from <code>textSize</code>.
+  <code>fontSize</code> exists in the JSON and is simply not the controlling
+  property.</p>
+  <p><strong>Fix:</strong> set <code>textSize</code>. And size slicers per context —
+  different slicer types and different pages need different values, so bulk updates
+  cause regressions where the text was already correct.</p>
+
+  <h3>4 — Card selectors inherit silently</h3>
+  <p><strong>Symptom:</strong> after a rebrand some card values become unreadable,
+  occasionally white on white.</p>
+  <p><strong>Cause:</strong> cards with several measures carry a separate colour entry
+  per selector. Setting only the default leaves the rest inheriting from the theme's
+  structural foreground.</p>
+  <p><strong>Fix:</strong> cover every entry, not just the first.</p>
+
+  <h3>5 — Canvas resizing does not rescale type</h3>
+  <p><strong>Symptom:</strong> fonts look microscopic after enlarging the canvas.</p>
+  <p><strong>Cause:</strong> visuals with no explicit font size have nothing to scale.
+  There is no value to multiply.</p>
+  <p><strong>Fix:</strong> inject the value rather than scale it. The canvas scale in
+  the client YAML does this at build time.</p>
+
+  <h3>6 — Invalid block names are ignored silently</h3>
+  <p><strong>Symptom:</strong> a whole block of theme configuration has no effect and
+  no error appears.</p>
+  <p><strong>Cause:</strong> the block name does not exist in the schema. Common
+  near-misses are the plain-language name instead of the internal one.</p>
+  <p><strong>Fix:</strong> validate against a whitelist extracted from the real base
+  theme. This is the single highest-value check in the validator.</p>
+
+  <h3>7 — Manual formatting outranks the theme</h3>
+  <p><strong>Symptom:</strong> a new theme is applied, most of the report changes, and
+  a handful of visuals keep the old identity.</p>
+  <p><strong>Cause:</strong> anything set through the format pane is stored on the
+  visual itself and takes precedence over any theme, forever.</p>
+  <p><strong>Fix:</strong> strip the inline properties the theme now covers. Until then
+  a legacy report cannot adopt the system just by having the theme applied.</p>
+
+  <h3>8 — A brand colour that cannot carry text</h3>
+  <p><strong>Symptom:</strong> a button or header looks right to the designer and is
+  unreadable to part of the audience.</p>
+  <p><strong>Cause:</strong> a colour in the middle luminosity band fails against light
+  text and dark text simultaneously. Nothing flags it.</p>
+  <p><strong>Fix:</strong> resolve text-bearing surfaces by constraint instead of
+  choosing them. The graph does this automatically.</p>
+
+  <h3>9 — Changing visual type by editing JSON</h3>
+  <p><strong>Symptom:</strong> the file no longer opens, or the visual renders empty.</p>
+  <p><strong>Cause:</strong> the JSON structures of different visual types are not
+  interchangeable.</p>
+  <p><strong>Fix:</strong> change the type in Desktop and read the file back.</p>
+
+  <h3>10 — Structural validation is not visual validation</h3>
+  <p><strong>Symptom:</strong> everything passes and something still looks wrong.</p>
+  <p><strong>Cause:</strong> a structurally valid theme can still render badly. Text
+  can collide, a slicer can clip, a dense page can crowd.</p>
+  <p><strong>Fix:</strong> no build replaces opening the report. Treat the validation
+  report as the floor, not the ceiling.</p>
+</section>
+
+<section id="tokens">
+  <h2>Índice de tokens</h2>
+  <p class="sub">Todos los tokens con su origen y regla</p>
+  {{TOKENS}}
+</section>
+
+</main>
+
+<footer>
+  Generated by the design system build. The origin column states which seed each
+  token derives from and under which rule. To reproduce this document:
+  <code>python build.py --client {{SLUG}}</code>
+</footer>
+
+</body>
+</html>
