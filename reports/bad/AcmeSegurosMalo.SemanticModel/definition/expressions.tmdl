@@ -1,0 +1,5 @@
+/// Fabric workspace that holds the lakehouse with Tokens.xlsx.
+expression WorkspaceId = "6a214ec1-6251-49ca-b372-202f54fa0979" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+/// Lakehouse that holds Tokens.xlsx in its Files folder.
+expression LakehouseId = "378fb4ca-94a9-443e-bb84-5f713128ef8d" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

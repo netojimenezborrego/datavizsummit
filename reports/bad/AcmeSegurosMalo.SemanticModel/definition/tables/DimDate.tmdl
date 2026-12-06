@@ -1,0 +1,59 @@
+/// Calendar at daily grain, one row per date from 2024-01-01 to 2025-12-31.
+table DimDate
+	dataCategory: Time
+
+	/// Date as yyyymmdd. Key used by FactClaim.
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	/// Month 1 to 12. Sorts Month.
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNumber
+
+	/// First day of the month. Axis for monthly trends.
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ldzNiibZeUXhe8lxG2rvEyd+hgLLA4PsgTUTGliiEQIhCWMbdPfOAjtjfSHz1TrQUMkOFnR3PtQ7O7/5Tb91+5Zv+enj+0//8C2f/3z89P3nnz5+/fnT54df/vnnj5fPv/3p/7Jir88G9uGzDfvms4l9+mzHvvvswH747MR++uzCfuks3+4933wGJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKBpQMr2RAydBKeh+qPg7VJ59/+vl3Hy+f76zY67OBffhsw775bGKfPtux7z47sB8+O7GfPruwXzq7D1Ufh+p9BiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiXVSsZ9OsbjdHz+Zn717//x8fL5zoq9PhvYh8827JvPJvbpsx377rMD++GzE/vpswv7pbP7dIzH6XifQUm8kkBJvJJASbySQEm8kkBJvJJASbySQEm8kkBJvJJASbySQkm9kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kgElwysZUDK0ku0+VBsP1aeXzz9+8bs7216zYq/PBvbhsw375rOJffpsx7777MB++OzEfvrswn7p7D5UGw/VDzMoiVcSKIlXEiiJVxIoiVcSKIlXEiiJVxIoiVcSKIlXEiiJV1IoqVdSKKlXUiipV1IoqVdSKKlXUiipV1IoqVdSKKlXUiipV1IoqVcyoGRoJfO+OPNxceb3Q/W3j5fPd1bs9dnAPny2Yd98NrFPn+3Yd58d2A+fndhPn13YL53dF2c+Ls77DErilQRK4pUESuKVBErilQRK4pUESuKVBErilQRK4pUESuKVFErqlRRK6pUUSuqVFErqlRRK6pUUSuqVFErqlRRK6pUUSuqVFErqlQwoGV7JgJKhlez3odofh+rzf/E//9efP14+31mx12cD+/DZhn3z2cQ+fbZj3312YD98dmI/fXZhv3R2H6r9cajeZ1ASryRQEq8kUBKvJFASryRQEq8kUBKvJFASryRQEq8kUBKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvpFBSr2RAydBKjvviHLw4n7/B43v2p4+Xz3dW7PXZwD58tmHffDaxT5/t2HefHdgPn53YT59d2C+d3Rfn4MX5YQYl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoGlAyvZEDJ0ErO+1Cdj0P1+R/9iz/85ePl850Ve302sA+fbdg3n03s02c79t1nB/bDZyf202cX9ktn96E6H4fqfQYl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoGlAyvZEDJ0Equ+1Bdj0P1+W//bz//9ePl850Ve302sA+fbdg3n03s02c79t1nB/bDZyf202cX9ktn96G6HofqfQYl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoGlAyrJN++Lk6+8eJ8/iq+/+X0r7//z4+X73dX7F3oBvax0G3Yt4VuYp8L3Y59X+gO7MdCd2I/F7oL++W7r9PzueP0/LiDlyx4CbxkwUvgJQteAi9Z8BJ4yYKXwEsWvAResuAl8JIFL4GXLHgpvHTBS+GlC14KL13wUnjpgpfCSxe8FF664KXw0gUvhZcueCm8dMFL4aULXga8jAUvA16G93K/0pA879jnl3/5y39/vHy/u2LvQjewj4Vuw74tdBP7XOh27PtCd2A/FroT+7nQXdgv3913LM879r6Dlyx4CbxkwUvgJQteAi9Z8BJ4yYKXwEsWvAResuAl8JIFL4GXLHgpvHTBS+GlC14KL13wUnjpgpfCSxe8FF664KXw0gUvhZcueCm8dMFL4aULXga8DO/lfowhfd6jTxH/+Mfff7x8v7ti70I3sI+FbsO+LXQT+1zoduz7QndgPxa6E/u50F3YL9/d96jPe/S+g5cseAm8ZMFL4CULXgIvWfASeMmCl8BLFrwEXrLgJfCSBS+Blyx4Kbx0wUvhpQteCi9d8FJ46YKXwksXvBReuuCl8NIFL4WXLngpvHTBS+GlC14GvIwFLwNehvUyv16/m3j9bv79W0Tz5S2i+fX63cTrdyob2IfPNuybzyb26bMd++6zA/vhsxP76bML+6Wz/z1fE6/fqQxK4pUESuKVBErilQRK4pUESuKVBErilQRK4pUESuKVBErilRRK6pUUSuqVFErqlRRK6pUUSuqVFErqlRRK6pUUSuqVFErqlRRK6pUMKBleyYCSoZX0PlR9HCq+fDRfXj6aX6/fTbx+p7KBffhsw775bGKfPtux7z47sB8+O7GfPruwXzq7D1Ufh+p9BiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKAiXxSgIl8UoCJfFKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJfVKCiX1Sgol9UoKJdVKxn0DxuMG8FGh+fKo0Px6xm7iGTuVDezDZxv2zWcT+/TZjn332YH98NmJ/fTZhf3S2X0DxuMGvM+gJF5JoCReSaAkXkmgJF5JoCReSaAkXkmgJF5JoCReSaAkXkmhpF5JoaReSaGkXkmhpF5JoaReSaGkXkmhpF5JoaReSaGkXkmhpF7JgJLhlQwoGVrJdh+qjYfq8RbRfHmLaH49YzfxjJ3KBvbhsw375rOJffpsx7777MB++OzEfvrswn7p7D5UGw/VDzMoiVcSKIlXEiiJVxIoiVcSKIlXEiiJVxIoiVcSKIlXEiiJV1IoqVdSKKlXUiipV1IoqVdSKKlXUiipV1IoqVdSKKlXUiipV1IoqVcyoGRoJfO+OPNxcfio0Hx5VGh+PWM38Yydygb24bMN++aziX36bMe+++zAfvjsxH767MJ+6ey+OPNxcd5nUBKvJFASryRQEq8kUBKvJFASryRQEq8kUBKvJFASryRQEq+kUFKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvZEDJ8EoGlAytZL8P1f44VHyLaL68RTS/nrGbeMZOZQP78NmGffPZxD59tmPffXZgP3x2Yj99dmG/dHYfqv1xqN5nUBKvJFASryRQEq8kUBKvJFASryRQEq8kUBKvJFASryRQEq+kUFKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvpFBSr6RQUq+kUFKvZEDJ0EqO++IcvDiPR4Xmy6NC8+sZu4ln7FQ2sA+fbdg3n03s02c79t1nB/bDZyf202cX9ktn98U5eHF+mEFJvJJASbySQEm8kkBJvJJASbySQEm8kkBJvJJASbySQEm8kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZIBJcMrGVAytJLzPlTn41DxUaH58qjQ/HrGbuIZO5UN7MNnG/bNZxP79NmOfffZgf3w2Yn99NmF/dLZfajOx6F6n0FJvJJASbySQEm8kkBJvJJASbySQEm8kkBJvJJASbySQEm8kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZIBJcMrGVAytJLrPlTX41DxLaL58hbR/HrGbuIZO5UN7MNnG/bNZxP79NmOfffZgf3w2Yn99NmF/dLZfaiux6F6n0FJvJJASbySQEm8kkBJvJJASbySQEm8kkBJvJJASbySQEm8kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZJCSb2SQkm9kkJJvZIBJcMq+XrGbuIZu/n/PBs0X54Nml/P2E08Y+e6gX0sdBv2baGb2OdCt2PfF7oD+7HQndjPhe7Cfvnu6/Tcz9i5Dl6y4CXwkgUvgZcseAm8ZMFL4CULXgIvWfASeMmCl8BLFrwEXrLgpfDSBS+Fly54Kbx0wUvhpQteCi9d8FJ46YKXwksXvBReuuCl8NIFL4WXLngZ8DIWvAx4Gd7L/dxC8rxjfG5ovjw3NHO/t5A879j7bmAfC92GfVvoJva50O3Y94XuwH4sdCf2c6G7sF++u+9YnnfsfQcvWfASeMmCl8BLFrwEXrLgJfCSBS+Blyx4CbxkwUvgJQteAi9Z8FJ46YKXwksXvBReuuCl8NIFL4WXLngpvHTBS+GlC14KL13wUnjpgpfCSxe8DHgZ3sv9qkL6vEd8Nmi+PhuU+1mF9HmP3ncD+1joNuzbQjexz4Vux74vdAf2Y6E7sZ8L3YX98t19j/q8R+87eMmCl8BLFrwEXrLgJfCSBS+Blyx4CbxkwUvgJQteAi9Z8BJ4yYKXwksXvBReuuCl8NIFL4WXLngpvHTBS+GlC14KL13wUnjpgpfCSxe8FF664GXAy1jwMuBlCC+//R8=", BinaryEncoding.Base64), Compression.Deflate)), {"DateKey", "Date", "Year", "Quarter", "MonthNumber", "Month", "MonthStart"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"Month", type text}, {"MonthStart", type date}}, "en-US")
+				in
+				    Tipos

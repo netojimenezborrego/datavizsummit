@@ -1,0 +1,15 @@
+relationship 'FactClaim to DimDate'
+	fromColumn: FactClaim.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 'FactClaim to DimProduct'
+	fromColumn: FactClaim.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 'FactClaim to DimRegion'
+	fromColumn: FactClaim.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship 'FactClaim to DimChannel'
+	fromColumn: FactClaim.ChannelKey
+	toColumn: DimChannel.ChannelKey

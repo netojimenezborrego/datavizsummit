@@ -8,6 +8,7 @@ Mismas paginas, mismos visuales y mismos campos; cambia SOLO la forma:
   - tipografias, tamanos y negritas mezclados
   - titulos, bordes y fondos inconsistentes
   - posiciones desalineadas, sin alt text, sin presets
+Lleva una copia propia del modelo (AcmeSegurosMalo.SemanticModel).
 Es determinista (semilla fija): el limpiador (clean.py) siempre ve lo mismo.
 
 Uso:  python3 scripts/make_bad_report.py     (tras scripts/build_report.py)
@@ -217,6 +218,21 @@ def main():
     for d in (BAD / "pages").iterdir():
         if d.is_dir() and d.name not in keep:
             shutil.rmtree(d)
+    # modelo propio: Fabric Git no resuelve byPath hacia otra carpeta (error de dependencia)
+    import uuid
+    src = ROOT / "reports/good/AcmeSeguros.SemanticModel"
+    dst = ROOT / "reports/bad/AcmeSegurosMalo.SemanticModel"
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+    plat = json.loads((dst / ".platform").read_text())
+    plat["metadata"]["displayName"] = "AcmeSegurosMalo"
+    plat["config"]["logicalId"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "datavizsummit/AcmeSegurosMalo.SemanticModel"))
+    (dst / ".platform").write_text(json.dumps(plat, indent=2) + "\n", encoding="utf-8")
+    pbir = BAD.parent / "definition.pbir"
+    d = json.loads(pbir.read_text())
+    d["datasetReference"]["byPath"]["path"] = "../AcmeSegurosMalo.SemanticModel"
+    pbir.write_text(json.dumps(d, indent=2) + "\n", encoding="utf-8")
     print("OK: reporte malo generado")
 
 

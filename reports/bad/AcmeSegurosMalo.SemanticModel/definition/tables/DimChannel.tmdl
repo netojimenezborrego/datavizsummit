@@ -1,0 +1,24 @@
+/// One row per distribution channel.
+table DimChannel
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column Channel
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Channel
+
+	partition DimChannel = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i4421FFyTE/NK0lVitWJNtJRcirKz04tAnGMdZT883Iy88AyJjpKIak5qWmHN+dlJucrxcYCAA==", BinaryEncoding.Base64), Compression.Deflate)), {"ChannelKey", "Channel"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"ChannelKey", Int64.Type}, {"Channel", type text}}, "en-US")
+				in
+				    Tipos
