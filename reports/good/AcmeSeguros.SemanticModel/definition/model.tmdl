@@ -1,0 +1,12 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table FactClaim
+ref table DimDate
+ref table DimProduct
+ref table DimRegion
+ref table DimChannel
+ref table Medidas
+ref table Tokens

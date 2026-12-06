@@ -1,0 +1,45 @@
+// Pruebas del modelo AcmeSeguros. Ejecutar en DAX query view (Desktop o servicio).
+// Cada consulta devuelve una fila por comprobacion con Esperado, Obtenido y Resultado.
+// Valores esperados: tests/expected.json (los genera scripts/build_model.py).
+
+EVALUATE
+VAR Tol = 0.0001
+RETURN
+UNION(
+    ROW("Prueba", "Filas FactClaim", "Esperado", 50000, "Obtenido", COUNTROWS(FactClaim), "Resultado", IF(ABS(COUNTROWS(FactClaim) - 50000) <= Tol * MAX(1, ABS(50000)), "OK", "FALLA")),
+    ROW("Prueba", "Filas DimDate", "Esperado", 731, "Obtenido", COUNTROWS(DimDate), "Resultado", IF(ABS(COUNTROWS(DimDate) - 731) <= Tol * MAX(1, ABS(731)), "OK", "FALLA")),
+    ROW("Prueba", "Filas DimProduct", "Esperado", 8, "Obtenido", COUNTROWS(DimProduct), "Resultado", IF(ABS(COUNTROWS(DimProduct) - 8) <= Tol * MAX(1, ABS(8)), "OK", "FALLA")),
+    ROW("Prueba", "Filas DimRegion", "Esperado", 6, "Obtenido", COUNTROWS(DimRegion), "Resultado", IF(ABS(COUNTROWS(DimRegion) - 6) <= Tol * MAX(1, ABS(6)), "OK", "FALLA")),
+    ROW("Prueba", "Filas DimChannel", "Esperado", 4, "Obtenido", COUNTROWS(DimChannel), "Resultado", IF(ABS(COUNTROWS(DimChannel) - 4) <= Tol * MAX(1, ABS(4)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros", "Esperado", 50000, "Obtenido", [Siniestros], "Resultado", IF(ABS([Siniestros] - 50000) <= Tol * MAX(1, ABS(50000)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros pagados", "Esperado", 34036, "Obtenido", [Siniestros pagados], "Resultado", IF(ABS([Siniestros pagados] - 34036) <= Tol * MAX(1, ABS(34036)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros rechazados", "Esperado", 5859, "Obtenido", [Siniestros rechazados], "Resultado", IF(ABS([Siniestros rechazados] - 5859) <= Tol * MAX(1, ABS(5859)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros abiertos", "Esperado", 10105, "Obtenido", [Siniestros abiertos], "Resultado", IF(ABS([Siniestros abiertos] - 10105) <= Tol * MAX(1, ABS(10105)), "OK", "FALLA")),
+    ROW("Prueba", "Importe reclamado", "Esperado", 94165602.11, "Obtenido", [Importe reclamado], "Resultado", IF(ABS([Importe reclamado] - 94165602.11) <= Tol * MAX(1, ABS(94165602.11)), "OK", "FALLA")),
+    ROW("Prueba", "Importe pagado", "Esperado", 54415960.73, "Obtenido", [Importe pagado], "Resultado", IF(ABS([Importe pagado] - 54415960.73) <= Tol * MAX(1, ABS(54415960.73)), "OK", "FALLA")),
+    ROW("Prueba", "% Pagado", "Esperado", 0.68072, "Obtenido", [% Pagado], "Resultado", IF(ABS([% Pagado] - 0.68072) <= Tol * MAX(1, ABS(0.68072)), "OK", "FALLA")),
+    ROW("Prueba", "% Rechazado", "Esperado", 0.11718, "Obtenido", [% Rechazado], "Resultado", IF(ABS([% Rechazado] - 0.11718) <= Tol * MAX(1, ABS(0.11718)), "OK", "FALLA")),
+    ROW("Prueba", "% Abierto", "Esperado", 0.2021, "Obtenido", [% Abierto], "Resultado", IF(ABS([% Abierto] - 0.2021) <= Tol * MAX(1, ABS(0.2021)), "OK", "FALLA")),
+    ROW("Prueba", "Días medios de cierre", "Esperado", 39.048954, "Obtenido", [Días medios de cierre], "Resultado", IF(ABS([Días medios de cierre] - 39.048954) <= Tol * MAX(1, ABS(39.048954)), "OK", "FALLA"))
+)
+ORDER BY [Resultado] DESC, [Prueba]
+
+// Por linea de producto: Siniestros, Importe pagado y % Rechazado
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimProduct[ProductLine],
+    "Siniestros", [Siniestros],
+    "Importe pagado", [Importe pagado],
+    "% Rechazado", [% Rechazado]
+)
+ORDER BY DimProduct[ProductLine]
+
+// Esperado por linea:
+//   Auto: Siniestros=17152, Importe pagado=19416608.13, % Rechazado=0.114564
+//   Comercio: Siniestros=6517, Importe pagado=13647926.39, % Rechazado=0.116158
+//   Hogar: Siniestros=12922, Importe pagado=8431034.08, % Rechazado=0.12057
+//   Salud: Siniestros=11457, Importe pagado=5479137.76, % Rechazado=0.117745
+//   Vida: Siniestros=1952, Importe pagado=7441254.37, % Rechazado=0.117828
+
+// Tokens: 161 filas y 116 medidas _Color ocultas (comprobar en Model view)
+EVALUATE ROW("Filas Tokens", COUNTROWS(Tokens), "Color Seed Brand Primary", [_Color Seed Brand Primary])

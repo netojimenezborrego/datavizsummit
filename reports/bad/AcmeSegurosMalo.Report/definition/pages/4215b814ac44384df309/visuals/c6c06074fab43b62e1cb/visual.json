@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c6c06074fab43b62e1cb",
+  "position": {
+    "x": 661,
+    "y": 116,
+    "z": 4000,
+    "height": 496,
+    "width": 624,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el modelo. El tema cambia todo lo demás al aplicarlo y sincronizar.",
+                    "textStyle": {
+                      "fontFamily": "Comic Sans MS",
+                      "fontSize": "29px",
+                      "fontWeight": "bold",
+                      "color": "#1F3A5F"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "right"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

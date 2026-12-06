@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "db1cf0d931307242a1f6",
+  "position": {
+    "x": 32,
+    "y": 32,
+    "z": 1000,
+    "height": 63,
+    "width": 759,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Siniestros 2024-2025: ¿cuánto se paga y cuánto tarda en cerrarse?",
+                    "textStyle": {
+                      "fontSize": "22px",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+/// One row per insurance product.
+table DimProduct
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	/// Line of business: Auto, Hogar, Salud, Vida or Comercio.
+	column ProductLine
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductLine
+
+	column ProductName
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Xc5NCsIwEIbhqwyzzsZ/typI3RUVN6WLkIQykHQkSQWP4xk8Qi9m0tZNV2/gmcBXVQuBhy4yjoE7a4YrmdAw1qJaztR4ZTyHTCuBBTfS41Q4sXtaE4d/6zke+08gNdhG4E3aTuNUOEtHltJxwu0cL62mF+lO2sw7gQ/SEsdA6Tkapaj/tln3AtOItJHy4v8TyrczWNc/", BinaryEncoding.Base64), Compression.Deflate)), {"ProductKey", "ProductLine", "ProductName"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"ProductKey", Int64.Type}, {"ProductLine", type text}, {"ProductName", type text}}, "en-US")
+				in
+				    Tipos

@@ -1,0 +1,78 @@
+/// Measures of the claims model. It holds no data.
+table Medidas
+
+	/// Number of claims. One claim is one row of FactClaim.
+	measure Siniestros = COUNTROWS ( 'FactClaim' )
+		formatString: #,##0
+		displayFolder: Volumen
+
+	/// Claims whose status is Pagado.
+	measure 'Siniestros pagados' = CALCULATE ( [Siniestros], 'FactClaim'[Status] = "Pagado" )
+		formatString: #,##0
+		displayFolder: Volumen
+
+	/// Claims whose status is Rechazado.
+	measure 'Siniestros rechazados' = CALCULATE ( [Siniestros], 'FactClaim'[Status] = "Rechazado" )
+		formatString: #,##0
+		displayFolder: Volumen
+
+	/// Claims still Abierto.
+	measure 'Siniestros abiertos' = CALCULATE ( [Siniestros], 'FactClaim'[Status] = "Abierto" )
+		formatString: #,##0
+		displayFolder: Volumen
+
+	/// Sum of the amount claimed, whatever the status.
+	measure 'Importe reclamado' = SUM ( 'FactClaim'[ClaimedAmount] )
+		formatString: #,##0
+		displayFolder: Importes
+
+	/// Sum of the amount paid. Only Pagado claims carry an amount.
+	measure 'Importe pagado' = SUM ( 'FactClaim'[PaidAmount] )
+		formatString: #,##0
+		displayFolder: Importes
+
+	/// Paid amount over claimed amount. Includes open and rejected claims in the denominator by design.
+	measure '% Cobertura' = DIVIDE ( [Importe pagado], [Importe reclamado] )
+		formatString: 0.0%
+		displayFolder: Importes
+
+	/// Share of claims that are Pagado, by number of claims.
+	measure '% Pagado' = DIVIDE ( [Siniestros pagados], [Siniestros] )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	/// Share of claims that are Rechazado, by number of claims.
+	measure '% Rechazado' = DIVIDE ( [Siniestros rechazados], [Siniestros] )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	/// Share of claims still Abierto, by number of claims.
+	measure '% Abierto' = DIVIDE ( [Siniestros abiertos], [Siniestros] )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	/// Average days to close. Open claims have no value and are left out.
+	measure 'Días medios de cierre' = AVERAGE ( 'FactClaim'[DaysToClose] )
+		formatString: 0.0
+		displayFolder: Tiempos
+
+	/// Average days to close for claims that ended Pagado.
+	measure 'Días medios de cierre (pagados)' = CALCULATE ( [Días medios de cierre], 'FactClaim'[Status] = "Pagado" )
+		formatString: 0.0
+		displayFolder: Tiempos
+
+	/// Placeholder column so the table can exist.
+	column Columna
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = Int64.Type], {{1}})
+				in
+				    Origen

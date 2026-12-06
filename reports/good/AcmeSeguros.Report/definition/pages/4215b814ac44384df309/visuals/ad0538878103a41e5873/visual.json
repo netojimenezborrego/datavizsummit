@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ad0538878103a41e5873",
+  "position": {
+    "x": 32,
+    "y": 119,
+    "z": 3000,
+    "height": 496,
+    "width": 603,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Una fuente de verdad. El color vive en el archivo del cliente (tres colores de marca y una tipografía). El build genera el tema, el Excel de tokens, las medidas y la documentación.",
+                    "textStyle": {
+                      "fontSize": "18px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b61a317d8a4a72db884f",
+  "position": {
+    "x": 1285,
+    "y": 119,
+    "z": 5000,
+    "height": 496,
+    "width": 603,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Antes de publicar. Validación en PASSED, Excel y tema actualizados a la vez, reporte revisado página por página en Power BI Desktop.",
+                    "textStyle": {
+                      "fontSize": "18px"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

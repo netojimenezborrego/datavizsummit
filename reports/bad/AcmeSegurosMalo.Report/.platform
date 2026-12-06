@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AcmeSegurosMalo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f4ff848-5c0b-44f8-bd60-14a866a2b427"
+  }
+}

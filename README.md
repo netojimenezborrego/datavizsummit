@@ -11,8 +11,11 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | `design-system/clients/acme.yaml` | Marca ficticia de la demo |
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
-| `reports/bad/` | Reporte mal diseñado, generado a partir del bueno (pendiente) |
-| `reports/good/` | Reporte bien organizado con el tema (pendiente) |
+| `reports/good/` | `AcmeSeguros.SemanticModel` (modelo TMDL con datos incrustados) y `AcmeSeguros.Report` (3 páginas, tema Acme) |
+| `reports/bad/` | `AcmeSegurosMalo.Report`: mismo contenido con formato manual disperso; usa el modelo de `reports/good/` |
+| `scripts/` | `build_model.py`, `build_report.py` (reporte bueno), `make_bad_report.py` (reporte malo) |
+| `tests/` | `expected.json` y `model-checks.dax` (consultas DAX de verificación) |
+| `_brief/report-spec.md` | Especificación aprobada del reporte |
 
 ## Generar el tema de Acme
 
@@ -24,11 +27,19 @@ python build.py --client acme
 
 Debe terminar con `RESULT: PASSED` en `out/acme/validation.log`.
 
+## Regenerar modelo y reportes
+
+```bash
+python3 scripts/build_model.py        # modelo + tests/expected.json
+python3 scripts/build_report.py       # reporte bueno
+python3 scripts/make_bad_report.py    # reporte malo (a partir del bueno)
+```
+
 ## Estado
 
 - [x] Generador DVF copiado, sin datos de clientes reales.
 - [x] Marca Acme definida y tema validado.
 - [x] Dataset sintético de seguros (50.000 siniestros, 2024-2025).
-- [ ] Reporte bien organizado.
-- [ ] Reporte mal diseñado y limpieza.
+- [x] Modelo semántico y reporte bien organizado (generados y validados con `powerbi-report-author validate`).
+- [x] Reporte mal diseñado; el limpiador lo detecta en ensayo (`clean.py --client acme --report reports/bad`).
 - [ ] Prueba en Power BI Desktop y publicación en el workspace de trial.

@@ -1,0 +1,46 @@
+{
+  "rows": {
+    "FactClaim": 50000,
+    "DimDate": 731,
+    "DimProduct": 8,
+    "DimRegion": 6,
+    "DimChannel": 4
+  },
+  "Siniestros": 50000,
+  "Siniestros pagados": 34036,
+  "Siniestros rechazados": 5859,
+  "Siniestros abiertos": 10105,
+  "Importe reclamado": 94165602.11,
+  "Importe pagado": 54415960.73,
+  "% Pagado": 0.68072,
+  "% Rechazado": 0.11718,
+  "% Abierto": 0.2021,
+  "Días medios de cierre": 39.048954,
+  "by_product_line": {
+    "Auto": {
+      "Siniestros": 17152,
+      "Importe pagado": 19416608.13,
+      "% Rechazado": 0.114564
+    },
+    "Comercio": {
+      "Siniestros": 6517,
+      "Importe pagado": 13647926.39,
+      "% Rechazado": 0.116158
+    },
+    "Hogar": {
+      "Siniestros": 12922,
+      "Importe pagado": 8431034.08,
+      "% Rechazado": 0.12057
+    },
+    "Salud": {
+      "Siniestros": 11457,
+      "Importe pagado": 5479137.76,
+      "% Rechazado": 0.117745
+    },
+    "Vida": {
+      "Siniestros": 1952,
+      "Importe pagado": 7441254.37,
+      "% Rechazado": 0.117828
+    }
+  }
+}
