@@ -181,7 +181,7 @@ height:100vh;display:flex;flex-direction:column;gap:1.1u;padding:.4u .6u;overflo
 .cover{background:{SAGE};color:{P};padding:2.4u 3u;justify-content:center;gap:1.6u}
 .k{font-size:1.15u;letter-spacing:.14em;text-transform:uppercase;color:{AC};font-weight:700}
 .cover .k{color:{P}}
-.h1{font-size:4.1u;line-height:1.05;font-weight:800;color:{P};margin:0}
+.h1{font-size:3.7u;line-height:1.05;font-weight:800;color:{P};margin:0}
 .h2{font-size:3.1u;font-weight:800;color:{P};margin:0}
 .lead{font-size:1.65u;margin:0}
 .lead b{color:{P}}
@@ -235,7 +235,7 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .ag span.l{font-size:1.2u;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-right:.3u}
 .ag span.c{background:rgba(255,255,255,.55);border-radius:2u;padding:.25u .8u;font-size:1.1u;font-weight:600}
 .ag span.c b{font-weight:800}
-.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.5u;line-height:1.3;transition:transform .2s ease;animation:fade .6s ease both}
+.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.4u;line-height:1.25;transition:transform .2s ease;animation:fade .6s ease both}
 .sticky:hover{transform:rotate(0deg) scale(1.08)!important;z-index:9}
 .sticky b{font-family:'Segoe UI',Arial,sans-serif;font-size:1.05u;letter-spacing:.1em;text-transform:uppercase;color:{P};display:block;margin-bottom:.2u}
 .bub{border-radius:1.2u;padding:.9u 1.5u;font-size:1.65u;max-width:72%;animation:up .6s ease both;transition:transform .2s ease}
@@ -308,15 +308,20 @@ def measures():
     def sticky(titulo, texto, rot, delay):
         return ("<div class='sticky' style='transform:rotate(%sdeg);animation-delay:%ss'><b>%s</b>%s</div>"
                 % (rot, delay, titulo, texto))
-    notas = ("<div style='display:grid;grid-template-columns:1fr 1fr;gap:1.2u'>"
-             + sticky("Power BI User Group Barcelona (PUG)", "Soy parte de la organización. Mi rol: sacar adelante los eventos online.", -1, 0).replace("class='sticky'", "class='sticky' ", 1).replace("style='", "style='grid-column:span 2;", 1)
-             + sticky("Escribo mucho en el grupo", "Y mando stickers", -2.5, .1)
-             + sticky("Duermo poco", "Por eso automatizo", 2, .25)
-             + sticky("Tranquilizo a Mar y Mónica", "Es parte del trabajo", 1.5, .4)
-             + sticky("Objetivo 1", "Que entiendan qué es un design system", -1.5, .55)
-             + sticky("Objetivo 2", "Que se animen a implementarlo", 2.5, .7)
-             + sticky("Objetivo 3", "Que vean la demo y aplaudan al final", -2, .85)
-             + "</div>")
+    sobre_mi = ("<div style='display:grid;grid-template-columns:1fr 1fr;gap:1.1u'>"
+                + sticky("Power BI User Group Barcelona (PUG)", "Soy parte de la organización. Mi rol: sacar adelante los eventos online.", -1, 0).replace("style='", "style='grid-column:span 2;", 1)
+                + sticky("Escribo mucho en el grupo", "Y mando stickers", -2.5, .1)
+                + sticky("Duermo poco", "Por eso automatizo", 2, .25)
+                + sticky("Tranquilizo a Mar y Mónica", "Es parte del trabajo", 1.5, .4)
+                + sticky("Encuéntrame en LinkedIn", "Como Ernesto Jiménez Borrego", -1.5, .55)
+                + "</div>")
+    objetivos = ("<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:1.1u'>"
+                 + sticky("Objetivo 1", "Que entiendan qué es un design system", -1.5, .7)
+                 + sticky("Objetivo 2", "Que se animen a implementarlo", 2, .85)
+                 + sticky("Objetivo 3", "Que vean la demo y aplaudan al final", -2, 1)
+                 + "</div>")
+    notas = ("<div class='ag' style='margin:0 0 -.6u'><span class='l'>Sobre mí</span></div>" + sobre_mi +
+             "<div class='ag' style='margin:.4u 0 -.6u'><span class='l'>Objetivos</span></div>" + objetivos)
     agenda = ["¿Qué es?", "¿Por qué importa?", "El limpiador", "¿Cómo lo creé?", "¿Qué tuve en cuenta?", "Demo en vivo",
               "Aplausos y salida en hombros"]
     chips = "".join("<span class='c'><b>%d</b> · %s</span>" % (i, a_) for i, a_ in enumerate(agenda, 1))
@@ -326,10 +331,9 @@ def measures():
         "<div style='display:flex;gap:3u;flex:1;align-items:center'>"
         "<div style='flex:1.5;display:flex;flex-direction:column;gap:1.6u'>"
         "<div class='h1'>%s</div>"
-        "<div class='lead' style='font-size:2.1u'>Porque alguien siempre pide un cambio «rápido»…</div>"
-        "<div class='lead' style='font-size:1.6u'>Me encuentras en LinkedIn como <b>Ernesto Jiménez Borrego</b>.</div></div>"
-        "<div style='flex:1.15;display:flex;flex-direction:column;gap:1.4u'>"
-        "<div class='who' style='font-size:3u'>%s</div>%s</div></div>"
+        "<div class='lead' style='font-size:2.1u'>Porque alguien siempre pide un cambio «rápido»…</div></div>"
+        "<div style='flex:1.25;display:flex;flex-direction:column;gap:1.2u'>"
+        "<div class='who' style='font-size:2.6u'>%s</div>%s</div></div>"
         "<div class='ag'><span class='l'>Agenda</span>%s</div>"
         % (FECHA, TITULO_CHARLA, PONENTE, notas, chips), cls="d cover", evt=False)
 
