@@ -1,0 +1,30 @@
+/// Contenido de la presentación (Decisiones). Datos estáticos incrustados.
+table Decisiones
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Titulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Titulo
+		sortByColumn: Orden
+
+	column Texto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Texto
+
+
+	partition Decisiones = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TZI9btwwEIWvMlAtLJC/Jp0R25URGMhPs3AxS85qx6BIhaQE794mB3CVLq0uljfUJkixWJIzmve9R+73b/ruU4o1c6lCNzdd390FGiRKZp8yLRzUM0kg969LsBCq8lITnanMk+SjOhXiWKWQv3YMnCmy5x19UYqJQsARMUR62574jBkj77qnfv/WKAL0oEJFh6iYCADgfIs4tNKE3yi+4USqySfDyoLzKh9pkQxlvsyBrVLQX7TqYow5PSfiiYdrKYLESjv6PEfHW72kA2y1ZVTSeEx5ZKfrLxABoOk3kkb8ru9uU6E8Vy6gfMDcGPhiAtZ4fCHH40Fh2BiPWYpDHgAek5cA5a9mAGO9jOvP8l83T0GvvS0fukOs0UtGsyxa+a/ngjAtEC6N6H3fPUJGKqznNGlqXEEWjjZrAoXC2+33e5o4s92BOyVTstBDajd3H2ZcHug4Pwus9VT5EOx/5JrVQfRMh1RTxKpwwE1Y6qf1tTF8sCQKhfV1VAB229bLgNeEaJpE4G3WBZOaR3tHdo6ym9nnrW07t3eDPQfH8QJmjcP6O16DeTRLku1rpxbPjxlvr8BOSwtET38A", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}}, "en-US")
+				in
+				    Tipos

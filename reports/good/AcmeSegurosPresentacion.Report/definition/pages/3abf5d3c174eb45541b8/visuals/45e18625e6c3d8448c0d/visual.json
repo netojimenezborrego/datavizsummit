@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "45e18625e6c3d8448c0d",
+  "position": {
+    "x": 659,
+    "y": 32,
+    "z": 2000,
+    "height": 63,
+    "width": 1229,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pageNavigator",
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Navegacion entre las tres paginas del reporte: Resumen, Detalle de rechazos y Mantenimiento.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

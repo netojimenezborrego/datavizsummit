@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "25cef84c0b4cd5f247f8",
+  "position": {
+    "x": 32,
+    "y": 119,
+    "z": 3000,
+    "height": 236,
+    "width": 1856,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Presentacion"
+                    }
+                  },
+                  "Property": "HTML Beneficios"
+                }
+              },
+              "queryRef": "Presentacion.HTML Beneficios",
+              "nativeQueryRef": "HTML Beneficios"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cuatro beneficios: mantenimiento, coherencia, accesibilidad y velocidad.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

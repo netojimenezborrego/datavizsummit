@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f9defff7d72ab98a6670",
+  "position": {
+    "x": 32,
+    "y": 465,
+    "z": 5000,
+    "height": 583,
+    "width": 1856,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Presentacion"
+                    }
+                  },
+                  "Property": "HTML Limpiador"
+                }
+              },
+              "queryRef": "Presentacion.HTML Limpiador",
+              "nativeQueryRef": "HTML Limpiador"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Paso elegido del limpiador, con un antes y un después de la propiedad afectada.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

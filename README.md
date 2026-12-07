@@ -12,10 +12,11 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
 | `reports/good/` | `AcmeSeguros.SemanticModel` (modelo TMDL con datos incrustados) y `AcmeSeguros.Report` (3 páginas, tema Acme) |
+| `reports/good/AcmeSegurosPresentacion.Report` | Apoyo visual de la charla (7 pestañas con visual HTML «HTML Content»), sobre el modelo `AcmeSeguros` |
 | `reports/bad/` | `AcmeSegurosMalo.Report`: mismo contenido con formato manual disperso; con su propia copia del modelo (`AcmeSegurosMalo.SemanticModel`) |
 | `scripts/` | `build_model.py`, `build_report.py` (reporte bueno), `make_bad_report.py` (reporte malo) |
 | `tests/` | `expected.json` y `model-checks.dax` (consultas DAX de verificación) |
-| `_brief/report-spec.md` | Especificación aprobada del reporte |
+| `_brief/` | Especificaciones aprobadas (`report-spec.md`, `presentation-spec.md`) |
 
 ## Generar el tema de Acme
 
@@ -32,6 +33,7 @@ Debe terminar con `RESULT: PASSED` en `out/acme/validation.log`.
 ```bash
 python3 scripts/build_model.py        # modelo + tests/expected.json
 python3 scripts/build_report.py       # reporte bueno
+python3 scripts/build_presentation.py # presentación de la charla
 python3 scripts/make_bad_report.py    # reporte malo (a partir del bueno)
 ```
 

@@ -1,0 +1,40 @@
+/// Contenido de la presentación (Limpiador). Datos estáticos incrustados.
+table Limpiador
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Titulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Titulo
+		sortByColumn: Orden
+
+	column Texto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Texto
+
+	column Antes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Antes
+
+	column Despues
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Despues
+
+
+	partition Limpiador = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZVO7bttAEPyVhdLYAC0gTgwk7gzDAQyoyLsRXKzIlbLJ8Y65hyL6b1K6TJU++jHPHUlbUCqJd7tzszOzy+XLarYQITEUpeVZNXvvtRXvqFXP9DPtH6iRtVqhnqcqnJBhatnXfEm1M85LqGidxMb8J3LL+z8uzOkmOJJAxgGpPOKlcz4KbZmYvomXhv0cr34+gsXRJ9k4oS+39O8v8X0y+UKty5/TA+gYed9Vy/Nq9lFq571QzQ3TVkNiA6Cr1XTU7X9v1DL1hxX4YuviOOza+Zajo6iCmSXUXvGVWVk3zjpN+jRoRSvnGwl5kOsD4NpZCok67zrNOkQ1DiULDXEY1h09kMd4Vc0+JEXBs2hFc8jfFFmUEkYooFCvGSF4hKBOgcxm8183PEpitqANkUHYZx1wP5IdzMgjrJ2N77hV01/SV/EN4zmIXma/pBfnVxfnb9+g7mRoeTLhNNN/nV0InTwPAE5BKLpi6gKmjYEhsYbvucEJMkHrHeiYfJ248cVboO5i6QYOaMzpsB33QbxKdmGl+wdbUWCzHR41RQgOxYOzs1KY87irTerRHLUDVCK3+i7RTWU/RLqz2HcI+/SVC+pYZNkVFY7Z4WxAR8mtjVwDLgtxkUONciQF3uTFKD2Qwectw8TYK0CXBUkWagTuEbGA8UhtyeGcrgsvlyJtEsOK4n0N6yGvtvmnH7n/QgiEWtfoWms+2LU5XRnCBsNjU5I3+hJ0k44TTh2XrS8CekE0hlTfFHJ00j3TPsXxwGygAx0mEoLYa1TE+e4R", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto", "Antes", "Despues"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}, {"Antes", type text}, {"Despues", type text}}, "en-US")
+				in
+				    Tipos

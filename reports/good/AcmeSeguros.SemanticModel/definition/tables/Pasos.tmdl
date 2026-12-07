@@ -1,0 +1,35 @@
+/// Contenido de la presentación (Pasos). Datos estáticos incrustados.
+table Pasos
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Titulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Titulo
+		sortByColumn: Orden
+
+	column Texto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Texto
+
+	column Comando
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Comando
+
+
+	partition Pasos = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hZI9bhwxDIWvQkwtzyKJXaUKAjuNC8M/1cIFV6K9giVRkTSLHR/AB/ANUrpw5SPMTXKSkDNBvEUANzMSRfJ9etR6/cl03zFuPAMFsBy4dKY7db4xDAkhTK+JEJwcYrFbv2NZQ0CIssVecm3wlFpdoY3UjxgD/H56hly8ZIzdrVl/Nt0PSlQYGjuWipskQhGTY0ljN1hS7UYRjS5O95aCEY0KkZx38h9V0bEdokih9dNbMhLcYZDjBTy1grWREuWxbTnBZvDB9XmEo6OFERRRib6Y7mrY8D8xqbkkijngI8M1P1Cq/T7UPVDSnHN8oC0PlUSy0F2haufayGIL9zD7J1ZJMEkL1Htxgbu9wrwXqy1nPlCdVwcyinRsum85+KWxWqGlDD7VhnNjjReSvo0MbPGe1cPomzBVn2zh5B/fWdRpBXIUp1/1Q1NkhzmHEfp+tYjU1T2zU7ITAfExLw/kL4FMP+gkL2TKOljFSxVHuTgWhB0V+DlML/LxDcv0il+FpGYJVQM4PyzL2eMBmA2E6X9gi+Qh2QYF7PYP", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto", "Comando"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}, {"Comando", type text}}, "en-US")
+				in
+				    Tipos

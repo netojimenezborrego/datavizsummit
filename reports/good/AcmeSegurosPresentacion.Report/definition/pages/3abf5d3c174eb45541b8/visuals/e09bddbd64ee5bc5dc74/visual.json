@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "e09bddbd64ee5bc5dc74",
+  "position": {
+    "x": 32,
+    "y": 119,
+    "z": 3000,
+    "height": 929,
+    "width": 1856,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Presentacion"
+                    }
+                  },
+                  "Property": "HTML Portada"
+                }
+              },
+              "queryRef": "Presentacion.HTML Portada",
+              "nativeQueryRef": "HTML Portada"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Portada: mismos datos, dos reportes; uno se mantiene solo. Tres promesas de la charla.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

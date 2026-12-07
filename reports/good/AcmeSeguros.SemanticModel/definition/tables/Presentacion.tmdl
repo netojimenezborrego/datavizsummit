@@ -1,0 +1,302 @@
+/// Medidas HTML de la presentación. No contiene datos.
+table Presentacion
+
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure _Css =
+			"<style>.d{font-family:'Segoe UI',Arial,sans-serif;color:" &
+			[_Color Text Body] &
+			";line-height:1.35;box-sizing:border-box;padding:8px 12px}.k{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:" &
+			[_Color Seed Brand Accent] &
+			";font-weight:700}.h1{font-size:68px;line-height:1.05;font-weight:700;color:" &
+			[_Color Seed Brand Primary] &
+			";margin:14px 0}.h2{font-size:36px;font-weight:700;color:" &
+			[_Color Seed Brand Primary] &
+			";margin:6px 0 12px}.sub{font-size:28px;color:" &
+			[_Color Text Body] &
+			";margin:6px 0 24px}.row{display:flex;gap:20px}.card{flex:1;background:" &
+			[_Color Surface Subtle] &
+			";border-left:6px solid " &
+			[_Color Seed Brand Accent] &
+			";border-radius:8px;padding:18px 22px;animation:up .7s ease both}.card b{display:block;font-size:26px;color:" &
+			[_Color Seed Brand Primary] &
+			";margin-bottom:6px}.card span{font-size:21px;color:" &
+			[_Color Text Body] &
+			"}.it{padding:14px 18px;border-radius:8px;margin-bottom:10px;font-size:25px;color:" &
+			[_Color Text Body] &
+			";background:" &
+			[_Color Surface Subtle] &
+			"}.it.on{background:" &
+			[_Color Seed Brand Primary] &
+			";color:" &
+			[_Color Text OnBrand] &
+			";font-weight:600}.det{background:" &
+			[_Color Surface Subtle] &
+			";border-radius:10px;padding:26px 30px;flex:2;animation:up .5s ease both}.det p{font-size:25px;margin:8px 0 14px}.code{font-family:Consolas,monospace;font-size:21px;background:" &
+			[_Color Seed Brand Primary] &
+			";color:" &
+			[_Color Text OnBrand] &
+			";padding:10px 14px;border-radius:6px;display:inline-block;margin-top:6px}.ba{display:flex;gap:16px;margin-top:10px}.ba div{flex:1;border-radius:8px;padding:12px 16px;font-size:21px}.bef{background:#FFFFFF;border:2px dashed " &
+			[_Color Sentiment Negative Base] &
+			"}.aft{background:#FFFFFF;border:2px solid " &
+			[_Color Sentiment Positive Base] &
+			"}.lab{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px}.sw{height:96px;border-radius:10px;border:1px solid " &
+			[_Color Border Subtle] &
+			";animation:up .8s ease both}.cap{font-size:19px;margin-top:6px;color:" &
+			[_Color Text Body] &
+			"}.cap i{font-style:normal;font-family:Consolas,monospace;color:" &
+			[_Color Text Muted] &
+			"}.bar{height:14px;border-radius:7px;margin:6px 0 16px;animation:grow 1.6s ease both}.arrow{align-self:center;font-size:44px;color:" &
+			[_Color Seed Brand Accent] &
+			"}.big{font-size:30px;font-weight:700;color:" &
+			[_Color Seed Brand Primary] &
+			"}.n{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;border-radius:22px;background:" &
+			[_Color Seed Brand Primary] &
+			";color:" &
+			[_Color Text OnBrand] &
+			";font-weight:700;font-size:24px;margin-right:14px}.ck{display:flex;align-items:center;background:" &
+			[_Color Surface Subtle] &
+			";border-radius:8px;padding:14px 18px;margin-bottom:12px;font-size:27px;animation:up .7s ease both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes grow{from{width:0}}</style>"
+		displayFolder: HTML
+		isHidden
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Portada' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Charla · Design Systems en Power BI</div>" &
+			"<div class='h1'>Mismos datos.<br>Dos reportes.<br>Uno se mantiene solo.</div>" &
+			"<div class='sub'>La idea es simple: decidir una vez cómo se ve todo y que el reporte lo herede.</div>" &
+			"<div class='bar' style='width:62%;background:" &
+			[_Color Seed Brand Primary] &
+			"'></div>" &
+			"<div class='bar' style='width:44%;background:" &
+			[_Color Seed Brand Accent] &
+			"'></div>" &
+			"<div class='bar' style='width:28%;background:" &
+			[_Color Seed Brand Highlight] &
+			"'></div>" &
+			"<div class='row' style='margin-top:26px'>" &
+			"<div class='card'><b>Qué es</b><span>Un sistema de diseño, sin tecnicismos</span></div>" &
+			"<div class='card'><b>Cómo rescatar</b><span>Un reporte que ya está desordenado</span></div>" &
+			"<div class='card'><b>Cómo funciona el mío</b><span>Una fuente, un build, todo el reporte</span></div>" &
+			"</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Capas' =
+			VAR sel = SELECTEDVALUE ( Capas[Orden], 1 )
+			VAR lista = CONCATENATEX ( ALL ( Capas ), "<div class='it" & IF ( Capas[Orden] = sel, " on", "" ) & "'>" & Capas[Orden] & ". " & Capas[Titulo] & "</div>", "", Capas[Orden] )
+			RETURN
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='row'><div style='flex:1'>" &
+			lista &
+			"</div><div class='det'>" &
+			"<div class='h2'>" &
+			LOOKUPVALUE ( Capas[Titulo], Capas[Orden], sel ) &
+			"</div><p>" &
+			LOOKUPVALUE ( Capas[Texto], Capas[Orden], sel ) &
+			"</p>" &
+			"<div class='code'>" &
+			LOOKUPVALUE ( Capas[Ejemplo], Capas[Orden], sel ) &
+			"</div>" &
+			"</div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Beneficios' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Por qué importa · sin sistema, cada cambio se paga muchas veces</div>" &
+			"<div class='row' style='margin-top:10px'>" &
+			"<div class='card'><b>Mantenimiento</b><span>Cambiar la marca es cambiar un archivo, no tocar visual por visual.</span></div>" &
+			"<div class='card'><b>Coherencia</b><span>Lo mismo se ve igual en todas las páginas y reportes.</span></div>" &
+			"<div class='card'><b>Accesibilidad</b><span>El contraste se valida una vez, no visual por visual.</span></div>" &
+			"<div class='card'><b>Velocidad</b><span>Un reporte nuevo nace con el aspecto correcto.</span></div>" &
+			"</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Limpiador' =
+			VAR sel = SELECTEDVALUE ( Limpiador[Orden], 1 )
+			VAR lista = CONCATENATEX ( ALL ( Limpiador ), "<div class='it" & IF ( Limpiador[Orden] = sel, " on", "" ) & "'>" & Limpiador[Orden] & ". " & Limpiador[Titulo] & "</div>", "", Limpiador[Orden] )
+			RETURN
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='row'><div style='flex:1'>" &
+			lista &
+			"</div><div class='det'>" &
+			"<div class='h2'>" &
+			LOOKUPVALUE ( Limpiador[Titulo], Limpiador[Orden], sel ) &
+			"</div><p>" &
+			LOOKUPVALUE ( Limpiador[Texto], Limpiador[Orden], sel ) &
+			"</p>" &
+			"<div class='ba'><div class='bef'><span class='lab'>Antes</span>" &
+			LOOKUPVALUE ( Limpiador[Antes], Limpiador[Orden], sel ) &
+			"</div><div class='arrow'>→</div><div class='aft'><span class='lab'>Después</span>" &
+			LOOKUPVALUE ( Limpiador[Despues], Limpiador[Orden], sel ) &
+			"</div></div>" &
+			"</div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Flujo' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Cómo se creó el mío</div>" &
+			"<div class='h2'>Una fuente produce todo</div>" &
+			"<div class='row'>" &
+			"<div class='card' style='flex:1.2'><b>El archivo de la marca</b><span>Tres colores, una tipografía y una superficie. Nada más.</span><div class='code'>primary · accent · highlight</div></div>" &
+			"<div class='arrow'>→</div>" &
+			"<div class='card' style='flex:1.2'><b>El build</b><span>Deriva los tonos, valida el contraste y genera los artefactos.</span><div class='code'>python build.py</div></div>" &
+			"<div class='arrow'>→</div>" &
+			"<div class='card' style='flex:2'><b>Cuatro salidas</b><span>Tema para Power BI · Excel de tokens · medidas DAX de color · documentación.</span></div></div>" &
+			"<div class='h2' style='margin-top:30px'>Tres niveles de token</div>" &
+			"<div class='row'>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Seed Brand Primary] &
+			"'></div><div class='cap'>" &
+			"Semilla: la decisión" &
+			" <i>" &
+			[_Color Seed Brand Primary] &
+			"</i></div></div>" &
+			"<div class='arrow'>→</div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Accent 500] &
+			"'></div><div class='cap'>" &
+			"Derivado: el tono calculado" &
+			" <i>" &
+			[_Color Accent 500] &
+			"</i></div></div>" &
+			"<div class='arrow'>→</div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Sentiment Negative Base] &
+			"'></div><div class='cap'>" &
+			"Semántico: lo que significa" &
+			" <i>" &
+			[_Color Sentiment Negative Base] &
+			"</i></div></div>" &
+			"</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Decisiones' =
+			VAR sel = SELECTEDVALUE ( Decisiones[Orden], 1 )
+			VAR lista = CONCATENATEX ( ALL ( Decisiones ), "<div class='it" & IF ( Decisiones[Orden] = sel, " on", "" ) & "'>" & Decisiones[Orden] & ". " & Decisiones[Titulo] & "</div>", "", Decisiones[Orden] )
+			RETURN
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='row'><div style='flex:1'>" &
+			lista &
+			"</div><div class='det'>" &
+			"<div class='h2'>" &
+			LOOKUPVALUE ( Decisiones[Titulo], Decisiones[Orden], sel ) &
+			"</div><p>" &
+			LOOKUPVALUE ( Decisiones[Texto], Decisiones[Orden], sel ) &
+			"</p>" &
+			"</div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Paleta' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Paleta viva · leída de Tokens</div>" &
+			"<div class='row'>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Seed Brand Primary] &
+			"'></div><div class='cap'>" &
+			"Primario" &
+			" <i>" &
+			[_Color Seed Brand Primary] &
+			"</i></div></div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Seed Brand Accent] &
+			"'></div><div class='cap'>" &
+			"Acento" &
+			" <i>" &
+			[_Color Seed Brand Accent] &
+			"</i></div></div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Seed Brand Highlight] &
+			"'></div><div class='cap'>" &
+			"Resaltado" &
+			" <i>" &
+			[_Color Seed Brand Highlight] &
+			"</i></div></div>" &
+			"</div>" &
+			"<div class='row' style='margin-top:14px'>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Sentiment Positive Base] &
+			"'></div><div class='cap'>" &
+			"Positivo" &
+			" <i>" &
+			[_Color Sentiment Positive Base] &
+			"</i></div></div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Sentiment Negative Base] &
+			"'></div><div class='cap'>" &
+			"Negativo" &
+			" <i>" &
+			[_Color Sentiment Negative Base] &
+			"</i></div></div>" &
+			"<div style='flex:1'><div class='sw' style='background:" &
+			[_Color Sentiment Warning Base] &
+			"'></div><div class='cap'>" &
+			"Aviso" &
+			" <i>" &
+			[_Color Sentiment Warning Base] &
+			"</i></div></div>" &
+			"</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Pasos' =
+			VAR sel = SELECTEDVALUE ( Pasos[Orden], 1 )
+			VAR lista = CONCATENATEX ( ALL ( Pasos ), "<div class='it" & IF ( Pasos[Orden] = sel, " on", "" ) & "'>" & Pasos[Orden] & ". " & Pasos[Titulo] & "</div>", "", Pasos[Orden] )
+			RETURN
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='row'><div style='flex:1'>" &
+			lista &
+			"</div><div class='det'>" &
+			"<div class='h2'>" &
+			LOOKUPVALUE ( Pasos[Titulo], Pasos[Orden], sel ) &
+			"</div><p>" &
+			LOOKUPVALUE ( Pasos[Texto], Pasos[Orden], sel ) &
+			"</p>" &
+			"<div class='code'>" &
+			LOOKUPVALUE ( Pasos[Comando], Pasos[Orden], sel ) &
+			"</div>" &
+			"</div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación; los colores salen de Tokens.
+	measure 'HTML Checklist' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Qué llevarse</div>" &
+			"<div class='h2'>Cinco cosas para empezar mañana</div>" &
+			"<div class='ck' style='animation-delay:0.1s'><span class='n'>1</span>Elige tres colores y una tipografía.</div>" &
+			"<div class='ck' style='animation-delay:0.3s'><span class='n'>2</span>Define los tokens y genera el tema, no lo dibujes.</div>" &
+			"<div class='ck' style='animation-delay:0.4s'><span class='n'>3</span>Valida el contraste antes de publicar, no después.</div>" &
+			"<div class='ck' style='animation-delay:0.6s'><span class='n'>4</span>Enlaza con medidas lo que tiene significado y deja el resto al tema.</div>" &
+			"<div class='ck' style='animation-delay:0.8s'><span class='n'>5</span>Pasa el limpiador sobre lo que ya tienes.</div>" &
+			"<div class='big' style='margin-top:18px'>Decide una vez. Hereda siempre.</div>" &
+			"</div>"
+		displayFolder: HTML
+
+	/// Placeholder column so the table can exist.
+	column Columna
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Presentacion = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = Int64.Type], {{1}})
+				in
+				    Origen

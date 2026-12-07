@@ -1,0 +1,35 @@
+/// Contenido de la presentación (Capas). Datos estáticos incrustados.
+table Capas
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Orden
+
+	column Titulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Titulo
+		sortByColumn: Orden
+
+	column Texto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Texto
+
+	column Ejemplo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ejemplo
+
+
+	partition Capas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TZJNjtQwEIWvUso6isTPanYDA9KIH7WYgU2rhSpOJe3glIPtNNMX4ADcgCWLXrFgT27CSXhOekYjRXZUTj1/71W22ydlceu/iMaiLG68kuNIjRgbrVeJVM8/ozWoGZypH+ogF5SC5ILzeW+EBg6G6UiTMiU7+i5wO5+4oish3s8niuxEs6zoIk/Jq88vwR648bGi99xYIYkm2FogRHu548wxsCPGDeorEEaRpqoDa1ONAWfhSP++/1hZHkiKXbl9ClsyMFpeRRJIBLO3B09fJ6GN/yaBXlyTE6GRA9NoNXEAVeNpXJRaMcnDqdwlH0uSXrAmrhFPSVG6QdBhlowq+qgUBH1JSCfBLUcmZSNLaI5Xqoz/jq1+vt3LIFUfvWbQZ2WxQYyS8gBeImCrZ91Hka+UhhssfhhxqglzWPLm0EtierO5Ls8FQJKZfw8en3t40YhR3CBdZzuMIT+ODjZO7EpcADvU2HrqWTPj1afXWYw253z//qFcAloLhxCXjP28LD5IhzTQ8XaNFUO7Txmi4ySYR2t7DhfZSQockc8wn9QOvkTH/Os8t2g7tS3+srV4XDdQHdhZeGCYXf6acaodPgvVEtW95OVlZgy+hxPorVlhV+k4gabY7f4D", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto", "Ejemplo"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}, {"Ejemplo", type text}}, "en-US")
+				in
+				    Tipos

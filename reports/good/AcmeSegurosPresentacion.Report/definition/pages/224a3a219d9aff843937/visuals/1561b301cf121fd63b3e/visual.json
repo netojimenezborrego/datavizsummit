@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "1561b301cf121fd63b3e",
+  "position": {
+    "x": 32,
+    "y": 292,
+    "z": 4000,
+    "height": 756,
+    "width": 1856,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Presentacion"
+                    }
+                  },
+                  "Property": "HTML Decisiones"
+                }
+              },
+              "queryRef": "Presentacion.HTML Decisiones",
+              "nativeQueryRef": "HTML Decisiones"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Explicación de la decisión de diseño elegida.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

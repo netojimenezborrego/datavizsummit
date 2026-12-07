@@ -227,6 +227,8 @@ def main():
         "\n".join(M) + "\n" + col("Columna", "int64", hidden=True, fmt="0", desc="Placeholder column so the table can exist."),
         partition("Medidas", "\t\t\t\tlet\n\t\t\t\t    Origen = #table(type table [Columna = Int64.Type], {{1}})\n\t\t\t\tin\n\t\t\t\t    Origen\n"))
     tables["Tokens"] = build_tokens_table()
+    import presentation_content as pc
+    tables.update(pc.build_tables(sys.modules[__name__]))
 
     for name, text in tables.items():
         write(os.path.join(DEF, "tables", name + ".tmdl"), text)
@@ -234,7 +236,7 @@ def main():
     write(os.path.join(DEF, "database.tmdl"), "database AcmeSeguros\n\tcompatibilityLevel: 1702\n")
     write(os.path.join(DEF, "model.tmdl"),
           "model Model\n\tculture: es-ES\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tdiscourageImplicitMeasures\n\n"
-          + "".join("ref table %s\n" % q(n) for n in ["FactClaim", "DimDate", "DimProduct", "DimRegion", "DimChannel", "Medidas", "Tokens"]))
+          + "".join("ref table %s\n" % q(n) for n in ["FactClaim", "DimDate", "DimProduct", "DimRegion", "DimChannel", "Medidas", "Tokens"] + pc.TABLE_NAMES))
     write(os.path.join(DEF, "expressions.tmdl"),
           "/// Fabric workspace that holds the lakehouse with Tokens.xlsx.\n"
           'expression WorkspaceId = "%s" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]\n\n'
