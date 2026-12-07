@@ -230,7 +230,7 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .ck b{display:block;font-size:1.6u;color:{P}}
 .ck span.t{display:block;font-size:1.2u}
 .flex1{flex:1}
-.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.6u;line-height:1.35;transition:transform .2s ease;animation:up .6s ease both}
+.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.6u;line-height:1.35;transition:transform .2s ease;animation:fade .6s ease both}
 .sticky:hover{transform:rotate(0deg) scale(1.08)!important;z-index:9}
 .sticky b{font-family:'Segoe UI',Arial,sans-serif;font-size:1.05u;letter-spacing:.1em;text-transform:uppercase;color:{AC};display:block;margin-bottom:.2u}
 .bub{border-radius:1.2u;padding:.9u 1.5u;font-size:1.65u;max-width:72%;animation:up .6s ease both;transition:transform .2s ease}
@@ -242,6 +242,7 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .xl td,.xl th{border:1px solid {BS};padding:.25u .7u;text-align:left}
 .xl th{background:{SS};color:{P}}
 .mini{background:#FFFFFF;border-radius:.5u;padding:.8u;flex:1;box-shadow:0 .2u .6u rgba(0,0,0,.18)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{opacity:0;transform:translateY(1u)}to{opacity:1;transform:none}}
 @keyframes grow{from{width:0}}
 </style>"""
@@ -300,6 +301,7 @@ def measures():
         return ("<div class='sticky' style='transform:rotate(%sdeg);animation-delay:%ss'><b>%s</b>%s</div>"
                 % (rot, delay, titulo, texto))
     notas = ("<div style='display:grid;grid-template-columns:1fr 1fr;gap:1.2u'>"
+             + sticky("Power BI User Group Barcelona (PUG)", "Soy parte de la organización. Mi rol: sacar adelante los eventos online.", -1, 0).replace("class='sticky'", "class='sticky' ", 1).replace("style='", "style='grid-column:span 2;", 1)
              + sticky("Escribo mucho en el grupo", "Y mando stickers", -2.5, .1)
              + sticky("Duermo poco", "Por eso automatizo", 2, .25)
              + sticky("Tranquilizo a Mar y Mónica", "Es parte del trabajo", 1.5, .4)
