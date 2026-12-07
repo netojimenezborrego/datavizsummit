@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "d5be33c9494993b2029f",
+  "name": "f31bfa5c550fb8d907f2",
   "position": {
     "x": 32,
     "y": 119,
     "z": 3000,
-    "height": 929,
+    "height": 236,
     "width": 1856,
     "tabOrder": 3000
   },
@@ -13,7 +13,7 @@
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,15 +23,30 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Checklist"
+                  "Property": "HTML Definicion"
                 }
               },
-              "queryRef": "Presentacion.HTML Checklist",
-              "nativeQueryRef": "HTML Checklist"
+              "queryRef": "Presentacion.HTML Definicion",
+              "nativeQueryRef": "HTML Definicion"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cinco acciones para empezar mañana.'"
+                  "Value": "'Definición: decisiones de aspecto que se toman una vez y cada reporte hereda.'"
                 }
               }
             }

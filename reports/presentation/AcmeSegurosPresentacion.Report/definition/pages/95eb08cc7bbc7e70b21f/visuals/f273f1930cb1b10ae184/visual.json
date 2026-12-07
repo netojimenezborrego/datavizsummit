@@ -3,17 +3,17 @@
   "name": "f273f1930cb1b10ae184",
   "position": {
     "x": 32,
-    "y": 292,
-    "z": 4000,
-    "height": 756,
+    "y": 465,
+    "z": 5000,
+    "height": 583,
     "width": 1856,
-    "tabOrder": 4000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -33,6 +33,21 @@
         }
       }
     },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "general": [
         {
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Explicación de la capa elegida del sistema de diseño, con un ejemplo.'"
+                  "Value": "'Explicación de la capa elegida del sistema de diseño, qué pasa sin ella y un ejemplo.'"
                 }
               }
             }

@@ -12,7 +12,7 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
 | `reports/good/` | `AcmeSeguros.SemanticModel` (modelo TMDL con datos incrustados) y `AcmeSeguros.Report` (3 páginas, tema Acme) |
-| `reports/presentation/` | `AcmePresentacion.SemanticModel` y `AcmeSegurosPresentacion.Report`: apoyo visual de la charla (7 pestañas con el visual «HTML Content»), independiente de los demás |
+| `reports/presentation/` | `AcmePresentacion.SemanticModel` y `AcmeSegurosPresentacion.Report`: apoyo visual de la charla (8 pestañas con el visual «HTML Content»), independiente de los demás |
 | `reports/bad/` | `AcmeSegurosMalo.Report`: mismo contenido con formato manual disperso; con su propia copia del modelo (`AcmeSegurosMalo.SemanticModel`) |
 | `scripts/` | `build_model.py`, `build_report.py` (reporte bueno), `make_bad_report.py` (reporte malo) |
 | `tests/` | `expected.json` y `model-checks.dax` (consultas DAX de verificación) |

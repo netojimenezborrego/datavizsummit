@@ -13,7 +13,7 @@
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -33,6 +33,21 @@
         }
       }
     },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "general": [
         {
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Portada: mismos datos, dos reportes; uno se mantiene solo. Tres promesas de la charla.'"
+                  "Value": "'Portada: mismos datos, dos reportes; uno se mantiene solo. Tres promesas y el temario de la charla.'"
                 }
               }
             }

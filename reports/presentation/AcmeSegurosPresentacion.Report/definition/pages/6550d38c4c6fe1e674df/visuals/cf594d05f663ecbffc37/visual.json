@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "0774f62ab1c7fcd1cde0",
+  "name": "cf594d05f663ecbffc37",
   "position": {
     "x": 32,
-    "y": 119,
-    "z": 3000,
-    "height": 929,
+    "y": 205,
+    "z": 4000,
+    "height": 583,
     "width": 1856,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,15 +23,30 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Flujo"
+                  "Property": "HTML Pasos"
                 }
               },
-              "queryRef": "Presentacion.HTML Flujo",
-              "nativeQueryRef": "HTML Flujo"
+              "queryRef": "Presentacion.HTML Pasos",
+              "nativeQueryRef": "HTML Pasos"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Flujo: archivo de marca, build y cuatro salidas; tres niveles de token con una muestra de color cada uno.'"
+                  "Value": "'Paso elegido de la demo con su comando y lo que se verá.'"
                 }
               }
             }

@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "b1e348f311402b343ac5",
+  "name": "76fa8b8d99ea41e5793c",
   "position": {
     "x": 32,
-    "y": 725,
-    "z": 5000,
-    "height": 323,
+    "y": 812,
+    "z": 6000,
+    "height": 236,
     "width": 1856,
-    "tabOrder": 5000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,15 +23,30 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Paleta"
+                  "Property": "HTML Modos"
                 }
               },
-              "queryRef": "Presentacion.HTML Paleta",
-              "nativeQueryRef": "HTML Paleta"
+              "queryRef": "Presentacion.HTML Modos",
+              "nativeQueryRef": "HTML Modos"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paleta de la marca: seis muestras de color con su código.'"
+                  "Value": "'Tres modos de uso del limpiador: ensayo, copia y escritura.'"
                 }
               }
             }

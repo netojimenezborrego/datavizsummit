@@ -14,10 +14,20 @@ table Limpiador
 		sourceColumn: Titulo
 		sortByColumn: Orden
 
+	column Corto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Corto
+
 	column Texto
 		dataType: string
 		summarizeBy: none
 		sourceColumn: Texto
+
+	column Nota
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Nota
 
 	column Antes
 		dataType: string
@@ -34,7 +44,7 @@ table Limpiador
 		mode: import
 		source =
 				let
-				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZVO7bttAEPyVhdLYAC0gTgwk7gzDAQyoyLsRXKzIlbLJ8Y65hyL6b1K6TJU++jHPHUlbUCqJd7tzszOzy+XLarYQITEUpeVZNXvvtRXvqFXP9DPtH6iRtVqhnqcqnJBhatnXfEm1M85LqGidxMb8J3LL+z8uzOkmOJJAxgGpPOKlcz4KbZmYvomXhv0cr34+gsXRJ9k4oS+39O8v8X0y+UKty5/TA+gYed9Vy/Nq9lFq571QzQ3TVkNiA6Cr1XTU7X9v1DL1hxX4YuviOOza+Zajo6iCmSXUXvGVWVk3zjpN+jRoRSvnGwl5kOsD4NpZCok67zrNOkQ1DiULDXEY1h09kMd4Vc0+JEXBs2hFc8jfFFmUEkYooFCvGSF4hKBOgcxm8183PEpitqANkUHYZx1wP5IdzMgjrJ2N77hV01/SV/EN4zmIXma/pBfnVxfnb9+g7mRoeTLhNNN/nV0InTwPAE5BKLpi6gKmjYEhsYbvucEJMkHrHeiYfJ248cVboO5i6QYOaMzpsB33QbxKdmGl+wdbUWCzHR41RQgOxYOzs1KY87irTerRHLUDVCK3+i7RTWU/RLqz2HcI+/SVC+pYZNkVFY7Z4WxAR8mtjVwDLgtxkUONciQF3uTFKD2Qwectw8TYK0CXBUkWagTuEbGA8UhtyeGcrgsvlyJtEsOK4n0N6yGvtvmnH7n/QgiEWtfoWms+2LU5XRnCBsNjU5I3+hJ0k44TTh2XrS8CekE0hlTfFHJ00j3TPsXxwGygAx0mEoLYa1TE+e4R", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto", "Antes", "Despues"}),
-				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}, {"Antes", type text}, {"Despues", type text}}, "en-US")
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bVVNayNHEP0rhXKxYRDEyUKim7NsyMISNp8QjA+lnpLcpqdr3D1jrP03OS7Bh7CHHHKz/lhedY+ksTcnjaZr6uO9V6+vrr5sFu9ESAIN0vGiWbxPvpOkJHHwEluhu3H/kW4kScsWlqTXNAgiL+MgmRAxqONEkVtuiNfpmM3OAlPHyTHtiPsxDlzztbLxUWjHK9pw54Pnkmkzoqw0NHDH+7+1ZpeHQRtyGjTVenIruSEZ/N0oA+Nxo7FF8I7Wmtoa49ANDb5X+3Pv88hhSW8yU/AZTSAITbrkB0leV5SRnbJQPwrikSZhIrxCheM0O6bMa6GW0xLj/+KPJ1EPA3HYole8D77rPbea7BCJDKMl/ajk470YDNEDSun6wB8AgtOu58SW99cXyFkp2arQb2/p6R/iD2OwA4+8+DtDaqLwurm6aBY/i8MQEw51fiN3/+fWRyZQSH19bqbT8u4YeLk+fDuFAdxZqlJtUoIxG/VA7EZTxwPmhXgAXTaIlWyUqKtK4v8Q3RxU0EwUHjhtwEy3TpyXdJn3j0bRPdI+sMOXloLa/SdTKQ5umHyrM42WkfJIzooVbN9kCuKGMQFyiWjPgjirkZRt4G7tuSh5Se8MVIxiugqQZyetb/EL4hDa+cTRUr6eoeI0Wr0+ae/VsvugCHlbKYfQCq/6AhZj7Ktm8dPoAeLnmmv5udgQ4UbQU2Q2Fa7rad2MDNhoNI6tC7xtp3I8laPet1WoLythvUYJ98gM7ZUdaDD7qQqQsiS1WDoqbknoLswLniq02DYfbdQa2xSYCx+meQMk33t2HiySbUDpKVgvKCrZEP6ubmM03Ojpr16jpNIVVzHVzE//ruz8zlBMz9op/ZnMGKhMFMuhndN004lxuP8YrDAkOHxvutyt6HdJrX2PlSsiXtEXF5evLr79BnFnkzseWjk3Rr+2Hcy9nDitGjMjwDc/MBZKM+dylM1mkSJS7Xv/KUMfCDMRHpxPonmFGZ3pevNAZ5Mkz0GYxY3cpplnmm5nn5clSX5WbNL48f3kgdYhdOytbzCpS/qj+CLwf3Bh9Kn4aj4ZK42k61sZSrHoUn06KPG4jVGcZNOhqROppC+0H5eoZM9FCebEpiEjw6K1hiKkD/tHhySrsqUWmDmYoVvHQaLzWqh7KEy9RATvyqy5bOUAF9FsZL0y2z3okp/da7MrEbNIzLyDXUG2PezOwhwatXzvixg3sBetUPpYzHBVjbEKc/9oTjpdgbflf5Wn0HbExdTgh6G0MrWDgHm6SWyBAsgnpU5bv/FufhuX8UcgMGB8ugyEy6i49G3NVC+9aj5Fb347vnTn2frptH7VRyRljdU+TwU1+W2pUVV97OmG81Cz7PQoIPu0AEdn/QmlcyN+PiLYqS3BnyuhGGdxff0f", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Corto", "Texto", "Nota", "Antes", "Despues"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Corto", type text}, {"Texto", type text}, {"Nota", type text}, {"Antes", type text}, {"Despues", type text}}, "en-US")
 				in
 				    Tipos

@@ -5,57 +5,93 @@ table Presentacion
 	measure _Css =
 			"<style>.d{font-family:'Segoe UI',Arial,sans-serif;color:" &
 			"#4E555F" &
-			";line-height:1.35;box-sizing:border-box;padding:8px 12px}.k{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:" &
+			";line-height:1.35;box-sizing:border-box;padding:6px 10px}.k{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:" &
 			"#2E86AB" &
-			";font-weight:700}.h1{font-size:68px;line-height:1.05;font-weight:700;color:" &
+			";font-weight:700}.h1{font-size:72px;line-height:1.05;font-weight:700;color:" &
 			"#1F3A5F" &
-			";margin:14px 0}.h2{font-size:36px;font-weight:700;color:" &
+			";margin:14px 0}.h2{font-size:38px;font-weight:700;color:" &
 			"#1F3A5F" &
-			";margin:6px 0 12px}.sub{font-size:28px;color:" &
+			";margin:6px 0 10px}.h3{font-size:28px;font-weight:700;color:" &
+			"#1F3A5F" &
+			";margin:0 0 8px}.sub{font-size:28px;color:" &
 			"#4E555F" &
-			";margin:6px 0 24px}.row{display:flex;gap:20px}.card{flex:1;background:" &
+			";margin:6px 0 22px}.lead{font-size:29px;color:" &
+			"#4E555F" &
+			";margin:8px 0 6px}.lead b{color:" &
+			"#1F3A5F" &
+			"}.row{display:flex;gap:20px}.card{flex:1;background:" &
 			"#EEEFF1" &
 			";border-left:6px solid " &
 			"#2E86AB" &
-			";border-radius:8px;padding:18px 22px;animation:up .7s ease both}.card b{display:block;font-size:26px;color:" &
+			";border-radius:8px;padding:18px 22px;animation:up .7s ease both}.card b{display:block;font-size:28px;color:" &
 			"#1F3A5F" &
-			";margin-bottom:6px}.card span{font-size:21px;color:" &
+			";margin-bottom:6px}.card span{display:block;font-size:22px;color:" &
 			"#4E555F" &
-			"}.it{padding:14px 18px;border-radius:8px;margin-bottom:10px;font-size:25px;color:" &
-			"#4E555F" &
-			";background:" &
+			"}.card em{display:block;font-style:italic;font-size:21px;color:" &
+			"#6D7785" &
+			";margin:2px 0 12px}.it{padding:12px 18px;border-radius:8px;margin-bottom:10px;background:" &
 			"#EEEFF1" &
-			"}.it.on{background:" &
+			";color:" &
+			"#4E555F" &
+			"}.it b{display:block;font-size:26px}.it i{display:block;font-style:normal;font-size:18px;opacity:.85}.it.on{background:" &
 			"#1F3A5F" &
 			";color:" &
 			"#FFFFFF" &
-			";font-weight:600}.det{background:" &
+			"}.det{background:" &
 			"#EEEFF1" &
-			";border-radius:10px;padding:26px 30px;flex:2;animation:up .5s ease both}.det p{font-size:25px;margin:8px 0 14px}.code{font-family:Consolas,monospace;font-size:21px;background:" &
+			";border-radius:10px;padding:24px 30px;flex:2.3;animation:up .5s ease both}.det p{font-size:25px;margin:8px 0 14px}.sec{margin:12px 0 4px;font-size:23px;color:" &
+			"#4E555F" &
+			"}.lab{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:" &
+			"#2E86AB" &
+			";margin-bottom:2px}.code{font-family:Consolas,monospace;font-size:21px;background:" &
 			"#1F3A5F" &
 			";color:" &
 			"#FFFFFF" &
-			";padding:10px 14px;border-radius:6px;display:inline-block;margin-top:6px}.ba{display:flex;gap:16px;margin-top:10px}.ba div{flex:1;border-radius:8px;padding:12px 16px;font-size:21px}.bef{background:#FFFFFF;border:2px dashed " &
+			";padding:10px 14px;border-radius:6px;display:inline-block;margin-top:6px}.ba{display:flex;gap:16px;margin-top:10px}.ba div.bx{flex:1;border-radius:8px;padding:12px 16px;font-size:21px}.bef{background:#FFFFFF;border:2px dashed " &
 			"#B34E4E" &
 			"}.aft{background:#FFFFFF;border:2px solid " &
 			"#308C9A" &
-			"}.lab{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px}.sw{height:96px;border-radius:10px;border:1px solid " &
+			"}.bef .lab{color:" &
+			"#B34E4E" &
+			"}.aft .lab{color:" &
+			"#308C9A" &
+			"}.sw{height:84px;border-radius:10px;border:1px solid " &
 			"#D2D6DA" &
 			";animation:up .8s ease both}.cap{font-size:19px;margin-top:6px;color:" &
 			"#4E555F" &
 			"}.cap i{font-style:normal;font-family:Consolas,monospace;color:" &
 			"#6D7785" &
-			"}.bar{height:14px;border-radius:7px;margin:6px 0 16px;animation:grow 1.6s ease both}.arrow{align-self:center;font-size:44px;color:" &
+			"}.bar{height:14px;border-radius:7px;margin:6px 0 14px;animation:grow 1.6s ease both}.arrow{align-self:center;font-size:44px;color:" &
 			"#2E86AB" &
-			"}.big{font-size:30px;font-weight:700;color:" &
+			"}.big{font-size:32px;font-weight:700;color:" &
 			"#1F3A5F" &
-			"}.n{display:inline-block;width:44px;height:44px;line-height:44px;text-align:center;border-radius:22px;background:" &
+			"}.n{display:inline-block;flex:none;width:44px;height:44px;line-height:44px;text-align:center;border-radius:22px;background:" &
 			"#1F3A5F" &
 			";color:" &
 			"#FFFFFF" &
-			";font-weight:700;font-size:24px;margin-right:14px}.ck{display:flex;align-items:center;background:" &
+			";font-weight:700;font-size:24px;margin-right:16px}.ck{display:flex;align-items:center;background:" &
 			"#EEEFF1" &
-			";border-radius:8px;padding:14px 18px;margin-bottom:12px;font-size:27px;animation:up .7s ease both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes grow{from{width:0}}</style>"
+			";border-radius:8px;padding:9px 18px;margin-bottom:8px;animation:up .7s ease both}.ck b{display:block;font-size:27px;color:" &
+			"#1F3A5F" &
+			"}.ck span{display:block;font-size:21px}.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.chip{background:" &
+			"#EEEFF1" &
+			";border-radius:22px;padding:8px 18px;font-size:21px;border:1px solid " &
+			"#D2D6DA" &
+			"}.chip b{color:" &
+			"#1F3A5F" &
+			"}.stat{flex:1;text-align:center;background:" &
+			"#EEEFF1" &
+			";border-radius:8px;padding:14px 10px}.stat b{display:block;font-size:46px;color:" &
+			"#1F3A5F" &
+			";line-height:1}.stat span{font-size:19px}.two{display:flex;gap:20px}.two>div{flex:1;border-radius:10px;padding:20px 26px;font-size:23px}.two b{display:block;font-size:30px;margin-bottom:8px}.neg{background:#FFFFFF;border:2px dashed " &
+			"#B34E4E" &
+			"}.neg b{color:" &
+			"#B34E4E" &
+			"}.pos{background:#FFFFFF;border:2px solid " &
+			"#308C9A" &
+			"}.pos b{color:" &
+			"#308C9A" &
+			"}.two li,.card li{margin:4px 0}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes grow{from{width:0}}</style>"
 		displayFolder: HTML
 		isHidden
 	/// Bloque HTML de la presentación.
@@ -64,7 +100,7 @@ table Presentacion
 			"<div class='d'>" &
 			"<div class='k'>Charla · Design Systems en Power BI</div>" &
 			"<div class='h1'>Mismos datos.<br>Dos reportes.<br>Uno se mantiene solo.</div>" &
-			"<div class='sub'>La idea es simple: decidir una vez cómo se ve todo y que el reporte lo herede.</div>" &
+			"<div class='sub'>Decidir una vez cómo se ve todo, y que cada reporte lo herede.</div>" &
 			"<div class='bar' style='width:62%;background:" &
 			"#1F3A5F" &
 			"'></div>" &
@@ -74,17 +110,38 @@ table Presentacion
 			"<div class='bar' style='width:28%;background:" &
 			"#F18F01" &
 			"'></div>" &
-			"<div class='row' style='margin-top:26px'>" &
-			"<div class='card'><b>Qué es</b><span>Un sistema de diseño, sin tecnicismos</span></div>" &
-			"<div class='card'><b>Cómo rescatar</b><span>Un reporte que ya está desordenado</span></div>" &
-			"<div class='card'><b>Cómo funciona el mío</b><span>Una fuente, un build, todo el reporte</span></div>" &
+			"<div class='row' style='margin-top:22px'>" &
+			"<div class='card'><b>Qué es</b><span>Un sistema de diseño explicado sin tecnicismos, con ejemplos de un reporte real.</span></div>" &
+			"<div class='card'><b>Cómo rescatar</b><span>Qué hago con un reporte que ya está desordenado, paso a paso.</span></div>" &
+			"<div class='card'><b>Cómo funciona el mío</b><span>Una fuente, un comando y todo el reporte cambia de marca. Y lo veremos en vivo.</span></div>" &
 			"</div>" &
+			"<div class='k' style='margin-top:22px'>Lo que vamos a ver</div>" &
+			"<div class='chips'>" &
+			"<div class='chip'><b>1</b> · Qué es · 4 min</div>" &
+			"<div class='chip'><b>2</b> · Por qué importa · 4 min</div>" &
+			"<div class='chip'><b>3</b> · El limpiador · 6 min</div>" &
+			"<div class='chip'><b>4</b> · Cómo se creó · 7 min</div>" &
+			"<div class='chip'><b>5</b> · Qué tuve en cuenta · 5 min</div>" &
+			"<div class='chip'><b>6</b> · Demo en vivo · 10 min</div>" &
+			"<div class='chip'><b>7</b> · Qué llevarse · 4 min</div>" &
+			"</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación.
+	measure 'HTML Definicion' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>Qué es un sistema de diseño</div>" &
+			"<div class='lead'>Es el conjunto de <b>decisiones de aspecto que se toman una sola vez</b>: colores, tipografías, tamaños, espacios y la forma de cada componente. Y que cada reporte <b>hereda</b> en lugar de repetir.</div>" &
+			"<div class='lead' style='font-size:25px;color:" &
+			"#6D7785" &
+			"'>Piensa en la guía de estilo de una empresa. No dice cómo es cada folleto: dice cómo se ve cualquiera. Tiene cuatro capas; elige una.</div>" &
 			"</div>"
 		displayFolder: HTML
 	/// Bloque HTML de la presentación.
 	measure 'HTML Capas' =
 			VAR sel = SELECTEDVALUE ( Capas[Orden], 1 )
-			VAR lista = CONCATENATEX ( ALL ( Capas ), "<div class='it" & IF ( Capas[Orden] = sel, " on", "" ) & "'>" & Capas[Orden] & ". " & Capas[Titulo] & "</div>", "", Capas[Orden] )
+			VAR lista = CONCATENATEX ( ALL ( Capas ), "<div class='it" & IF ( Capas[Orden] = sel, " on", "" ) & "'><b>" & Capas[Orden] & ". " & Capas[Titulo] & "</b><i>" & Capas[Corto] & "</i></div>", "", Capas[Orden] )
 			RETURN
 			[_Css] &
 			"<div class='d'>" &
@@ -93,12 +150,17 @@ table Presentacion
 			"</div><div class='det'>" &
 			"<div class='h2'>" &
 			LOOKUPVALUE ( Capas[Titulo], Capas[Orden], sel ) &
+			"</div><div class='lead' style='font-size:25px;margin:0 0 6px'>" &
+			LOOKUPVALUE ( Capas[Corto], Capas[Orden], sel ) &
 			"</div><p>" &
 			LOOKUPVALUE ( Capas[Texto], Capas[Orden], sel ) &
 			"</p>" &
-			"<div class='code'>" &
-			LOOKUPVALUE ( Capas[Ejemplo], Capas[Orden], sel ) &
+			"<div class='sec'><span class='lab'>Sin esto</span>" &
+			LOOKUPVALUE ( Capas[SinEsto], Capas[Orden], sel ) &
 			"</div>" &
+			"<div class='sec'><span class='lab'>Ejemplo</span><div class='code'>" &
+			LOOKUPVALUE ( Capas[Ejemplo], Capas[Orden], sel ) &
+			"</div></div>" &
 			"</div></div>" &
 			"</div>"
 		displayFolder: HTML
@@ -106,19 +168,85 @@ table Presentacion
 	measure 'HTML Beneficios' =
 			[_Css] &
 			"<div class='d'>" &
-			"<div class='k'>Por qué importa · sin sistema, cada cambio se paga muchas veces</div>" &
-			"<div class='row' style='margin-top:10px'>" &
-			"<div class='card'><b>Mantenimiento</b><span>Cambiar la marca es cambiar un archivo, no tocar visual por visual.</span></div>" &
-			"<div class='card'><b>Coherencia</b><span>Lo mismo se ve igual en todas las páginas y reportes.</span></div>" &
-			"<div class='card'><b>Accesibilidad</b><span>El contraste se valida una vez, no visual por visual.</span></div>" &
-			"<div class='card'><b>Velocidad</b><span>Un reporte nuevo nace con el aspecto correcto.</span></div>" &
+			"<div class='k'>Por qué importa</div>" &
+			"<div class='lead'>Sin sistema, <b>cada cambio se paga muchas veces</b>: una por visual, una por página, una por reporte.</div>" &
+			"<div class='row' style='margin-top:14px'>" &
+			"<div class='card'><b>" &
+			"Mantenimiento" &
+			"</b><em>" &
+			"¿Cuánto cuesta cambiar la marca?" &
+			"</em>" &
+			"<span><span class='lab' style='color:" &
+			"#B34E4E" &
+			"'>Sin sistema</span>" &
+			"Reviso o pinto visual por visual, página por página, en cada reporte." &
+			"</span>" &
+			"<span style='margin-top:14px'><span class='lab' style='color:" &
+			"#308C9A" &
+			"'>Con sistema</span>" &
+			"Cambio un archivo, genero y todos los reportes lo heredan." &
+			"</span></div>" &
+			"<div class='card'><b>" &
+			"Coherencia" &
+			"</b><em>" &
+			"¿Se ve igual en todas partes?" &
+			"</em>" &
+			"<span><span class='lab' style='color:" &
+			"#B34E4E" &
+			"'>Sin sistema</span>" &
+			"Cada autor elige su azul, su fuente y su espaciado. Dos páginas parecen de empresas distintas." &
+			"</span>" &
+			"<span style='margin-top:14px'><span class='lab' style='color:" &
+			"#308C9A" &
+			"'>Con sistema</span>" &
+			"Lo mismo se ve igual en todas las páginas, reportes y autores." &
+			"</span></div>" &
+			"<div class='card'><b>" &
+			"Accesibilidad" &
+			"</b><em>" &
+			"¿Se puede leer?" &
+			"</em>" &
+			"<span><span class='lab' style='color:" &
+			"#B34E4E" &
+			"'>Sin sistema</span>" &
+			"El contraste se comprueba a ojo, si alguien se acuerda, y casi siempre después de publicar." &
+			"</span>" &
+			"<span style='margin-top:14px'><span class='lab' style='color:" &
+			"#308C9A" &
+			"'>Con sistema</span>" &
+			"El contraste se valida una vez, antes de publicar, para todo el sistema." &
+			"</span></div>" &
+			"<div class='card'><b>" &
+			"Velocidad" &
+			"</b><em>" &
+			"¿Cuánto tarda un reporte nuevo?" &
+			"</em>" &
+			"<span><span class='lab' style='color:" &
+			"#B34E4E" &
+			"'>Sin sistema</span>" &
+			"Empiezo de cero, copio formato de otro reporte y arrastro errores de uno a otro." &
+			"</span>" &
+			"<span style='margin-top:14px'><span class='lab' style='color:" &
+			"#308C9A" &
+			"'>Con sistema</span>" &
+			"El reporte nace con el aspecto correcto y yo me dedico a los datos." &
+			"</span></div>" &
 			"</div>" &
+			"<div class='lead' style='margin-top:18px'>Con sistema, <b>decides una vez y heredas siempre</b>. Eso es todo lo que compras.</div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación.
+	measure 'HTML LimpiadorIntro' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='k'>El limpiador</div>" &
+			"<div class='lead'>¿Y si el reporte ya existe y está desordenado? El limpiador <b>quita el formato escrito a mano que el tema ya puede dar</b>. No toca datos ni medidas. Cinco pasos:</div>" &
 			"</div>"
 		displayFolder: HTML
 	/// Bloque HTML de la presentación.
 	measure 'HTML Limpiador' =
 			VAR sel = SELECTEDVALUE ( Limpiador[Orden], 1 )
-			VAR lista = CONCATENATEX ( ALL ( Limpiador ), "<div class='it" & IF ( Limpiador[Orden] = sel, " on", "" ) & "'>" & Limpiador[Orden] & ". " & Limpiador[Titulo] & "</div>", "", Limpiador[Orden] )
+			VAR lista = CONCATENATEX ( ALL ( Limpiador ), "<div class='it" & IF ( Limpiador[Orden] = sel, " on", "" ) & "'><b>" & Limpiador[Orden] & ". " & Limpiador[Titulo] & "</b></div>", "", Limpiador[Orden] )
 			RETURN
 			[_Css] &
 			"<div class='d'>" &
@@ -127,15 +255,49 @@ table Presentacion
 			"</div><div class='det'>" &
 			"<div class='h2'>" &
 			LOOKUPVALUE ( Limpiador[Titulo], Limpiador[Orden], sel ) &
+			"</div><div class='lead' style='font-size:25px;margin:0 0 6px'>" &
+			LOOKUPVALUE ( Limpiador[Corto], Limpiador[Orden], sel ) &
 			"</div><p>" &
 			LOOKUPVALUE ( Limpiador[Texto], Limpiador[Orden], sel ) &
 			"</p>" &
-			"<div class='ba'><div class='bef'><span class='lab'>Antes</span>" &
+			"<div class='ba'><div class='bx bef'><span class='lab'>Antes</span>" &
 			LOOKUPVALUE ( Limpiador[Antes], Limpiador[Orden], sel ) &
-			"</div><div class='arrow'>→</div><div class='aft'><span class='lab'>Después</span>" &
+			"</div><div class='arrow'>→</div><div class='bx aft'><span class='lab'>Después</span>" &
 			LOOKUPVALUE ( Limpiador[Despues], Limpiador[Orden], sel ) &
 			"</div></div>" &
+			"<div class='sec'><span class='lab'>Ojo</span>" &
+			LOOKUPVALUE ( Limpiador[Nota], Limpiador[Orden], sel ) &
+			"</div>" &
 			"</div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación.
+	measure 'HTML Modos' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='row'>" &
+			"<div class='card' style='padding:12px 18px'><b style='font-size:25px'>" &
+			"Ensayo" &
+			"</b><span style='font-size:20px'>" &
+			"Es lo que ocurre por defecto. Solo informa qué quitaría y qué dejaría. No escribe nada." &
+			"</span><div class='code' style='font-size:17px;margin-top:4px'>" &
+			"python clean.py --client acme --report ../reports/bad" &
+			"</div></div>" &
+			"<div class='card' style='padding:12px 18px'><b style='font-size:25px'>" &
+			"Copia" &
+			"</b><span style='font-size:20px'>" &
+			"Escribe una versión limpia a otra carpeta. El original queda como estaba para poder comparar." &
+			"</span><div class='code' style='font-size:17px;margin-top:4px'>" &
+			"… --out ../reports/bad-limpio" &
+			"</div></div>" &
+			"<div class='card' style='padding:12px 18px'><b style='font-size:25px'>" &
+			"Escritura" &
+			"</b><span style='font-size:20px'>" &
+			"Modifica el reporte en su sitio. Es la opción para cuando ya confío en el resultado." &
+			"</span><div class='code' style='font-size:17px;margin-top:4px'>" &
+			"… --write" &
+			"</div></div>" &
+			"</div>" &
 			"</div>"
 		displayFolder: HTML
 	/// Bloque HTML de la presentación.
@@ -145,34 +307,33 @@ table Presentacion
 			"<div class='k'>Cómo se creó el mío</div>" &
 			"<div class='h2'>Una fuente produce todo</div>" &
 			"<div class='row'>" &
-			"<div class='card' style='flex:1.2'><b>El archivo de la marca</b><span>Tres colores, una tipografía y una superficie. Nada más.</span><div class='code'>primary · accent · highlight</div></div>" &
+			"<div class='card' style='flex:1.2'><b>1 · El archivo de la marca</b><span>Tres colores, una tipografía y una superficie. Ninguna otra decisión de color se toma a mano.</span><div class='code'>primary · accent · highlight</div></div>" &
 			"<div class='arrow'>→</div>" &
-			"<div class='card' style='flex:1.2'><b>El build</b><span>Deriva los tonos, valida el contraste y genera los artefactos.</span><div class='code'>python build.py</div></div>" &
+			"<div class='card' style='flex:1.2'><b>2 · El build</b><span>Deriva las rampas de tonos, aplica los mínimos de contraste y se detiene si algo no pasa.</span><div class='code'>python build.py</div></div>" &
 			"<div class='arrow'>→</div>" &
-			"<div class='card' style='flex:2'><b>Cuatro salidas</b><span>Tema para Power BI · Excel de tokens · medidas DAX de color · documentación.</span></div></div>" &
-			"<div class='h2' style='margin-top:30px'>Tres niveles de token</div>" &
+			"<div class='card' style='flex:2'><b>3 · Cuatro salidas</b><span><b style='font-size:22px;display:inline'>Tema</b> para Power BI · <b style='font-size:22px;display:inline'>Excel de tokens</b> para el modelo · <b style='font-size:22px;display:inline'>Medidas DAX</b> de color · <b style='font-size:22px;display:inline'>Documentación</b> para el cliente.</span></div></div>" &
+			"<div class='row' style='margin-top:18px'>" &
+			"<div class='stat'><b>161</b><span>tokens en total</span></div>" &
+			"<div class='stat'><b>63</b><span>derivados de las semillas</span></div>" &
+			"<div class='stat'><b>116</b><span>medidas de color para fx</span></div>" &
+			"<div class='stat'><b>3</b><span>colores que decido yo</span></div></div>" &
+			"<div class='h2' style='margin-top:20px'>Tres tipos de token</div>" &
 			"<div class='row'>" &
 			"<div style='flex:1'><div class='sw' style='background:" &
 			"#1F3A5F" &
-			"'></div><div class='cap'>" &
-			"Semilla: la decisión" &
-			" <i>" &
+			"'></div><div class='cap'><b>Semilla</b> · la decisión. La escribo yo. <i>" &
 			"#1F3A5F" &
 			"</i></div></div>" &
 			"<div class='arrow'>→</div>" &
 			"<div style='flex:1'><div class='sw' style='background:" &
 			"#328DB4" &
-			"'></div><div class='cap'>" &
-			"Derivado: el tono calculado" &
-			" <i>" &
+			"'></div><div class='cap'><b>Derivado</b> · el tono calculado a partir de la semilla. <i>" &
 			"#328DB4" &
 			"</i></div></div>" &
 			"<div class='arrow'>→</div>" &
 			"<div style='flex:1'><div class='sw' style='background:" &
 			"#B34E4E" &
-			"'></div><div class='cap'>" &
-			"Semántico: lo que significa" &
-			" <i>" &
+			"'></div><div class='cap'><b>Semántico</b> · lo que significa: «negativo». <i>" &
 			"#B34E4E" &
 			"</i></div></div>" &
 			"</div>" &
@@ -181,7 +342,7 @@ table Presentacion
 	/// Bloque HTML de la presentación.
 	measure 'HTML Decisiones' =
 			VAR sel = SELECTEDVALUE ( Decisiones[Orden], 1 )
-			VAR lista = CONCATENATEX ( ALL ( Decisiones ), "<div class='it" & IF ( Decisiones[Orden] = sel, " on", "" ) & "'>" & Decisiones[Orden] & ". " & Decisiones[Titulo] & "</div>", "", Decisiones[Orden] )
+			VAR lista = CONCATENATEX ( ALL ( Decisiones ), "<div class='it" & IF ( Decisiones[Orden] = sel, " on", "" ) & "'><b>" & Decisiones[Orden] & ". " & Decisiones[Titulo] & "</b><i>" & Decisiones[Corto] & "</i></div>", "", Decisiones[Orden] )
 			RETURN
 			[_Css] &
 			"<div class='d'>" &
@@ -190,9 +351,17 @@ table Presentacion
 			"</div><div class='det'>" &
 			"<div class='h2'>" &
 			LOOKUPVALUE ( Decisiones[Titulo], Decisiones[Orden], sel ) &
+			"</div><div class='lead' style='font-size:25px;margin:0 0 6px'>" &
+			LOOKUPVALUE ( Decisiones[Corto], Decisiones[Orden], sel ) &
 			"</div><p>" &
 			LOOKUPVALUE ( Decisiones[Texto], Decisiones[Orden], sel ) &
 			"</p>" &
+			"<div class='sec'><span class='lab'>Por qué lo decidí</span>" &
+			LOOKUPVALUE ( Decisiones[Porque], Decisiones[Orden], sel ) &
+			"</div>" &
+			"<div class='sec'><span class='lab'>Lo que me costó</span>" &
+			LOOKUPVALUE ( Decisiones[Costo], Decisiones[Orden], sel ) &
+			"</div>" &
 			"</div></div>" &
 			"</div>"
 		displayFolder: HTML
@@ -223,8 +392,6 @@ table Presentacion
 			" <i>" &
 			"#F18F01" &
 			"</i></div></div>" &
-			"</div>" &
-			"<div class='row' style='margin-top:14px'>" &
 			"<div style='flex:1'><div class='sw' style='background:" &
 			"#308C9A" &
 			"'></div><div class='cap'>" &
@@ -252,7 +419,7 @@ table Presentacion
 	/// Bloque HTML de la presentación.
 	measure 'HTML Pasos' =
 			VAR sel = SELECTEDVALUE ( Pasos[Orden], 1 )
-			VAR lista = CONCATENATEX ( ALL ( Pasos ), "<div class='it" & IF ( Pasos[Orden] = sel, " on", "" ) & "'>" & Pasos[Orden] & ". " & Pasos[Titulo] & "</div>", "", Pasos[Orden] )
+			VAR lista = CONCATENATEX ( ALL ( Pasos ), "<div class='it" & IF ( Pasos[Orden] = sel, " on", "" ) & "'><b>" & Pasos[Orden] & ". " & Pasos[Titulo] & "</b><i>" & Pasos[Corto] & "</i></div>", "", Pasos[Orden] )
 			RETURN
 			[_Css] &
 			"<div class='d'>" &
@@ -261,11 +428,16 @@ table Presentacion
 			"</div><div class='det'>" &
 			"<div class='h2'>" &
 			LOOKUPVALUE ( Pasos[Titulo], Pasos[Orden], sel ) &
+			"</div><div class='lead' style='font-size:25px;margin:0 0 6px'>" &
+			LOOKUPVALUE ( Pasos[Corto], Pasos[Orden], sel ) &
 			"</div><p>" &
 			LOOKUPVALUE ( Pasos[Texto], Pasos[Orden], sel ) &
 			"</p>" &
-			"<div class='code'>" &
+			"<div class='sec'><span class='lab'>Comando</span><div class='code'>" &
 			LOOKUPVALUE ( Pasos[Comando], Pasos[Orden], sel ) &
+			"</div></div>" &
+			"<div class='sec'><span class='lab'>Qué se ve</span>" &
+			LOOKUPVALUE ( Pasos[Resultado], Pasos[Orden], sel ) &
 			"</div>" &
 			"</div></div>" &
 			"</div>"
@@ -276,12 +448,21 @@ table Presentacion
 			"<div class='d'>" &
 			"<div class='k'>Qué llevarse</div>" &
 			"<div class='h2'>Cinco cosas para empezar mañana</div>" &
-			"<div class='ck' style='animation-delay:0.1s'><span class='n'>1</span>Elige tres colores y una tipografía.</div>" &
-			"<div class='ck' style='animation-delay:0.3s'><span class='n'>2</span>Define los tokens y genera el tema, no lo dibujes.</div>" &
-			"<div class='ck' style='animation-delay:0.4s'><span class='n'>3</span>Valida el contraste antes de publicar, no después.</div>" &
-			"<div class='ck' style='animation-delay:0.6s'><span class='n'>4</span>Enlaza con medidas lo que tiene significado y deja el resto al tema.</div>" &
-			"<div class='ck' style='animation-delay:0.8s'><span class='n'>5</span>Pasa el limpiador sobre lo que ya tienes.</div>" &
-			"<div class='big' style='margin-top:18px'>Decide una vez. Hereda siempre.</div>" &
+			"<div class='ck' style='animation-delay:0.1s'><span class='n'>1</span><div><b>Elige tres colores y una tipografía.</b><span>Es la única decisión que hace falta tomar a mano. El resto se calcula.</span></div></div>" &
+			"<div class='ck' style='animation-delay:0.3s'><span class='n'>2</span><div><b>Define los tokens y genera el tema.</b><span>Un tema dibujado a mano es una copia que se desactualiza; uno generado se regenera.</span></div></div>" &
+			"<div class='ck' style='animation-delay:0.4s'><span class='n'>3</span><div><b>Valida el contraste antes de publicar.</b><span>Después de publicar, arreglarlo cuesta un reporte entero.</span></div></div>" &
+			"<div class='ck' style='animation-delay:0.6s'><span class='n'>4</span><div><b>Enlaza con medidas lo que significa algo.</b><span>El resto, déjalo al tema. Menos enlaces, menos mantenimiento.</span></div></div>" &
+			"<div class='ck' style='animation-delay:0.8s'><span class='n'>5</span><div><b>Pasa el limpiador sobre lo que ya tienes.</b><span>No hace falta empezar de cero para empezar a tener sistema.</span></div></div>" &
+			"</div>"
+		displayFolder: HTML
+	/// Bloque HTML de la presentación.
+	measure 'HTML Contraste' =
+			[_Css] &
+			"<div class='d'>" &
+			"<div class='two'>" &
+			"<div class='neg'><b>Sin sistema</b><ul style='margin:0;padding-left:22px'><li>Cada reporte inventa su aspecto.</li><li>Cambiar la marca es repintar a mano.</li><li>Nadie sabe cuál es el azul correcto.</li></ul></div>" &
+			"<div class='pos'><b>Con sistema</b><ul style='margin:0;padding-left:22px'><li>El reporte hereda el aspecto.</li><li>Cambiar la marca es cambiar un archivo.</li><li>Lo que se publica ya cumple.</li></ul></div></div>" &
+			"<div class='big' style='margin-top:14px;text-align:center'>Decide una vez. Hereda siempre.</div>" &
 			"</div>"
 		displayFolder: HTML
 

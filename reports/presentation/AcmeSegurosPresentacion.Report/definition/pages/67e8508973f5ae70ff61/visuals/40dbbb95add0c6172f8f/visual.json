@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "1561b301cf121fd63b3e",
+  "name": "40dbbb95add0c6172f8f",
   "position": {
     "x": 32,
-    "y": 292,
-    "z": 4000,
-    "height": 756,
+    "y": 119,
+    "z": 3000,
+    "height": 583,
     "width": 1856,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,15 +23,30 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Decisiones"
+                  "Property": "HTML Checklist"
                 }
               },
-              "queryRef": "Presentacion.HTML Decisiones",
-              "nativeQueryRef": "HTML Decisiones"
+              "queryRef": "Presentacion.HTML Checklist",
+              "nativeQueryRef": "HTML Checklist"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Explicación de la decisión de diseño elegida.'"
+                  "Value": "'Cinco acciones para empezar mañana, cada una con su razón.'"
                 }
               }
             }

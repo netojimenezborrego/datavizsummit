@@ -1,15 +1,19 @@
 // Pruebas del modelo AcmePresentacion (ejecutar en la vista de consultas DAX).
 
-// Medidas HTML de la presentación: cada una debe devolver texto, sin "AXA" y por debajo de 30.000 caracteres
+// Medidas HTML: texto no vacío, sin "AXA" y por debajo de 30.000 caracteres
 EVALUATE
 UNION(
     ROW("Medida", "HTML Portada", "Caracteres", LEN([HTML Portada]), "Resultado", IF(LEN([HTML Portada]) > 0 && LEN([HTML Portada]) < 30000 && NOT(CONTAINSSTRING([HTML Portada], "AXA")), "OK", "FALLA")),
+    ROW("Medida", "HTML Definicion", "Caracteres", LEN([HTML Definicion]), "Resultado", IF(LEN([HTML Definicion]) > 0 && LEN([HTML Definicion]) < 30000 && NOT(CONTAINSSTRING([HTML Definicion], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Capas", "Caracteres", LEN([HTML Capas]), "Resultado", IF(LEN([HTML Capas]) > 0 && LEN([HTML Capas]) < 30000 && NOT(CONTAINSSTRING([HTML Capas], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Beneficios", "Caracteres", LEN([HTML Beneficios]), "Resultado", IF(LEN([HTML Beneficios]) > 0 && LEN([HTML Beneficios]) < 30000 && NOT(CONTAINSSTRING([HTML Beneficios], "AXA")), "OK", "FALLA")),
+    ROW("Medida", "HTML LimpiadorIntro", "Caracteres", LEN([HTML LimpiadorIntro]), "Resultado", IF(LEN([HTML LimpiadorIntro]) > 0 && LEN([HTML LimpiadorIntro]) < 30000 && NOT(CONTAINSSTRING([HTML LimpiadorIntro], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Limpiador", "Caracteres", LEN([HTML Limpiador]), "Resultado", IF(LEN([HTML Limpiador]) > 0 && LEN([HTML Limpiador]) < 30000 && NOT(CONTAINSSTRING([HTML Limpiador], "AXA")), "OK", "FALLA")),
+    ROW("Medida", "HTML Modos", "Caracteres", LEN([HTML Modos]), "Resultado", IF(LEN([HTML Modos]) > 0 && LEN([HTML Modos]) < 30000 && NOT(CONTAINSSTRING([HTML Modos], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Flujo", "Caracteres", LEN([HTML Flujo]), "Resultado", IF(LEN([HTML Flujo]) > 0 && LEN([HTML Flujo]) < 30000 && NOT(CONTAINSSTRING([HTML Flujo], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Decisiones", "Caracteres", LEN([HTML Decisiones]), "Resultado", IF(LEN([HTML Decisiones]) > 0 && LEN([HTML Decisiones]) < 30000 && NOT(CONTAINSSTRING([HTML Decisiones], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Paleta", "Caracteres", LEN([HTML Paleta]), "Resultado", IF(LEN([HTML Paleta]) > 0 && LEN([HTML Paleta]) < 30000 && NOT(CONTAINSSTRING([HTML Paleta], "AXA")), "OK", "FALLA")),
     ROW("Medida", "HTML Pasos", "Caracteres", LEN([HTML Pasos]), "Resultado", IF(LEN([HTML Pasos]) > 0 && LEN([HTML Pasos]) < 30000 && NOT(CONTAINSSTRING([HTML Pasos], "AXA")), "OK", "FALLA")),
-    ROW("Medida", "HTML Checklist", "Caracteres", LEN([HTML Checklist]), "Resultado", IF(LEN([HTML Checklist]) > 0 && LEN([HTML Checklist]) < 30000 && NOT(CONTAINSSTRING([HTML Checklist], "AXA")), "OK", "FALLA"))
+    ROW("Medida", "HTML Checklist", "Caracteres", LEN([HTML Checklist]), "Resultado", IF(LEN([HTML Checklist]) > 0 && LEN([HTML Checklist]) < 30000 && NOT(CONTAINSSTRING([HTML Checklist], "AXA")), "OK", "FALLA")),
+    ROW("Medida", "HTML Contraste", "Caracteres", LEN([HTML Contraste]), "Resultado", IF(LEN([HTML Contraste]) > 0 && LEN([HTML Contraste]) < 30000 && NOT(CONTAINSSTRING([HTML Contraste], "AXA")), "OK", "FALLA"))
 )

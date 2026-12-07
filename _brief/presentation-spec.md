@@ -1,6 +1,6 @@
 # Report Spec: Presentación (apoyo visual de la charla)
 
-> Estado: **aprobada con 7 pestañas** (el limpiador se fusiona con «Por qué importa»). El visual HTML es `htmlContent443BE3AD55E043BF878BED274D3A6865` (confirmado con el `report.json` de Desktop); el nombre de su rol de datos sigue **sin verificar**.
+> Estado: **8 pestañas** (el limpiador pasó a ser su propia pestaña al ampliar el contenido). El visual HTML es `htmlContent443BE3AD55E043BF878BED274D3A6865` (confirmado con el `report.json` de Desktop); su rol de datos es `content` (confirmado con Desktop).
 
 ## Report identity
 - Report name: Acme Seguros - Presentación
@@ -49,7 +49,7 @@
 - Signature: bloques HTML con la paleta de Acme tomada del Design System al generar (valores fijos)
 - Brownfield delta: no aplica
 
-## Page plan (7 pestañas, 40 min; tras la aprobación)
+## Page plan (8 pestañas, 40 min; tras la aprobación)
 1. **Portada** (2 min). Archetype: Narrative. Título animado, subtítulo y las tres promesas de la charla. HTML: bloque hero con CSS. Sin capturas.
 2. **Qué es un sistema de diseño** (4 min). Archetype: Narrative. Una frase y las cuatro capas (tokens, tema, presets, reglas). Segmentación en mosaico para elegir la capa; el HTML explica la elegida. HTML: diagrama de capas.
 3. **Por qué importa y el limpiador** (8 min; antes eran dos pestañas). Archetype: Narrative. Cuatro beneficios: mantenimiento, coherencia, accesibilidad y velocidad, cada uno con una pregunta y una respuesta corta. HTML: cuatro tarjetas.
@@ -72,7 +72,7 @@
 - Cada visual HTML lleva texto alternativo con su contenido en una frase
 
 ## Canonical design contract (resumen)
-- Canvas FHD 1920x1080, margen 32, separación 24, cuadrícula 12x12; título, navegador de siete páginas arriba y contenido debajo
+- Canvas FHD 1920x1080, margen 32, separación 24, cuadrícula 12x12; título, navegador de ocho páginas arriba y contenido debajo
 - Tema: el de Acme (`acme_DVF.json`), sin cambios; sin formato manual salvo los enlaces fx y el estilo mínimo de los cuadros de texto
 - Accesibilidad: contraste AA, texto alternativo en cada visual, sin información solo por color
 

@@ -5,7 +5,7 @@
     "x": 32,
     "y": 119,
     "z": 3000,
-    "height": 236,
+    "height": 929,
     "width": 1856,
     "tabOrder": 3000
   },
@@ -13,7 +13,7 @@
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -33,6 +33,21 @@
         }
       }
     },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "general": [
         {
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cuatro beneficios: mantenimiento, coherencia, accesibilidad y velocidad.'"
+                  "Value": "'Cuatro beneficios (mantenimiento, coherencia, accesibilidad y velocidad), cada uno con y sin sistema.'"
                 }
               }
             }

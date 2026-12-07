@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "70c8d0226b0cba4a292f",
+  "name": "8944d17a1c4d8cdc20b5",
   "position": {
     "x": 32,
-    "y": 292,
-    "z": 4000,
-    "height": 409,
+    "y": 812,
+    "z": 5000,
+    "height": 236,
     "width": 1856,
-    "tabOrder": 4000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "values": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -23,15 +23,30 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Pasos"
+                  "Property": "HTML Paleta"
                 }
               },
-              "queryRef": "Presentacion.HTML Pasos",
-              "nativeQueryRef": "HTML Pasos"
+              "queryRef": "Presentacion.HTML Paleta",
+              "nativeQueryRef": "HTML Paleta"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "general": [
@@ -40,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paso elegido de la demo con su comando.'"
+                  "Value": "'Paleta de la marca: seis muestras de color con su código.'"
                 }
               }
             }

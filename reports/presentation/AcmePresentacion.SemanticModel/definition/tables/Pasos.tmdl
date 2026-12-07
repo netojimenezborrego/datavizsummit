@@ -14,6 +14,11 @@ table Pasos
 		sourceColumn: Titulo
 		sortByColumn: Orden
 
+	column Corto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Corto
+
 	column Texto
 		dataType: string
 		summarizeBy: none
@@ -24,12 +29,17 @@ table Pasos
 		summarizeBy: none
 		sourceColumn: Comando
 
+	column Resultado
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resultado
+
 
 	partition Pasos = m
 		mode: import
 		source =
 				let
-				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hZI9bhwxDIWvQkwtzyKJXaUKAjuNC8M/1cIFV6K9giVRkTSLHR/AB/ANUrpw5SPMTXKSkDNBvEUANzMSRfJ9etR6/cl03zFuPAMFsBy4dKY7db4xDAkhTK+JEJwcYrFbv2NZQ0CIssVecm3wlFpdoY3UjxgD/H56hly8ZIzdrVl/Nt0PSlQYGjuWipskQhGTY0ljN1hS7UYRjS5O95aCEY0KkZx38h9V0bEdokih9dNbMhLcYZDjBTy1grWREuWxbTnBZvDB9XmEo6OFERRRib6Y7mrY8D8xqbkkijngI8M1P1Cq/T7UPVDSnHN8oC0PlUSy0F2haufayGIL9zD7J1ZJMEkL1Htxgbu9wrwXqy1nPlCdVwcyinRsum85+KWxWqGlDD7VhnNjjReSvo0MbPGe1cPomzBVn2zh5B/fWdRpBXIUp1/1Q1NkhzmHEfp+tYjU1T2zU7ITAfExLw/kL4FMP+gkL2TKOljFSxVHuTgWhB0V+DlML/LxDcv0il+FpGYJVQM4PyzL2eMBmA2E6X9gi+Qh2QYF7PYP", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Texto", "Comando"}),
-				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Texto", type text}, {"Comando", type text}}, "en-US")
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hVTLbtUwEP2V0V2nqXhtYFXRghAIIR6rqouJM21dHE+wnat7+wF8AH/AkkVX7NjeP+FLOOOkL6kSi0SOPZ6Z85gcHz9qVi956LySBHIaNK2a1ZfIFHZXUZh6bHNy536tWFNgGvDJCDroUr30wCltyc1JpzgnfW6RY/I49trSUbbY3Z/onZVwPvvd70jfJqGig76w6CS5KGVBquCmwC1quuAllrzPbpB2y0Ogv99/LHm3OH/PPc+lGYl6Xu+umCTO6UZNRdrVSXP8uFm9lijoH0FaAaPNgWOvDbmJC04yB99zvneIVpNf19QKBHiKRs0NrWvwTGEsiXMRcCDZJd+JbRcZuLHF0cbh3RvOrxJxNXCmQXqrZduVLdwFPb26aQBcdkZOS588cThTikohyBkT08FBYwz1UsCLlQzo0TsxrsZtOddI3eRD345b2tub2SMjz/QbOYmrojlOoxQmnUql1lBUeAsXi8S5kvekWX2aOr0Bs1ocxFZcYuBLBlMgm043OPsoMozYVPpcEbebkDeLJu/4q5zrlK3zJKdQ3NW8g8J2sMm7h7gJMl+Ok8B1YF6Twb3NZZZ45YPkurpT9abTGZwEMXpttXSdl7afV1U6TlCykprp7Yc3Ff1TIy74uU9T9Ra+uaIKIMPupxnnTcyFw03kfSM2dM4QE84afEGR7KNLGv1ljZc8QvY6VLBTxxdaNTlwZYLVLjnVav+VGV88jmFLbbs/1837Z6r9HSaKbIpZWC4E78JdqJiznC3e0yiz8M9Ash/G+VexoMC8Bxugw2rqrKkHSA5AkxdyPmA4bdIMfMy8xYTBeExrSZj33S+8fOGEQW3pELCxhT4M7N4e/NjA5RN+R05HjwnaGmG4r1UUU2xpJCNKrXLgOqeBFM69Q5ALwvEhguYEdxnq2Ag6ugV5jcxS4xkxKte/OjBz8g8=", BinaryEncoding.Base64), Compression.Deflate)), {"Orden", "Titulo", "Corto", "Texto", "Comando", "Resultado"}),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Orden", Int64.Type}, {"Titulo", type text}, {"Corto", type text}, {"Texto", type text}, {"Comando", type text}, {"Resultado", type text}}, "en-US")
 				in
 				    Tipos
