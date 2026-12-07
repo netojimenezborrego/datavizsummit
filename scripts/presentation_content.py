@@ -313,7 +313,7 @@ def measures():
                 + sticky("Escribo mucho en el grupo", "Y mando stickers", -2.5, .1)
                 + sticky("Duermo poco", "Por eso automatizo", 2, .25)
                 + sticky("Tranquilizo a Mar y Mónica", "Es parte del trabajo", 1.5, .4)
-                + sticky("Encuéntrame en LinkedIn", "Como Ernesto Jiménez Borrego", -1.5, .55)
+                + sticky("Encuéntrame en LinkedIn", "Ernesto Jiménez Borrego", -1.5, .55)
                 + "</div>")
     objetivos = ("<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:1.1u'>"
                  + sticky("Objetivo 1", "Que entiendan qué es un design system", -1.5, .7)
