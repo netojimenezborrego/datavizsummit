@@ -16,83 +16,75 @@ TITULO_CHARLA = "Qué es un design system y por qué implementarlo en Power BI"
 PONENTE = "Ernesto Jiménez (Neto)"
 
 # --------------------------------------------------------------- contenido
-CAPAS = [
-    ("Tokens", "Las decisiones con nombre",
-     "Tres colores de marca, una tipografía y una escala de tamaños, escritos una sola vez. "
-     "De ahí salen, calculados, todos los tonos. Nadie escribe un hexadecimal a mano.",
-     "Cada persona elige «su» azul y el reporte acaba con varios azules casi iguales.",
-     "seed.brand.primary"),
-    ("Tema", "Lo que Power BI lee por defecto",
-     "Un archivo JSON que Power BI aplica a todo el reporte: textos, ejes, tablas, segmentaciones. "
-     "Un visual nuevo ya nace con la marca puesta.",
-     "Cada visual trae los colores de fábrica y hay que repintarlo uno por uno.",
-     "Main_Theme.json"),
-    ("Presets", "Combinaciones con nombre",
-     "Una tarjeta KPI, una tabla cómoda o una densa. Se eligen en el visual, no se dibujan. "
-     "Los míos llevan el prefijo DVF.",
-     "Dos tablas del mismo reporte con bordes y espacios distintos porque se dibujaron a ojo.",
-     "DVF KPI Primary"),
-    ("Reglas", "Lo que un archivo no fija",
-     "El contraste mínimo, qué color significa qué y qué se revisa antes de publicar. "
-     "Se validan, no se recuerdan.",
-     "Texto gris claro sobre blanco y un rojo que a veces es «malo» y a veces decoración.",
-     "Contraste AA"),
+# Voz: primera persona, directa, con guasa. Todo en una sola pasada, como lo diría en la sala.
+FECHA = "13 de diciembre de 2026"
+
+DESARROLLADORES = [
+    ("Los colores", "Uno ama el azul. Otra, el verde esperanza. Y alguien, el naranja que «llama la atención»."),
+    ("La tipografía", "La de siempre, la «más moderna», o la que venía por defecto y nadie tocó."),
+    ("Los tamaños", "Títulos de 12, de 14, de 20… según el día y el humor."),
+    ("El resto", "Bordes, fondos, espacios y alineaciones, visual por visual."),
 ]
 
 BENEFICIOS = [
-    ("Mantenimiento", "¿Cuánto cuesta cambiar la marca?",
-     "Repinto visual por visual, página por página, reporte por reporte.",
-     "Cambio un archivo, genero y todos los reportes lo heredan."),
-    ("Coherencia", "¿Se ve igual en todas partes?",
-     "Cada autor elige su azul, su fuente y su espaciado. Dos páginas parecen de empresas distintas.",
-     "Lo mismo se ve igual en todas las páginas, reportes y autores."),
-    ("Accesibilidad", "¿Se puede leer?",
-     "El contraste se mira a ojo, si alguien se acuerda, y casi siempre después de publicar.",
-     "El contraste se valida una vez, antes de publicar, para todo el sistema."),
-    ("Velocidad", "¿Cuánto tarda un reporte nuevo?",
-     "Empiezo de cero, copio formato de otro reporte y arrastro sus errores.",
-     "El reporte nace con el aspecto correcto y yo me ocupo de los datos."),
+    ("Imagen corporativa", "«¿Esto es de la misma empresa?»",
+     "Todos los reportes llevan los colores y la tipografía de la marca, sin importar quién los haya hecho. "
+     "La empresa se reconoce a primera vista."),
+    ("Accesible y con marca", "Que se lea y que se vea nuestro",
+     "Los colores salen de la marca pero pasan por un contraste mínimo. Se leen bien, también con deficiencias "
+     "visuales, y nadie tiene que acordarse de comprobarlo."),
+    ("Cero tiempo en estética", "Yo vine a hacer análisis, no a pintar",
+     "Quien desarrolla ya no pierde tiempo eligiendo colores ni configurando cada visual: el reporte nace "
+     "bien y se dedica a los datos."),
+    ("Cambios «rápidos» de verdad", "«Es solo cambiar el azul…»",
+     "Cuando piden otro color u otra fuente, cambio un archivo, genero y todo lo hereda. "
+     "Antes eran horas repitiendo lo mismo en cada informe."),
+    ("Coherencia entre autores", "Mismo estilo, distinta mano",
+     "Lo mismo se ve igual en todas las páginas, informes y autores. Dos personas distintas, un solo criterio."),
+    ("Mantenimiento y velocidad", "Un reporte nuevo en minutos",
+     "Un reporte nuevo ya arranca con el aspecto correcto, y mantenerlo es tocar un sitio, no cien."),
 ]
 
 LIMPIADOR = [
     ("Lee el tema", "Qué hereda el reporte",
      "Abre el tema de la marca y apunta qué define: fuentes, tamaños, colores de ejes y fondos. "
-     "Solo se puede quitar lo que el tema ya sabe dar."),
+     "Solo puedo quitar lo que el tema ya sabe dar."),
     ("Recorre los visuales", "Página por página",
      "Anota qué formato tiene escrito a mano cada visual: color, fuente, tamaño, bordes. "
-     "Solo lee: aún no cambia nada."),
+     "Solo lee: todavía no cambia nada."),
     ("Quita lo que sobra", "Si el tema lo da, el visual hereda",
      "Si una propiedad pide algo que el tema ya resuelve, la borra. "
      "Mañana cambia el tema y el visual cambia con él."),
     ("Respeta lo que no toca", "Hay cosas que se quedan",
      "Lo enlazado con fx, los cuadros de texto y los colores de serie se quedan. "
-     "Las excepciones se piden de forma explícita."),
+     "Las excepciones las pido yo, de forma explícita."),
     ("Informa antes de tocar", "Primero un ensayo",
-     "Por defecto no escribe nada: cuenta qué quitaría. Si me gusta, guarda una copia al lado. "
-     "Y lista lo que sigue escrito a mano."),
+     "Por defecto no escribe nada: cuenta qué quitaría. Si me gusta, guarda una copia limpia al lado, "
+     "sin tocar el original. Y lista lo que sigue escrito a mano."),
 ]
 
 DECISIONES = [
     ("Accesibilidad visual", "Que se lea, también con deficiencias visuales",
-     "Contraste AA (4,5:1) validado antes de entregar; los títulos apuntan a AAA (7:1). El color nunca va solo: "
-     "lo acompaña un signo o un texto. El par rojo apagado / verde azulado se distingue con daltonismo y "
-     "cada visual lleva texto alternativo.",
-     "Porque la marca no puede depender de que alguien se acuerde de revisarlo.",
-     "A veces el tono del manual no pasa y el sistema lo oscurece."),
+     "Contraste AA (4,5:1) validado antes de entregar; títulos hacia AAA. El color nunca va solo: "
+     "lo acompaña un signo o un texto. Rojo apagado y verde azulado se distinguen con daltonismo, "
+     "y cada visual lleva texto alternativo.",
+     "Porque la marca no puede depender de que alguien se acuerde.",
+     "A veces el tono del manual no pasa y se oscurece."),
+    ("Color y tipografía, juntos", "No se eligen por separado",
+     "Una fuente fina con un color pálido no se lee, aunque cada uno sea precioso por separado. Escucho a los "
+     "usuarios y lo combino con lo que sé de diseño.",
+     "Porque ni el gusto de uno solo ni el manual a rajatabla funcionan.",
+     "Hay que conversar con la gente antes de fijar nada."),
     ("Color con significado", "Un color, un mensaje",
      "Verde azulado es positivo, rojo apagado es negativo y ámbar es aviso, siempre con el mismo tono en "
      "todo el reporte.",
      "Quien ve dos rojos distintos deja de fiarse de los dos.",
      "Renuncio al rojo «bonito» como decoración."),
-    ("Dos rutas", "Lo enlazado cambia con el modelo; el resto, con el tema",
-     "Las medidas leen el Excel de tokens y cambian al refrescar el modelo. Todo lo demás viene del tema y "
-     "cambia al aplicarlo. Las dos salen de la misma fuente.",
-     "Porque un tema no controla todo y el formato condicional solo se enlaza con medidas.",
-     "Un cambio de color exige dos pasos: si olvido uno, queda a medias."),
     ("Presets propios", "Un nombre en vez de diez propiedades",
-     "Tarjetas, tablas, matrices y botones salen de presets con el prefijo DVF, para no chocar con los de Fluent.",
+     "Un preset es un formato guardado con nombre (tamaño, bordes, fuente) que aplicas a un visual con un clic. "
+     "DVF es el nombre de mi sistema; Fluent, el de Microsoft, cuyos presets ya vienen con Power BI.",
      "Porque un tema fija colores y fuentes, pero no la forma de un componente.",
-     "Hay que mantenerlos a la par del tema."),
+     "Mantenerlos a la par del tema y no pisar los de Fluent."),
     ("Los límites", "Lo que ningún tema alcanza",
      "Los degradados de la matriz usan hexadecimales fijos y el texto de los cuadros de texto no lo toca "
      "ni el tema ni el limpiador.",
@@ -101,7 +93,13 @@ DECISIONES = [
 ]
 
 PASOS = [
-    ("Cambio el color", "Una línea del archivo de la marca",
+    ("Enseño el desorden", "El reporte malo",
+     "Primero lo malo: mismos datos, pero cada visual con su fuente, su azul y su borde.",
+     "AcmeSegurosMalo", "Un reporte que cada autor pintó a su manera."),
+    ("Enseño el orden", "El reporte con sistema",
+     "Los mismos datos, con el tema y las medidas de color del sistema.",
+     "AcmeSeguros", "Misma información, un solo criterio."),
+    ("Cambio el color", "Una línea del archivo",
      "Edito el color primario. Es la única decisión que tomo: el resto se calcula.",
      "clients/acme.yaml", "Todavía no cambia nada."),
     ("Genero todo", "Un comando, cuatro salidas",
@@ -109,17 +107,18 @@ PASOS = [
      "python build.py --client acme", "Aparece la carpeta out/acme."),
     ("Subo el Excel", "Cambia lo enlazado por fx",
      "Reemplazo Tokens.xlsx en el Lakehouse y refresco el modelo.",
-     "Lakehouse → Files → Tokens.xlsx", "Cambian las barras y los KPI."),
+     "Lakehouse → Files", "Cambian las barras y los KPI."),
     ("Aplico el tema", "Cambia todo lo demás",
      "Instalo el tema en el reporte, hago commit y Actualizar todo.",
      "build.py --client acme --apply", "Cambian textos, ejes y tablas."),
     ("Limpio el reporte malo", "Del desorden al sistema",
-     "Primero ensayo, para ver qué quitaría. Después, a una copia, y comparo los dos.",
-     "python clean.py --client acme", "El reporte desordenado adopta la marca."),
+     "Primero un ensayo: me cuenta qué quitaría y no toca nada. Luego pido una copia limpia en otra carpeta "
+     "y abro las dos para ver la diferencia.",
+     "python clean.py --client acme", "El desorden adopta la marca."),
 ]
 
 CIERRE = [
-    ("Elige tres colores y una tipografía", "Es lo único que decides a mano."),
+    ("Elige colores y tipografía juntos", "Escucha a tus usuarios y combínalo con lo que sabes de diseño."),
     ("Define los tokens y genera el tema", "Un tema dibujado se desactualiza; uno generado se regenera."),
     ("Valida el contraste antes de publicar", "Arreglarlo después cuesta un reporte entero."),
     ("Enlaza con medidas lo que significa algo", "El resto, al tema. Menos enlaces, menos mantenimiento."),
@@ -182,7 +181,7 @@ height:100vh;display:flex;flex-direction:column;gap:1.1u;padding:.4u .6u;overflo
 .cover{background:{SAGE};color:{P};padding:2.4u 3u;justify-content:center;gap:1.6u}
 .k{font-size:1.15u;letter-spacing:.14em;text-transform:uppercase;color:{AC};font-weight:700}
 .cover .k{color:{P}}
-.h1{font-size:4.5u;line-height:1.05;font-weight:800;color:{P};margin:0}
+.h1{font-size:4.1u;line-height:1.05;font-weight:800;color:{P};margin:0}
 .h2{font-size:3.1u;font-weight:800;color:{P};margin:0}
 .lead{font-size:1.65u;margin:0}
 .lead b{color:{P}}
@@ -203,7 +202,7 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .card h3{font-size:1.9u;font-weight:800;color:{P};margin:0}
 .card .q{font-size:1.3u;font-style:italic;color:{TM};margin:0}
 .card p{font-size:1.4u;margin:0}
-.g6 .card p{font-size:1.28u}.g5 .card p{font-size:1.6u}.g5 .card h3{font-size:2.1u}.g5 .card .q{font-size:1.4u}.g5 .code{font-size:1.05u}
+.g3 .card p{font-size:1.55u}.g3 .card .q{font-size:1.4u}.tk p{font-size:1.6u}.tk .xl{font-size:1.3u}.dense .card p{font-size:1.25u}.dense .card h3{font-size:1.8u}.dense .num{width:2.2u;height:2.2u;font-size:1.3u}.g6 .card p{font-size:1.28u}.g5 .card p{font-size:1.6u}.g5 .card h3{font-size:2.1u}.g5 .card .q{font-size:1.4u}.g5 .code{font-size:1.05u}
 .lab{display:block;font-size:.95u;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:{AC};margin-bottom:.15u}
 .neg .lab{color:{NE}}
 .pos .lab{color:{PO}}
@@ -231,6 +230,18 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .ck b{display:block;font-size:1.6u;color:{P}}
 .ck span.t{display:block;font-size:1.2u}
 .flex1{flex:1}
+.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.6u;line-height:1.35;transition:transform .2s ease;animation:up .6s ease both}
+.sticky:hover{transform:rotate(0deg) scale(1.08)!important;z-index:9}
+.sticky b{font-family:'Segoe UI',Arial,sans-serif;font-size:1.05u;letter-spacing:.1em;text-transform:uppercase;color:{AC};display:block;margin-bottom:.2u}
+.bub{border-radius:1.2u;padding:.9u 1.5u;font-size:1.65u;max-width:72%;animation:up .6s ease both;transition:transform .2s ease}
+.bub:hover{transform:scale(1.03)}
+.bub.u{background:{SS};align-self:flex-start;border-bottom-left-radius:.2u}
+.bub.me{background:{P};color:{OB};align-self:flex-end;border-bottom-right-radius:.2u}
+.bub small{display:block;font-size:.95u;text-transform:uppercase;letter-spacing:.1em;font-weight:800;opacity:.8}
+.xl{border-collapse:collapse;font-family:Consolas,monospace;font-size:1.1u;background:#FFFFFF}
+.xl td,.xl th{border:1px solid {BS};padding:.25u .7u;text-align:left}
+.xl th{background:{SS};color:{P}}
+.mini{background:#FFFFFF;border-radius:.5u;padding:.8u;flex:1;box-shadow:0 .2u .6u rgba(0,0,0,.18)}
 @keyframes up{from{opacity:0;transform:translateY(1u)}to{opacity:1;transform:none}}
 @keyframes grow{from{width:0}}
 </style>"""
@@ -271,77 +282,94 @@ def swatch(name, label):
 
 
 # ------------------------------------------------------- medidas por pestaña
+def mini(titulo, font, tcolor, barcolors, border, txt, txtcolor):
+    bars = "".join("<div style='height:1u;width:%d%%;background:%s;margin:.5u 0;border-radius:3px'></div>" % (w, c)
+                   for w, c in zip((85, 60, 38), barcolors))
+    return ("<div class='mini' style='font-family:%s;%s'><div style='font-size:1.3u;color:%s;font-weight:700'>%s</div>%s"
+            "<div style='font-size:.95u;color:%s'>%s</div></div>" % (font, border, tcolor, titulo, bars, txtcolor, txt))
+
+
 def measures():
     M = {}
     t = TIERS
     P_, AC_, HL_ = C("Seed Brand Primary"), C("Seed Brand Accent"), C("Seed Brand Highlight")
+    NE_, PO_, TB_ = C("Sentiment Negative Base"), C("Sentiment Positive Base"), C("Text Body")
 
-    # 1 Portada
-    mock_bad = ("<div style='background:#FFFFFF;border:3px solid #C0392B;border-radius:6px;padding:1u;font-family:Comic Sans MS,cursive;flex:1'>"
-                "<div style='font-size:1.4u;color:#27AE60;font-weight:700'>Ventas 2026 (copia 3)</div>"
-                "<div style='height:1.1u;width:80%;background:#E67E22;margin:.6u 0;border-radius:3px'></div>"
-                "<div style='height:1.1u;width:55%;background:#8E44AD;margin:.6u 0;border-radius:3px'></div>"
-                "<div style='height:1.1u;width:35%;background:#2980B9;margin:.6u 0;border-radius:3px'></div>"
-                "<div style='font-size:1u;color:#BDC3C7'>texto gris clarito</div></div>")
-    mock_good = ("<div style='background:#FFFFFF;border-top:.4u solid %s;border-radius:6px;padding:1u;flex:1'>"
-                 "<div style='font-size:1.4u;color:%s;font-weight:800'>Ventas 2026</div>"
-                 "<div style='height:1.1u;width:80%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
-                 "<div style='height:1.1u;width:55%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
-                 "<div style='height:1.1u;width:35%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
-                 "<div style='font-size:1u;color:%s'>texto con contraste AA</div></div>"
-                 % (AC_, P_, P_, AC_, HL_, C("Text Body")))
+    # 1 Portada (incluye quién soy)
+    def sticky(titulo, texto, rot, delay):
+        return ("<div class='sticky' style='transform:rotate(%sdeg);animation-delay:%ss'><b>%s</b>%s</div>"
+                % (rot, delay, titulo, texto))
+    notas = ("<div style='display:grid;grid-template-columns:1fr 1fr;gap:1.2u'>"
+             + sticky("Escribo mucho en el grupo", "Y mando stickers", -2.5, .1)
+             + sticky("Duermo poco", "Por eso automatizo", 2, .25)
+             + sticky("Tranquilizo a Mar y Mónica", "Es parte del trabajo", 1.5, .4)
+             + sticky("Objetivo 1", "Que entiendan qué es un design system", -1.5, .55)
+             + sticky("Objetivo 2", "Que se animen a implementarlo", 2.5, .7)
+             + sticky("Objetivo 3", "Que vean la demo y aplaudan al final", -2, .85)
+             + "</div>")
     M["HTML Portada"] = wrap(
+        "<div style='display:flex;justify-content:space-between;align-items:baseline'>"
+        "<div class='k'>The DataViz Factor Expert Summit · %s</div><div class='tag'>#HAPPY VIZ</div></div>"
         "<div style='display:flex;gap:3u;flex:1;align-items:center'>"
-        "<div style='flex:1.9;display:flex;flex-direction:column;gap:1.5u'>"
-        "<div class='k'>The DataViz Factor Expert Summit · Noviembre 2026</div>"
+        "<div style='flex:1.5;display:flex;flex-direction:column;gap:1.4u'>"
         "<div class='h1'>%s</div>"
-        "<div class='lead' style='font-size:2.2u'>Mismos datos. Dos reportes. <b>Uno se mantiene solo.</b></div>"
-        "<div class='who'>%s</div>"
+        "<div class='lead' style='font-size:2.1u'>Porque alguien siempre pide un cambio «rápido»…</div>"
+        "<div class='who' style='font-size:3u'>%s</div>"
+        "<div class='code' style='font-size:1.2u'>linkedin.com/in/ernesto-jimenez-borrego</div>"
         "<div class='bars'><div class='bar' style='width:60%%;background:%s'></div>"
         "<div class='bar' style='width:42%%;background:%s'></div>"
-        "<div class='bar' style='width:26%%;background:%s'></div></div>"
-        "<div class='tag'>#HAPPY VIZ</div></div>"
-        "<div style='flex:1;display:flex;flex-direction:column;gap:1.4u'>"
-        "<div class='card' style='background:transparent;border:none;padding:0;animation-delay:.2s'><span class='lab' style='color:%s'>Sin sistema</span>%s</div>"
-        "<div class='card' style='background:transparent;border:none;padding:0;animation-delay:.5s'><span class='lab' style='color:%s'>Con sistema</span>%s</div>"
-        "</div></div>" % (TITULO_CHARLA, PONENTE, P_, AC_, HL_, P_, mock_bad, P_, mock_good), cls="d cover")
+        "<div class='bar' style='width:26%%;background:%s'></div></div></div>"
+        "<div style='flex:1.15'>%s</div></div>"
+        "<div style='font-size:1.4u;font-weight:700'>Agenda: qué es · por qué importa · el limpiador · cómo lo creé · qué tuve en cuenta · "
+        "demo en vivo · aplausos y salida en hombros</div>"
+        % (FECHA, TITULO_CHARLA, PONENTE, P_, AC_, HL_, notas), cls="d cover")
 
-    # 2 Quién soy
-    quien = ("<ul style='margin:0;padding-left:1.4u;font-size:1.5u;line-height:1.7'>"
-             "<li>Escribo mucho en el grupo</li><li>Mando stickers</li><li>Duermo poco</li>"
-             "<li>Tranquilizo a Mar y Mónica</li></ul>"
-             "<div class='code' style='margin-top:.8u'>linkedin.com/in/ernesto-jimenez-borrego</div>")
-    objetivos = ("<ul style='margin:0;padding-left:1.4u;font-size:1.5u;line-height:1.7'>"
-                 "<li>Que entiendan qué es un design system</li>"
-                 "<li>Que se animen a implementarlo en sus reportes</li>"
-                 "<li>Que vean la demo y aplaudan al finalizar</li></ul>")
-    agenda = ("<ol style='margin:0;padding-left:1.6u;font-size:1.5u;line-height:1.7'>"
-              "<li>Qué es</li><li>Por qué importa</li><li>El limpiador</li><li>Cómo lo creé</li>"
-              "<li>Qué tuve en cuenta</li><li>Demo en vivo</li><li>Aplausos y salida en hombros</li></ol>")
-    M["HTML Quien"] = wrap(
-        "<div class='h2'>Antes de empezar</div>"
-        "<div class='grid g3'>" +
-        card("%s" % PONENTE, quien) + card("Objetivos", objetivos) + card("Agenda", agenda) + "</div>")
-
-    # 3 Qué es
-    cards = "".join(card(n, p(sub, cls="q"), p(tx), p(sin, "Sin esto", "neg"), "<div class='code'>%s</div>" % ej)
-                    for n, sub, tx, sin, ej in CAPAS)
+    # 2 Qué es
+    tokens = ("<div class='card tk' style='grid-row:span 3'><h3>Tokens</h3><p class='q'>Las decisiones, con nombre</p>"
+              "<p>Un token es un valor con nombre. En vez de escribir <b>#1F3A5F</b> en cada visual, el reporte dice "
+              "«el color primario de la marca». Tres colores y una tipografía bastan: de ahí salen, calculados, todos los demás tonos.</p>"
+              "<table class='xl'><tr><th>token_id</th><th>value</th></tr>"
+              "<tr><td>seed.brand.primary</td><td>%s</td></tr>"
+              "<tr><td>accent.500</td><td>%s</td></tr>"
+              "<tr><td>sentiment.negative</td><td>%s</td></tr></table>"
+              "<p><span class='lab'>¿Y por qué en un Excel?</span>Porque cualquiera sabe editarlo y Power BI lo lee como una tabla. "
+              "Cambio una celda, refresco, y todo lo que lee de ahí cambia.</p></div>" % (P_, C("Accent 500"), NE_))
+    otros = (card("Tema", p("Un archivo JSON que Power BI aplica a todo el reporte: textos, ejes, tablas, segmentaciones. Un visual nuevo ya nace con la marca."))
+             + card("Presets", p("Un formato guardado con nombre (tamaño, bordes, espacios) que se aplica a un visual con un clic."))
+             + card("Reglas", p("El contraste mínimo, qué color significa qué y qué se revisa antes de publicar. Se validan, no se recuerdan.")))
     M["HTML Capas"] = wrap(
         "<div class='h2'>¿Qué es un design system?</div>"
         "<div class='lead'>Es el conjunto de <b>decisiones de aspecto que se toman una sola vez</b> (colores, tipografías, "
-        "tamaños, espacios y la forma de cada componente) y que cada reporte <b>hereda</b> en lugar de repetir. "
-        "Como la guía de estilo de una empresa: no dice cómo es cada folleto, dice cómo se ve cualquiera.</div>"
-        "<div class='grid g4'>%s</div>"
-        "<div class='band'>Cuatro capas. Una sola idea: decidir una vez, heredar siempre.</div>" % cards)
+        "tamaños, espacios) y que cada reporte <b>hereda</b> en lugar de repetir. "
+        "Como la guía de estilo de una empresa. Cuatro capas:</div>"
+        "<div class='grid' style='grid-template-columns:1.2fr 1fr;grid-template-rows:repeat(3,1fr)'>%s%s</div>"
+        "<div class='band'>Decidir una vez, heredar siempre. Lo demás son detalles (que luego veremos).</div>"
+        % (tokens, otros))
 
-    # 4 Por qué importa
-    cards = "".join(card(n, p(q, cls="q"), p(sin, "Sin sistema", "neg"), p(con, "Con sistema", "pos"))
-                    for n, q, sin, con in BENEFICIOS)
-    M["HTML Beneficios"] = wrap(
+    # 3 Por qué importa
+    minis = (mini("Reporte de Ana", "Georgia,serif", "#2E7D32", ("#2E7D32", "#81C784", "#A5D6A7"), "border-left:.4u solid #2E7D32", "Ventas, 12 pt", "#777777")
+             + mini("Reporte de Luis", "Arial Black,Arial", "#C0392B", ("#C0392B", "#E67E22", "#F1C40F"), "border:2px solid #C0392B", "Ventas, 18 pt", "#999999")
+             + mini("Reporte de Marta", "Courier New,monospace", "#6C3483", ("#6C3483", "#2980B9", "#16A085"), "border-top:.4u dashed #6C3483", "Ventas, 14 pt", "#BBBBBB"))
+    dev = "".join(card(t_, p(x)) for t_, x in DESARROLLADORES)
+    M["HTML Problema"] = wrap(
         "<div class='h2'>¿Por qué importa?</div>"
-        "<div class='lead'>Sin sistema, <b>cada cambio se paga muchas veces</b>: una por visual, una por página, una por reporte.</div>"
-        "<div class='grid g2'>%s</div>"
-        "<div class='band'>Con sistema decides una vez y heredas siempre. Eso es lo que compras.</div>" % cards)
+        "<div style='display:flex;flex-direction:column;gap:.8u'>"
+        "<div class='bub u'><small>Usuario, un viernes a las 17:55</small>«Oye, ¿puedes cambiar el azul por otro? Es un cambio rápido.»</div>"
+        "<div class='bub me'><small>Yo, por dentro</small>«Rápido… en todos los informes, páginas y visuales. Adiós, fin de semana.»</div></div>"
+        "<div class='lead'>Pasa porque <b>cada desarrollador tiene su propia visión</b> de cómo debe verse un reporte, y suele decidir solo, "
+        "visual por visual:</div>"
+        "<div class='grid g4' style='flex:.9'>%s</div>"
+        "<div style='display:flex;gap:1.1u;flex:1.1;min-height:0'>%s</div>"
+        "<div class='band'>Tres reportes, tres estilos, y el mismo cambio «rápido» repetido en cada uno.</div>" % (dev, minis))
+
+    # 4 Qué ganas
+    cards = "".join(card(n, p(q, cls="q"), p(tx)) for n, q, tx in BENEFICIOS)
+    M["HTML Beneficios"] = wrap(
+        "<div class='h2'>¿Y qué gano con esto?</div>"
+        "<div class='lead'>La idea de fondo: <b>una imagen corporativa</b>, con colores accesibles y acordes a la marca, "
+        "y desarrolladores que <b>no pierden el tiempo pensando en estética</b> ni configurando cada visual.</div>"
+        "<div class='grid g3' style='grid-template-rows:1fr 1fr'>%s</div>"
+        "<div class='band'>Decido una vez. Hereda siempre. Y el viernes a las 17:55, me voy a casa.</div>" % cards)
 
     # 5 El limpiador
     steps = "".join(
@@ -369,8 +397,8 @@ def measures():
         "<p>Deriva los tonos, valida el contraste y genera cuatro salidas:</p>"
         "<div class='code'>python build.py</div></div>"
         "<div class='grid g2' style='flex:2.4'>" +
-        card("Tema", p("Main_Theme.json: lo aplico en Power BI Desktop. Pinta fuentes, textos, ejes, tablas y segmentaciones."), cls="s1") +
-        card("Excel de tokens", p("Tokens.xlsx con %d tokens. Lo subo al Lakehouse y el modelo lo lee en una tabla." % t["_total"])) +
+        card("Tema", p("Main_Theme.json. Se aplica en Power BI Desktop o en el servicio. Pinta fuentes, textos, ejes, tablas y segmentaciones.")) +
+        card("Excel de tokens", p("Tokens.xlsx con %d tokens. Puede vivir donde quieras (Lakehouse, SharePoint, OneDrive…) mientras Power BI pueda llegar a él." % t["_total"])) +
         card("Medidas de color", p("%d medidas DAX (_Color …) que leen el Excel. Las uso en el formato condicional (fx)." % t["_medidas"])) +
         card("Documentación", p("design-system.html: la guía del sistema para quien lo use, generada con los mismos tokens.")) +
         "</div></div>"
@@ -383,26 +411,21 @@ def measures():
         % (AC_, HL_))
 
     # 7 Decisiones
-    cards = ""
-    for i, (n, q, tx, por, cost) in enumerate(DECISIONES):
-        cards += card(n, p(q, cls="q"), p(tx), p(por, "Por qué lo decidí"), p(cost, "Lo que me costó", "neg"),
-                      cls="s2" if i < 3 else "s3")
+    cards = "".join(card(n, p(q, cls="q"), p(tx), p(por, "Por qué lo decidí"), p(cost, "Lo que me costó", "neg"),
+                         cls="s2" if i < 3 else "s3")
+                    for i, (n, q, tx, por, cost) in enumerate(DECISIONES))
     M["HTML Decisiones"] = wrap(
-        "<div class='h2'>¿Qué tuve en cuenta?</div><div class='grid g6'>%s</div>" % cards)
+        "<div class='h2'>¿Qué tuve en cuenta?</div><div class='grid g6' style='grid-template-rows:1.3fr 1fr'>%s</div>" % cards)
 
     # 8 Demo
+    pal = ("<div class='card' style='justify-content:center;text-align:center'><h3>Y si algo falla…</h3>"
+           "<p>Respiro hondo. Es una demo en vivo: fallar es parte de la tradición.</p></div>")
     steps = "".join(
         "<div class='card'><div class='num'>%d</div><h3>%s</h3>%s%s<div class='code'>%s</div>%s</div>"
         % (i, n, p(q, cls="q"), p(tx), cmd, p(res, "Qué se ve"))
         for i, (n, q, tx, cmd, res) in enumerate(PASOS, 1))
     M["HTML Pasos"] = wrap(
-        "<div class='h2'>Demo en vivo</div>"
-        "<div class='grid g5' style='flex:3'>%s</div>"
-        "<div class='row' style='flex:.7'>%s</div>" % (
-            steps,
-            swatch("Seed Brand Primary", "Primario") + swatch("Seed Brand Accent", "Acento") +
-            swatch("Seed Brand Highlight", "Resaltado") + swatch("Sentiment Positive Base", "Positivo") +
-            swatch("Sentiment Negative Base", "Negativo") + swatch("Sentiment Warning Base", "Aviso")))
+        "<div class='h2'>Demo en vivo</div><div class='grid g4 dense' style='grid-template-rows:1fr 1fr'>%s%s</div>" % (steps, pal))
 
     # 9 Cierre
     ck = "".join("<div class='card ck'><div class='num'>%d</div><div><b>%s</b><span class='t'>%s</span></div></div>" % (i, a, b)
@@ -413,14 +436,13 @@ def measures():
         "<div class='grid' style='flex:1.5;grid-template-columns:1fr'>%s</div>"
         "<div style='flex:1;display:flex;flex-direction:column;gap:1.1u'>"
         "<div class='card neg' style='flex:1;border-top-color:%s'><h3 style='color:%s'>Sin sistema</h3>"
-        "<p style='font-size:1.5u'>Cada reporte inventa su aspecto.</p><p style='font-size:1.5u'>Cambiar la marca es repintar a mano.</p>"
+        "<p style='font-size:1.5u'>Cada reporte inventa su aspecto.</p><p style='font-size:1.5u'>El cambio «rápido» es repintar a mano.</p>"
         "<p style='font-size:1.5u'>Nadie sabe cuál es el azul correcto.</p></div>"
         "<div class='card pos' style='flex:1;border-top-color:%s'><h3 style='color:%s'>Con sistema</h3>"
-        "<p style='font-size:1.5u'>El reporte hereda el aspecto.</p><p style='font-size:1.5u'>Cambiar la marca es cambiar un archivo.</p>"
+        "<p style='font-size:1.5u'>El reporte hereda el aspecto.</p><p style='font-size:1.5u'>El cambio «rápido» es cambiar un archivo.</p>"
         "<p style='font-size:1.5u'>Lo que se publica ya cumple.</p></div></div></div>"
-        "<div class='sage'><div class='h2'>¿Preguntas?</div><div class='who'>Decide una vez. Hereda siempre.</div></div>"
-        % (ck, C("Sentiment Negative Base"), C("Sentiment Negative Base"),
-           C("Sentiment Positive Base"), C("Sentiment Positive Base")))
+        "<div class='sage'><div class='h2'>¿Preguntas?</div><div class='who'>Y si no hay, aplausos.</div></div>"
+        % (ck, NE_, NE_, PO_, PO_))
     return M
 
 

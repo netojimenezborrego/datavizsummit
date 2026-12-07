@@ -23,11 +23,11 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Quien"
+                  "Property": "HTML Capas"
                 }
               },
-              "queryRef": "Presentacion.HTML Quien",
-              "nativeQueryRef": "HTML Quien"
+              "queryRef": "Presentacion.HTML Capas",
+              "nativeQueryRef": "HTML Capas"
             }
           ]
         }
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presentación del ponente, objetivos y agenda de la charla.'"
+                  "Value": "'Qué es un design system y sus cuatro capas: tokens, tema, presets y reglas.'"
                 }
               }
             }

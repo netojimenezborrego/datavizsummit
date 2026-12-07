@@ -23,11 +23,11 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Capas"
+                  "Property": "HTML Problema"
                 }
               },
-              "queryRef": "Presentacion.HTML Capas",
-              "nativeQueryRef": "HTML Capas"
+              "queryRef": "Presentacion.HTML Problema",
+              "nativeQueryRef": "HTML Problema"
             }
           ]
         }
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es un design system y sus cuatro capas: tokens, tema, presets y reglas.'"
+                  "Value": "'El problema: cada desarrollador tiene su visión y un cambio rápido de color se repite en todos los informes.'"
                 }
               }
             }

@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Portada: título de la charla, ponente y evento.'"
+                  "Value": "'Portada: título de la charla, ponente, fecha del evento, objetivos y agenda.'"
                 }
               }
             }
