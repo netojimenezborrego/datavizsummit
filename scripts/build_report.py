@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Genera el reporte "bien organizado" (reports/good/AcmeSeguros.Report) en PBIR.
+"""Genera el reporte "bien organizado" (datavizsummit/bueno/AcmeSeguros.Report) en PBIR.
 
 Fuente de verdad: _brief/report-spec.md (Design Brief aprobado).
 Determinista: mismos ids y mismo JSON en cada ejecucion.
 
 Uso:  python3 scripts/build_report.py
-Antes: `powerbi-report-author scaffold reports/good --name AcmeSeguros
+Antes: `powerbi-report-author scaffold datavizsummit/bueno --name AcmeSeguros
         --model-path ../AcmeSeguros.SemanticModel` (ya hecho; el script solo
         reescribe paginas, tema y report.json).
 """
@@ -15,7 +15,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/good/AcmeSeguros.Report"
+REPORT = ROOT / "datavizsummit/bueno/AcmeSeguros.Report"
 DEF = REPORT / "definition"
 THEME_SRC = ROOT / "design-system/out/acme/Main_Theme.json"
 THEME_FILE = "acme_DVF.json"  # mismo nombre que registra `build.py --apply` (apply lo reemplaza en sitio)

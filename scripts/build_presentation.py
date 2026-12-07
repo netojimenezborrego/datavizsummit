@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el reporte de presentacion (reports/presentation/AcmeSegurosPresentacion.Report).
+"""Genera el reporte de presentacion (datavizsummit/presentacion/AcmeSegurosPresentacion.Report).
 
 Especificacion: _brief/presentation-spec.md (8 pestañas). Usa el modelo AcmeSeguros
 (AcmePresentacion: tablas Capas, Limpiador, Decisiones, Pasos y medidas Presentacion[HTML ...]) y el
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_report as br  # noqa: E402  (helpers de maquetacion compartidos)
 
 ROOT = br.ROOT
-REPORT = ROOT / "reports/presentation/AcmeSegurosPresentacion.Report"
+REPORT = ROOT / "datavizsummit/presentacion/AcmeSegurosPresentacion.Report"
 DEF = REPORT / "definition"
 THEME_FILE = br.THEME_FILE
 

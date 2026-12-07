@@ -3,7 +3,7 @@
 
     python scripts/build_model.py
 
-Writes reports/good/AcmeSeguros.SemanticModel/ and tests/expected.json.
+Writes datavizsummit/bueno/AcmeSeguros.SemanticModel/ and tests/expected.json.
 The data is embedded and compressed inside Power Query (the same pattern as
 "Enter data"), so the model needs no gateway and no credentials. Only the
 Tokens table reads from the Lakehouse.
@@ -20,7 +20,7 @@ import uuid
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_DIR = os.path.join(ROOT, "reports", "good", "AcmeSeguros.SemanticModel")
+MODEL_DIR = os.path.join(ROOT, "datavizsummit", "bueno", "AcmeSeguros.SemanticModel")
 DEF = os.path.join(MODEL_DIR, "definition")
 TOKENS_TMDL = os.path.join(ROOT, "design-system", "out", "acme", "tokens_measures.tmdl")
 

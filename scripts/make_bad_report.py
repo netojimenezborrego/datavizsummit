@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Genera el reporte "mal diseñado" (reports/bad/AcmeSegurosMalo.Report) a partir
-del reporte bien organizado (reports/good).
+"""Genera el reporte "mal diseñado" (datavizsummit/malo/AcmeSegurosMalo.Report) a partir
+del reporte bien organizado (datavizsummit/bueno).
 
 Mismas paginas, mismos visuales y mismos campos; cambia SOLO la forma:
   - sin tema del Design System (solo el tema base)
@@ -20,8 +20,8 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GOOD = ROOT / "reports/good/AcmeSeguros.Report/definition"
-BAD = ROOT / "reports/bad/AcmeSegurosMalo.Report/definition"
+GOOD = ROOT / "datavizsummit/bueno/AcmeSeguros.Report/definition"
+BAD = ROOT / "datavizsummit/malo/AcmeSegurosMalo.Report/definition"
 
 rng = random.Random(7)
 FONTS = ["Arial", "Calibri", "Verdana", "Times New Roman", "Comic Sans MS", "Georgia",
@@ -220,8 +220,8 @@ def main():
             shutil.rmtree(d)
     # modelo propio: Fabric Git no resuelve byPath hacia otra carpeta (error de dependencia)
     import uuid
-    src = ROOT / "reports/good/AcmeSeguros.SemanticModel"
-    dst = ROOT / "reports/bad/AcmeSegurosMalo.SemanticModel"
+    src = ROOT / "datavizsummit/bueno/AcmeSeguros.SemanticModel"
+    dst = ROOT / "datavizsummit/malo/AcmeSegurosMalo.SemanticModel"
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst)

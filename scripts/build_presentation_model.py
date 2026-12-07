@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el modelo de la presentacion: reports/presentation/AcmePresentacion.SemanticModel.
+"""Genera el modelo de la presentacion: datavizsummit/presentacion/AcmePresentacion.SemanticModel.
 
 Solo contiene el contenido de la charla (tablas Capas, Limpiador, Decisiones y Pasos) y
 las medidas HTML (tabla Presentacion). No usa Tokens, ni Lakehouse, ni credenciales:
@@ -18,7 +18,7 @@ import build_model as bm  # noqa: E402  (helpers TMDL compartidos)
 import presentation_content as pc  # noqa: E402
 
 ROOT = bm.ROOT
-MODEL_DIR = os.path.join(ROOT, "reports", "presentation", "AcmePresentacion.SemanticModel")
+MODEL_DIR = os.path.join(ROOT, "datavizsummit", "presentacion", "AcmePresentacion.SemanticModel")
 DEF = os.path.join(MODEL_DIR, "definition")
 ACME = os.path.join(ROOT, "design-system", "out", "acme")
 

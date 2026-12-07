@@ -7,7 +7,7 @@
 - Semantic model: AcmeSeguros (nuevo; se crea tras la aprobación)
 - Audience: asistentes a la charla (analistas de Power BI y responsables de negocio) viendo una demo de mantenibilidad
 - Primary purpose: mostrar cómo un reporte con imagen corporativa, bien organizado y sin formato manual se mantiene cambiando un solo YAML
-- Delivery target: PBIP local en `reports/good/`, commit a `main` y sincronización con `ws-neto-trial` mediante integración Git (la hace el usuario con *Update*)
+- Delivery target: PBIP local en `datavizsummit/bueno/`, commit a `main` y sincronización con `ws-neto-trial` mediante integración Git (la hace el usuario con *Update*)
 
 ## Semantic model binding
 - Entry mode:          No Model -> se crea primero con `semantic-model-authoring` (flujo create-model) y después se enlaza como Local Model
@@ -33,7 +33,7 @@
 | Dependencia | Estado |
 |---|---|
 | Semantic model | No existe; se crea tras la aprobación |
-| PBIP/PBIR | Se genera en `reports/good/` |
+| PBIP/PBIR | Se genera en `datavizsummit/bueno/` |
 | Power BI Desktop | No disponible en este entorno (Linux). Vista previa y capturas: **manuales por el usuario** |
 | powerbi-modeling-mcp | Disponible el local (modo offline sobre TMDL). Los servidores en la nube no se conectan |
 | Report-authoring CLI (`powerbi-report-author`) | No instalado; el método de instalación se lee del modo `authoring` tras la aprobación |
@@ -449,7 +449,7 @@ Design Brief:
 - Validation: JSON válido, `definition.pbir` apuntando al modelo, 3 páginas y el número esperado de visuales, medidas sin errores
 - Desktop screenshot verification: **no se puede hacer aquí**; la revisión visual en Power BI Desktop la hace el usuario
 - Publishing boundary: commit a `main` de `netojimenezborrego/datavizsummit`; la sincronización con el workspace la hace el usuario
-- Entregable adicional: el reporte "mal diseñado" (`reports/bad/`) se genera con un script a partir de este mismo reporte (mismas páginas, visuales y campos) con formato manual disperso, para probar el limpiador
+- Entregable adicional: el reporte "mal diseñado" (`datavizsummit/malo/`) se genera con un script a partir de este mismo reporte (mismas páginas, visuales y campos) con formato manual disperso, para probar el limpiador
 - Risks:
   - El primer refresh de `Tokens` pide configurar la credencial del Lakehouse en el servicio (paso manual)
   - Un reporte con enlace `byPath` a un modelo en otra carpeta puede no resolverse al sincronizar por Git; se verifica al construir

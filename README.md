@@ -11,9 +11,9 @@ Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros")
 | `design-system/clients/acme.yaml` | Marca ficticia de la demo |
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
-| `reports/good/` | `AcmeSeguros.SemanticModel` (modelo TMDL con datos incrustados) y `AcmeSeguros.Report` (3 páginas, tema Acme) |
-| `reports/presentation/` | `AcmePresentacion.SemanticModel` y `AcmeSegurosPresentacion.Report`: apoyo visual de la charla (9 pestañas con el visual «HTML Content»), independiente de los demás |
-| `reports/bad/` | `AcmeSegurosMalo.Report`: mismo contenido con formato manual disperso; con su propia copia del modelo (`AcmeSegurosMalo.SemanticModel`) |
+| `datavizsummit/bueno/` | `AcmeSeguros.SemanticModel` (modelo TMDL con datos incrustados) y `AcmeSeguros.Report` (3 páginas, tema Acme) |
+| `datavizsummit/presentacion/` | `AcmePresentacion.SemanticModel` y `AcmeSegurosPresentacion.Report`: apoyo visual de la charla (9 pestañas con el visual «HTML Content»), independiente de los demás |
+| `datavizsummit/malo/` | `AcmeSegurosMalo.Report`: mismo contenido con formato manual disperso; con su propia copia del modelo (`AcmeSegurosMalo.SemanticModel`) |
 | `scripts/` | `build_model.py`, `build_report.py` (reporte bueno), `make_bad_report.py` (reporte malo) |
 | `tests/` | `expected.json` y `model-checks.dax` (consultas DAX de verificación) |
 | `_brief/` | Especificaciones aprobadas (`report-spec.md`, `presentation-spec.md`) |
@@ -43,5 +43,5 @@ python3 scripts/make_bad_report.py    # reporte malo (a partir del bueno)
 - [x] Marca Acme definida y tema validado.
 - [x] Dataset sintético de seguros (50.000 siniestros, 2024-2025).
 - [x] Modelo semántico y reporte bien organizado (generados y validados con `powerbi-report-author validate`).
-- [x] Reporte mal diseñado; el limpiador lo detecta en ensayo (`clean.py --client acme --report reports/bad`).
+- [x] Reporte mal diseñado; el limpiador lo detecta en ensayo (`clean.py --client acme --report datavizsummit/malo`).
 - [ ] Prueba en Power BI Desktop y publicación en el workspace de trial.

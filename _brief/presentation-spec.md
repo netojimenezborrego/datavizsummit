@@ -7,7 +7,7 @@
 - Semantic model: **AcmePresentacion** (propio e independiente; solo contenido de la charla, sin Tokens, sin Lakehouse y sin credenciales)
 - Audience: asistentes a la charla de 40 min sobre Design Systems en Power BI (analistas y responsables de negocio)
 - Primary purpose: sustituir las diapositivas; explicar qué es un sistema de diseño, por qué importa, cómo funciona el limpiador, cómo se creó el mío y qué tuve en cuenta, y lanzar la demo en vivo
-- Delivery target: PBIP en `reports/presentation/AcmeSegurosPresentacion.Report`, commit a `main`, sincronización con `ws-neto-trial` por Git (la hace el usuario)
+- Delivery target: PBIP en `datavizsummit/presentacion/AcmeSegurosPresentacion.Report`, commit a `main`, sincronización con `ws-neto-trial` por Git (la hace el usuario)
 - Restricción de contenido: ninguna mención a AXA ni a sus modelos; el repositorio es privado y no se enlaza
 
 ## Semantic model binding
@@ -25,7 +25,7 @@
 | Tenant permite visuales personalizados | Sin verificar (lo confirma el usuario al añadirlo) |
 | Power BI Desktop / Bridge | En el equipo del usuario. Aquí solo hay capturas del servicio con la CLI |
 | CLI `powerbi-report-author` | Instalada (0.5.0) |
-| Reporte de referencia | `reports/good` (tema Acme) |
+| Reporte de referencia | `datavizsummit/bueno` (tema Acme) |
 
 ## Narrative
 - Core story: un sistema de diseño es decidir una vez y heredar siempre; lo demuestro con mi propio reporte
