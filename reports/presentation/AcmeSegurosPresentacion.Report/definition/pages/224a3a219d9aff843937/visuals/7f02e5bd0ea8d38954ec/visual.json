@@ -2,15 +2,50 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "7f02e5bd0ea8d38954ec",
   "position": {
-    "x": 659,
+    "x": 32,
     "y": 32,
-    "z": 2000,
+    "z": 1000,
     "height": 63,
-    "width": 1229,
-    "tabOrder": 2000
+    "width": 1856,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "pageNavigator",
+    "objects": {
+      "text": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "cellPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "general": [
         {
@@ -18,7 +53,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Navegación entre las ocho pestañas de la presentación.'"
+                  "Value": "'Navegación entre las nueve pestañas de la presentación.'"
                 }
               }
             }

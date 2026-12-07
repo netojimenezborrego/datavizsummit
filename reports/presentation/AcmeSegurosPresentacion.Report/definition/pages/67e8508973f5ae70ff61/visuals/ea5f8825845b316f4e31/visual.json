@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ea5f8825845b316f4e31",
+  "position": {
+    "x": 32,
+    "y": 119,
+    "z": 2000,
+    "height": 929,
+    "width": 1856,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Presentacion"
+                    }
+                  },
+                  "Property": "HTML Pasos"
+                }
+              },
+              "queryRef": "Presentacion.HTML Pasos",
+              "nativeQueryRef": "HTML Pasos"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cinco pasos de la demo con su comando y lo que se verá, y la paleta de la marca.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

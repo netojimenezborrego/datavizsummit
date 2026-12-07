@@ -1,162 +1,132 @@
 """Contenido y medidas HTML de la presentacion (reporte "Acme Seguros - Presentacion").
 
-Lo usa scripts/build_model.py para añadir al modelo AcmeSeguros:
-  - cuatro tablas incrustadas que alimentan las segmentaciones: Capas, Limpiador,
-    Decisiones y Pasos
-  - la tabla de medidas `Presentacion` con una medida HTML por bloque
+Cada pestaña es un unico visual HTML Content que rellena toda la pagina. El HTML se
+genera aqui y se guarda como medidas DAX de texto en el modelo AcmePresentacion
+(tabla `Presentacion`). No hay tablas de datos ni segmentaciones: las descripciones
+se muestran todas a la vez y se resaltan con :hover (CSS puro).
 
-Los colores salen de los tokens del Design System (design-system/out/acme) y se fijan
-al generar el modelo: la presentacion no depende de Tokens ni del Lakehouse.
+Los colores salen de design-system/out/acme (mismos tokens que Tokens.xlsx) y se
+fijan al generar: la presentacion no depende de Tokens ni del Lakehouse. El verde
+salvia de la portada es el de la plantilla del evento.
 """
+import re
+
+SAGE = "#7DB596"          # plantilla The DataViz Factor Expert Summit
+TITULO_CHARLA = "Qué es un design system y por qué implementarlo en Power BI"
+PONENTE = "Ernesto Jiménez (Neto)"
 
 # --------------------------------------------------------------- contenido
-# Cada tabla alimenta una segmentacion en mosaico (Titulo) y un bloque HTML que muestra
-# la fila elegida. Voz: primera persona, directa.
 CAPAS = [
-    (1, "Tokens", "Las decisiones con nombre",
-     "Son las decisiones básicas, escritas una sola vez y con nombre: tres colores de marca, una "
-     "tipografía y una escala de tamaños. De ahí salen, calculados, todos los tonos que el reporte necesita. "
-     "Nadie vuelve a escribir un hexadecimal a mano.",
-     "Cada persona elige «su» azul. Al final hay varios azules casi iguales en el mismo reporte y nadie sabe cuál es el correcto.",
-     "seed.brand.primary → el azul de la marca"),
-    (2, "Tema", "Lo que Power BI lee por defecto",
-     "Es un archivo JSON que Power BI aplica a todo el reporte: textos, ejes, tablas, segmentaciones, "
-     "tarjetas. Un visual nuevo ya nace con la marca puesta, sin que yo toque nada.",
-     "Cada visual que arrastras trae los colores de fábrica de Power BI y hay que repintarlo uno por uno.",
+    ("Tokens", "Las decisiones con nombre",
+     "Tres colores de marca, una tipografía y una escala de tamaños, escritos una sola vez. "
+     "De ahí salen, calculados, todos los tonos. Nadie escribe un hexadecimal a mano.",
+     "Cada persona elige «su» azul y el reporte acaba con varios azules casi iguales.",
+     "seed.brand.primary"),
+    ("Tema", "Lo que Power BI lee por defecto",
+     "Un archivo JSON que Power BI aplica a todo el reporte: textos, ejes, tablas, segmentaciones. "
+     "Un visual nuevo ya nace con la marca puesta.",
+     "Cada visual trae los colores de fábrica y hay que repintarlo uno por uno.",
      "Main_Theme.json"),
-    (3, "Presets", "Combinaciones con nombre",
-     "Un preset es una combinación de formato con nombre para un componente: una tarjeta KPI, una tabla "
-     "cómoda o una densa. Se elige en el visual, no se dibuja. Los míos llevan el prefijo DVF.",
-     "Dos tablas del mismo reporte con tamaños, bordes y espaciados distintos, porque cada una se dibujó a ojo.",
-     "DVF KPI Primary · DVF Comfortable"),
-    (4, "Reglas", "Lo que un archivo no puede fijar",
-     "Son los acuerdos que no caben en un tema: el contraste mínimo del texto, qué color significa qué, "
-     "cuánto espacio dejar entre visuales y qué se revisa antes de publicar. Se validan, no se recuerdan.",
-     "Se publica un reporte con texto gris claro sobre blanco y el rojo se usa unas veces para «malo» y otras para decorar.",
-     "Contraste AA · rojo solo para lo negativo"),
-]
-
-LIMPIADOR = [
-    (1, "Lee el tema", "Primero entiende qué hereda el reporte",
-     "Antes de tocar nada, abre el tema de la marca y apunta qué define ya: familias de fuente, tamaños de "
-     "texto, colores de ejes, etiquetas, fondos y bordes de cada tipo de visual. Esa lista es el criterio: "
-     "solo se puede borrar lo que el tema ya sabe dar.",
-     "Si el tema no define algo, el limpiador no lo toca. No inventa ni reemplaza: compara.",
-     "Tema de la marca", "Segoe UI · azul marino · tamaños del tema"),
-    (2, "Recorre cada visual", "Página por página, visual por visual",
-     "Abre cada página y cada visual del reporte y anota qué formato tiene escrito a mano: color de fuente, "
-     "tamaño, familia, bordes, fondos, sombras. Así se ve exactamente dónde se ha ido el reporte por su cuenta.",
-     "Es lectura: en este paso no se cambia nada. Los datos y las medidas ni se miran.",
-     "Cada visual con su propio estilo", "Inventario de lo escrito a mano"),
-    (3, "Quita lo que el tema ya da", "Si el tema lo cubre, el visual hereda",
-     "Cuando una propiedad escrita a mano pide algo que el tema ya resuelve, la borra, y el visual pasa a heredar "
-     "del tema. Si la propiedad pide algo distinto al tema, se cuenta como desviación para que la revises.",
-     "Borrar no es «poner el valor del tema»: es quitar la propiedad. Si mañana cambia el tema, el visual cambia con él.",
-     "fontFamily: Verdana · color: #2A5298", "(hereda del tema)"),
-    (4, "Respeta lo que no se toca", "Hay cosas que se quedan a propósito",
-     "Los colores enlazados por fx (medidas), los cuadros de texto y los colores de serie se quedan. Los de "
-     "serie solo se tocan si lo pido. Y puedo excluir tipos de visual u objetos concretos cuando un reporte "
-     "necesita una excepción.",
-     "Cada exclusión se pide con una opción explícita: nada se salta en silencio.",
-     "fx · cuadros de texto · series", "Intactos"),
-    (5, "Te cuenta antes de tocar", "Primero un ensayo, después decides",
-     "Por defecto solo informa: qué quitaría y qué dejaría. Si me gusta, guarda una copia limpia al lado o "
-     "modifica el reporte en su sitio. Al final deja una lista de lo que sigue escrito a mano para que lo "
-     "revise una persona.",
-     "El reporte original no se modifica hasta que yo lo pido.",
-     "Ensayo (por defecto)", "Copia limpia · escritura en sitio"),
-]
-
-DECISIONES = [
-    (1, "Contraste AA", "Si no se lee, no sirve",
-     "El generador mide el contraste entre cada texto y su fondo antes de entregar nada. Si algún par no llega "
-     "a AA (4,5:1), no hay tema. Los títulos van más lejos: apuntan a AAA.",
-     "Porque la marca no puede depender de que alguien se acuerde de revisarlo. Una regla que se valida se cumple; una que se recuerda, no.",
-     "A veces el tono de la marca no pasa: el sistema lo oscurece solo y hay que aceptar que no es exactamente el del manual."),
-    (2, "Color con significado", "Cada color dice algo, siempre lo mismo",
-     "Verde azulado es positivo, rojo apagado es negativo y ámbar es aviso, en todo el reporte y siempre con "
-     "el mismo tono. El color nunca va solo: lo acompaña un signo o un texto.",
-     "Porque quien ve un rojo en una página y un rojo distinto en otra deja de fiarse de los dos. Y porque una de cada doce personas no distingue bien esos tonos.",
-     "Hay que renunciar al rojo «bonito» como decoración. Si la marca ya tiene un verde, elijo el par rojo-azulado."),
-    (3, "Dos rutas", "Lo enlazado cambia con el modelo; el resto, con el tema",
-     "Hay dos formas de dar color. Las medidas leen el Excel de tokens y cambian al refrescar el modelo. "
-     "Todo lo demás viene del tema y cambia al aplicarlo. Las dos salen de la misma fuente.",
-     "Porque Power BI no deja que un tema controle todo, y el formato condicional solo se enlaza con medidas. Había que aceptar las dos rutas y explicarlas.",
-     "Un cambio de color exige dos pasos. Si olvido uno, el reporte queda a medias; por eso la demo los hace en orden."),
-    (4, "Presets propios", "Un nombre en vez de diez propiedades",
-     "Tarjetas, tablas, matrices y botones salen de presets con el prefijo DVF, para no chocar con los de "
-     "Fluent. Se eligen en el panel de formato y no hay nada que dibujar.",
-     "Porque un tema fija colores y fuentes, pero no la forma de un componente. Un preset sí.",
-     "Hay que mantenerlos a la par del tema y avisar al equipo de cuáles existen."),
-    (5, "Los límites", "Lo que ningún tema alcanza",
-     "Los degradados de la matriz usan hexadecimales fijos y el texto de los cuadros de texto no lo tocan "
-     "ni el tema ni el limpiador. Lo dejo escrito en la documentación del sistema.",
-     "Porque prefiero decir dónde acaba el sistema que prometer una cobertura total que no tengo.",
-     "Esos dos puntos se revisan a mano cuando cambia la marca."),
-]
-
-PASOS = [
-    (1, "Cambio el color", "Una línea del archivo de la marca",
-     "Abro el archivo de la marca y cambio un color: el primario. Es la única decisión que tomo; el resto se "
-     "calcula.",
-     "clients/acme.yaml → primary", "Nada cambia todavía en el reporte."),
-    (2, "Genero todo", "Un comando, cuatro salidas",
-     "Un comando deriva todos los tonos, valida el contraste y escribe el tema, el Excel de tokens, las "
-     "medidas de color y la documentación. Si algo no llega a AA, se detiene y lo dice.",
-     "python build.py --client acme", "Aparece la carpeta out/acme con los cuatro archivos."),
-    (3, "Subo el Excel", "Cambia lo enlazado por fx",
-     "Reemplazo Tokens.xlsx en el Lakehouse y refresco el modelo. Las medidas de color leen el nuevo valor.",
-     "Lakehouse → Files → Tokens.xlsx", "Cambian los elementos enlazados por fx: las barras y los KPI."),
-    (4, "Aplico el tema", "Cambia todo lo demás",
-     "Instalo el tema en el reporte, hago commit y sincronizo el espacio de trabajo con Actualizar todo.",
-     "python build.py --client acme --apply ../reports/good", "Cambian textos, ejes, tablas y segmentaciones."),
-    (5, "Limpio el reporte malo", "Del desorden al sistema",
-     "Primero en ensayo, para ver qué quitaría. Después, con --out, a una copia, y comparo los dos reportes "
-     "uno al lado del otro.",
-     "python clean.py --client acme --report ../reports/bad", "El reporte desordenado adopta la marca."),
+    ("Presets", "Combinaciones con nombre",
+     "Una tarjeta KPI, una tabla cómoda o una densa. Se eligen en el visual, no se dibujan. "
+     "Los míos llevan el prefijo DVF.",
+     "Dos tablas del mismo reporte con bordes y espacios distintos porque se dibujaron a ojo.",
+     "DVF KPI Primary"),
+    ("Reglas", "Lo que un archivo no fija",
+     "El contraste mínimo, qué color significa qué y qué se revisa antes de publicar. "
+     "Se validan, no se recuerdan.",
+     "Texto gris claro sobre blanco y un rojo que a veces es «malo» y a veces decoración.",
+     "Contraste AA"),
 ]
 
 BENEFICIOS = [
     ("Mantenimiento", "¿Cuánto cuesta cambiar la marca?",
-     "Reviso o pinto visual por visual, página por página, en cada reporte.",
+     "Repinto visual por visual, página por página, reporte por reporte.",
      "Cambio un archivo, genero y todos los reportes lo heredan."),
     ("Coherencia", "¿Se ve igual en todas partes?",
      "Cada autor elige su azul, su fuente y su espaciado. Dos páginas parecen de empresas distintas.",
      "Lo mismo se ve igual en todas las páginas, reportes y autores."),
     ("Accesibilidad", "¿Se puede leer?",
-     "El contraste se comprueba a ojo, si alguien se acuerda, y casi siempre después de publicar.",
+     "El contraste se mira a ojo, si alguien se acuerda, y casi siempre después de publicar.",
      "El contraste se valida una vez, antes de publicar, para todo el sistema."),
     ("Velocidad", "¿Cuánto tarda un reporte nuevo?",
-     "Empiezo de cero, copio formato de otro reporte y arrastro errores de uno a otro.",
-     "El reporte nace con el aspecto correcto y yo me dedico a los datos."),
+     "Empiezo de cero, copio formato de otro reporte y arrastro sus errores.",
+     "El reporte nace con el aspecto correcto y yo me ocupo de los datos."),
 ]
 
-MODOS = [
-    ("Ensayo", "Es lo que ocurre por defecto. Solo informa qué quitaría y qué dejaría. No escribe nada.",
-     "python clean.py --client acme --report ../reports/bad"),
-    ("Copia", "Escribe una versión limpia a otra carpeta. El original queda como estaba para poder comparar.",
-     "… --out ../reports/bad-limpio"),
-    ("Escritura", "Modifica el reporte en su sitio. Es la opción para cuando ya confío en el resultado.",
-     "… --write"),
+LIMPIADOR = [
+    ("Lee el tema", "Qué hereda el reporte",
+     "Abre el tema de la marca y apunta qué define: fuentes, tamaños, colores de ejes y fondos. "
+     "Solo se puede quitar lo que el tema ya sabe dar."),
+    ("Recorre los visuales", "Página por página",
+     "Anota qué formato tiene escrito a mano cada visual: color, fuente, tamaño, bordes. "
+     "Solo lee: aún no cambia nada."),
+    ("Quita lo que sobra", "Si el tema lo da, el visual hereda",
+     "Si una propiedad pide algo que el tema ya resuelve, la borra. "
+     "Mañana cambia el tema y el visual cambia con él."),
+    ("Respeta lo que no toca", "Hay cosas que se quedan",
+     "Lo enlazado con fx, los cuadros de texto y los colores de serie se quedan. "
+     "Las excepciones se piden de forma explícita."),
+    ("Informa antes de tocar", "Primero un ensayo",
+     "Por defecto no escribe nada: cuenta qué quitaría. Si me gusta, guarda una copia al lado. "
+     "Y lista lo que sigue escrito a mano."),
+]
+
+DECISIONES = [
+    ("Accesibilidad visual", "Que se lea, también con deficiencias visuales",
+     "Contraste AA (4,5:1) validado antes de entregar; los títulos apuntan a AAA (7:1). El color nunca va solo: "
+     "lo acompaña un signo o un texto. El par rojo apagado / verde azulado se distingue con daltonismo y "
+     "cada visual lleva texto alternativo.",
+     "Porque la marca no puede depender de que alguien se acuerde de revisarlo.",
+     "A veces el tono del manual no pasa y el sistema lo oscurece."),
+    ("Color con significado", "Un color, un mensaje",
+     "Verde azulado es positivo, rojo apagado es negativo y ámbar es aviso, siempre con el mismo tono en "
+     "todo el reporte.",
+     "Quien ve dos rojos distintos deja de fiarse de los dos.",
+     "Renuncio al rojo «bonito» como decoración."),
+    ("Dos rutas", "Lo enlazado cambia con el modelo; el resto, con el tema",
+     "Las medidas leen el Excel de tokens y cambian al refrescar el modelo. Todo lo demás viene del tema y "
+     "cambia al aplicarlo. Las dos salen de la misma fuente.",
+     "Porque un tema no controla todo y el formato condicional solo se enlaza con medidas.",
+     "Un cambio de color exige dos pasos: si olvido uno, queda a medias."),
+    ("Presets propios", "Un nombre en vez de diez propiedades",
+     "Tarjetas, tablas, matrices y botones salen de presets con el prefijo DVF, para no chocar con los de Fluent.",
+     "Porque un tema fija colores y fuentes, pero no la forma de un componente.",
+     "Hay que mantenerlos a la par del tema."),
+    ("Los límites", "Lo que ningún tema alcanza",
+     "Los degradados de la matriz usan hexadecimales fijos y el texto de los cuadros de texto no lo toca "
+     "ni el tema ni el limpiador.",
+     "Prefiero decir dónde acaba el sistema que prometer una cobertura total.",
+     "Esos dos puntos se revisan a mano cuando cambia la marca."),
+]
+
+PASOS = [
+    ("Cambio el color", "Una línea del archivo de la marca",
+     "Edito el color primario. Es la única decisión que tomo: el resto se calcula.",
+     "clients/acme.yaml", "Todavía no cambia nada."),
+    ("Genero todo", "Un comando, cuatro salidas",
+     "Deriva los tonos, valida el contraste y escribe tema, Excel, medidas y documentación.",
+     "python build.py --client acme", "Aparece la carpeta out/acme."),
+    ("Subo el Excel", "Cambia lo enlazado por fx",
+     "Reemplazo Tokens.xlsx en el Lakehouse y refresco el modelo.",
+     "Lakehouse → Files → Tokens.xlsx", "Cambian las barras y los KPI."),
+    ("Aplico el tema", "Cambia todo lo demás",
+     "Instalo el tema en el reporte, hago commit y Actualizar todo.",
+     "build.py --client acme --apply", "Cambian textos, ejes y tablas."),
+    ("Limpio el reporte malo", "Del desorden al sistema",
+     "Primero ensayo, para ver qué quitaría. Después, a una copia, y comparo los dos.",
+     "python clean.py --client acme", "El reporte desordenado adopta la marca."),
 ]
 
 CIERRE = [
-    ("Elige tres colores y una tipografía.", "Es la única decisión que hace falta tomar a mano. El resto se calcula."),
-    ("Define los tokens y genera el tema.", "Un tema dibujado a mano es una copia que se desactualiza; uno generado se regenera."),
-    ("Valida el contraste antes de publicar.", "Después de publicar, arreglarlo cuesta un reporte entero."),
-    ("Enlaza con medidas lo que significa algo.", "El resto, déjalo al tema. Menos enlaces, menos mantenimiento."),
-    ("Pasa el limpiador sobre lo que ya tienes.", "No hace falta empezar de cero para empezar a tener sistema."),
+    ("Elige tres colores y una tipografía", "Es lo único que decides a mano."),
+    ("Define los tokens y genera el tema", "Un tema dibujado se desactualiza; uno generado se regenera."),
+    ("Valida el contraste antes de publicar", "Arreglarlo después cuesta un reporte entero."),
+    ("Enlaza con medidas lo que significa algo", "El resto, al tema. Menos enlaces, menos mantenimiento."),
+    ("Pasa el limpiador por lo que ya tienes", "No hace falta empezar de cero para tener sistema."),
 ]
 
-AGENDA = [("Qué es", 4), ("Por qué importa", 4), ("El limpiador", 6), ("Cómo se creó", 7),
-          ("Qué tuve en cuenta", 5), ("Demo en vivo", 10), ("Qué llevarse", 4)]
-
-TABLES = {
-    "Capas": (["Orden", "Titulo", "Corto", "Texto", "SinEsto", "Ejemplo"], CAPAS),
-    "Limpiador": (["Orden", "Titulo", "Corto", "Texto", "Nota", "Antes", "Despues"], LIMPIADOR),
-    "Decisiones": (["Orden", "Titulo", "Corto", "Texto", "Porque", "Costo"], DECISIONES),
-    "Pasos": (["Orden", "Titulo", "Corto", "Texto", "Comando", "Resultado"], PASOS),
-}
+TABLES = {}   # sin tablas de datos: todo el contenido vive en las medidas HTML
 
 
 # -------------------------------------------------------------- DAX helpers
@@ -169,10 +139,11 @@ def s(text):
 
 
 def dax(parts):
-    out = []
-    for p in parts:
-        out.append(str(p) if isinstance(p, E) else s(p))
-    return " &\n\t\t\t".join(out)
+    return " &\n\t\t\t".join(str(p) if isinstance(p, E) else s(p) for p in parts)
+
+
+def chunks(text, n=1200):
+    return [text[i:i + n] for i in range(0, len(text), n)]
 
 
 PALETTE = {}
@@ -181,18 +152,18 @@ TIERS = {}
 
 def load_palette(tokens_measures, tokens_xlsx):
     """Lee los colores de design-system/out/acme (mismos tokens que Tokens.xlsx) y los fija."""
-    import re
+    import collections
     import openpyxl
     ids = dict(re.findall(r"measure '_Color ([^']+)' = LOOKUPVALUE\(Tokens\[value\], Tokens\[token_id\], \"([^\"]+)\"\)",
                           open(tokens_measures, encoding="utf-8").read()))
     ws = openpyxl.load_workbook(tokens_xlsx)["Tokens_Import"]
-    values = {r[0]: r[2] for r in list(ws.iter_rows(values_only=True))[1:]}
+    rows = list(ws.iter_rows(values_only=True))[1:]
+    values = {r[0]: r[2] for r in rows}
     PALETTE.clear()
     PALETTE.update({name: values[tid] for name, tid in ids.items()})
-    import collections
     TIERS.clear()
-    TIERS.update(collections.Counter(r[3] for r in list(ws.iter_rows(values_only=True))[1:]))
-    TIERS["_total"] = sum(TIERS.values())
+    TIERS.update(collections.Counter(r[3] for r in rows))
+    TIERS["_total"] = len(rows)
     TIERS["_medidas"] = len(ids)
 
 
@@ -204,230 +175,252 @@ CSS_COLORS = {"P": "Seed Brand Primary", "AC": "Seed Brand Accent", "HL": "Seed 
               "TB": "Text Body", "TM": "Text Muted", "SS": "Surface Subtle", "OB": "Text OnBrand",
               "BS": "Border Subtle", "PO": "Sentiment Positive Base", "NE": "Sentiment Negative Base"}
 
+# Unidad u = min(1vw, 1.9vh): todo escala con el tamaño del visual y rellena la pagina.
 CSS = """<style>
-.d{font-family:'Segoe UI',Arial,sans-serif;color:{TB};line-height:1.35;box-sizing:border-box;padding:6px 10px}
-.k{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:{AC};font-weight:700}
-.h1{font-size:72px;line-height:1.05;font-weight:700;color:{P};margin:14px 0}
-.h2{font-size:38px;font-weight:700;color:{P};margin:6px 0 10px}
-.h3{font-size:28px;font-weight:700;color:{P};margin:0 0 8px}
-.sub{font-size:28px;color:{TB};margin:6px 0 22px}
-.lead{font-size:29px;color:{TB};margin:8px 0 6px}
+.d{--u:min(1vw,1.9vh);font-family:'Segoe UI',Arial,sans-serif;color:{TB};line-height:1.3;box-sizing:border-box;
+height:100vh;display:flex;flex-direction:column;gap:1.1u;padding:.4u .6u;overflow:hidden}
+.cover{background:{SAGE};color:{P};padding:2.4u 3u;justify-content:center;gap:1.6u}
+.k{font-size:1.15u;letter-spacing:.14em;text-transform:uppercase;color:{AC};font-weight:700}
+.cover .k{color:{P}}
+.h1{font-size:4.5u;line-height:1.05;font-weight:800;color:{P};margin:0}
+.h2{font-size:3.1u;font-weight:800;color:{P};margin:0}
+.lead{font-size:1.65u;margin:0}
 .lead b{color:{P}}
-.row{display:flex;gap:20px}
-.card{flex:1;background:{SS};border-left:6px solid {AC};border-radius:8px;padding:18px 22px;animation:up .7s ease both}
-.card b{display:block;font-size:28px;color:{P};margin-bottom:6px}
-.card span{display:block;font-size:22px;color:{TB}}
-.card em{display:block;font-style:italic;font-size:21px;color:{TM};margin:2px 0 12px}
-.it{padding:12px 18px;border-radius:8px;margin-bottom:10px;background:{SS};color:{TB}}
-.it b{display:block;font-size:26px}
-.it i{display:block;font-style:normal;font-size:18px;opacity:.85}
-.it.on{background:{P};color:{OB}}
-.det{background:{SS};border-radius:10px;padding:24px 30px;flex:2.3;animation:up .5s ease both}
-.det p{font-size:25px;margin:8px 0 14px}
-.sec{margin:12px 0 4px;font-size:23px;color:{TB}}
-.lab{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:{AC};margin-bottom:2px}
-.code{font-family:Consolas,monospace;font-size:21px;background:{P};color:{OB};padding:10px 14px;border-radius:6px;display:inline-block;margin-top:6px}
-.ba{display:flex;gap:16px;margin-top:10px}
-.ba div.bx{flex:1;border-radius:8px;padding:12px 16px;font-size:21px}
-.bef{background:#FFFFFF;border:2px dashed {NE}}
-.aft{background:#FFFFFF;border:2px solid {PO}}
+.who{font-size:2.2u;font-weight:700;color:{P}}
+.tag{font-size:1.5u;font-weight:700;letter-spacing:.12em}
+.bars{display:flex;flex-direction:column;gap:.6u;margin-top:.6u}
+.bar{height:.9u;border-radius:.45u;animation:grow 1.6s ease both}
+.grid{flex:1;min-height:0;display:grid;gap:1.1u}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.card{background:{SS};border-top:.35u solid {AC};border-radius:.6u;padding:1.1u 1.4u;display:flex;flex-direction:column;gap:.5u;
+min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;animation:up .6s ease both}
+.card:hover{transform:scale(1.04);z-index:9;background:#FFFFFF;box-shadow:0 1u 2.2u rgba(0,0,0,.28)}
+.card h3{font-size:1.9u;font-weight:800;color:{P};margin:0}
+.card .q{font-size:1.3u;font-style:italic;color:{TM};margin:0}
+.card p{font-size:1.4u;margin:0}
+.g6 .card p{font-size:1.28u}.g5 .card p{font-size:1.6u}.g5 .card h3{font-size:2.1u}.g5 .card .q{font-size:1.4u}.g5 .code{font-size:1.05u}
+.lab{display:block;font-size:.95u;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:{AC};margin-bottom:.15u}
+.neg .lab{color:{NE}}
+.pos .lab{color:{PO}}
+.neg{border-left:.3u dashed {NE};padding-left:.8u}
+.pos{border-left:.3u solid {PO};padding-left:.8u}
+.code{font-family:Consolas,monospace;font-size:1.15u;background:{P};color:{OB};padding:.4u .8u;border-radius:.4u;display:inline-block;align-self:flex-start}
+.num{display:flex;align-items:center;justify-content:center;width:2.6u;height:2.6u;border-radius:50%;background:{P};color:{OB};font-weight:800;font-size:1.5u}
+.arrow{align-self:center;font-size:2.6u;color:{AC}}
+.row{display:flex;gap:1.1u;min-height:0}
+.row>.card{flex:1}
+.sw{height:4.4u;border-radius:.5u;border:1px solid {BS}}
+.cap{font-size:1.05u}
+.cap i{font-style:normal;font-family:Consolas,monospace;color:{TM}}
+.band{background:{P};color:{OB};border-radius:.6u;padding:.9u 1.6u;font-size:1.5u;font-weight:700;display:flex;align-items:center;gap:1u}
+.band b{color:{OB}}
+.ba{display:flex;gap:1.1u;align-items:stretch}
+.ba>div.bx{flex:1;background:#FFFFFF;border-radius:.6u;padding:.7u 1.1u;font-size:1.3u}
+.bef{border:2px dashed {NE}}
+.aft{border:2px solid {PO}}
 .bef .lab{color:{NE}}
 .aft .lab{color:{PO}}
-.sw{height:84px;border-radius:10px;border:1px solid {BS};animation:up .8s ease both}
-.cap{font-size:19px;margin-top:6px;color:{TB}}
-.cap i{font-style:normal;font-family:Consolas,monospace;color:{TM}}
-.bar{height:14px;border-radius:7px;margin:6px 0 14px;animation:grow 1.6s ease both}
-.arrow{align-self:center;font-size:44px;color:{AC}}
-.big{font-size:32px;font-weight:700;color:{P}}
-.n{display:inline-block;flex:none;width:44px;height:44px;line-height:44px;text-align:center;border-radius:22px;background:{P};color:{OB};font-weight:700;font-size:24px;margin-right:16px}
-.ck{display:flex;align-items:center;background:{SS};border-radius:8px;padding:9px 18px;margin-bottom:8px;animation:up .7s ease both}
-.ck b{display:block;font-size:27px;color:{P}}
-.ck span{display:block;font-size:21px}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.chip{background:{SS};border-radius:22px;padding:8px 18px;font-size:21px;border:1px solid {BS}}
-.chip b{color:{P}}
-.stat{flex:1;text-align:center;background:{SS};border-radius:8px;padding:14px 10px}
-.stat b{display:block;font-size:46px;color:{P};line-height:1}
-.stat span{font-size:19px}
-.two{display:flex;gap:20px}
-.two>div{flex:1;border-radius:10px;padding:20px 26px;font-size:23px}
-.two b{display:block;font-size:30px;margin-bottom:8px}
-.neg{background:#FFFFFF;border:2px dashed {NE}}
-.neg b{color:{NE}}
-.pos{background:#FFFFFF;border:2px solid {PO}}
-.pos b{color:{PO}}
-.two li,.card li{margin:4px 0}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sage{background:{SAGE};color:{P};border-radius:.6u;padding:1.2u 1.8u;display:flex;align-items:center;justify-content:space-between}
+.sage .h2{font-size:3.6u}
+.card.ck{flex-direction:row;align-items:center;gap:1.2u;text-align:left}
+.ck b{display:block;font-size:1.6u;color:{P}}
+.ck span.t{display:block;font-size:1.2u}
+.flex1{flex:1}
+@keyframes up{from{opacity:0;transform:translateY(1u)}to{opacity:1;transform:none}}
 @keyframes grow{from{width:0}}
 </style>"""
 
 
+def _units(css):
+    return re.sub(r"(?<![\w.#])(\d*\.?\d+)u(?![a-z\w])", lambda m: "calc(var(--u)*%s)" % m.group(1), css)
+
+
+def css_html():
+    out = _units(CSS.replace("\n", ""))
+    out = out.replace("{SAGE}", SAGE)
+    for k, name in CSS_COLORS.items():
+        out = out.replace("{%s}" % k, C(name))
+    return out
+
+
 def css_measure():
-    expr = CSS.replace("\n", "")
-    parts = []
-    i = 0
-    import re
-    for m in re.finditer(r"\{([A-Z]+)\}", expr):
-        parts.append(expr[i:m.start()])
-        parts.append(C(CSS_COLORS[m.group(1)]))
-        i = m.end()
-    parts.append(expr[i:])
-    return dax(parts)
+    return dax(chunks(css_html()))
 
 
-# ------------------------------------------------------- medidas por bloque
-def wrap(*inner):
-    return dax([E("[_Css]"), "<div class='d'>", *inner, "</div>"])
+def wrap(html, cls="d"):
+    return dax([E("[_Css]"), *chunks(_units("<div class='%s'>%s</div>" % (cls, html)))])
 
 
-def selector_block(table, sections, list_sub=True):
-    """Lista a la izquierda + detalle de la fila elegida a la derecha.
-
-    sections: lista de (etiqueta|None, columna|None, clase) que se muestran bajo el titulo.
-    """
-    sel = "VAR sel = SELECTEDVALUE ( %s[Orden], 1 )\n\t\t\t" % table
-    sub = ("<i>\" & %s[Corto] & \"</i>" % table) if list_sub else ""
-    lista = ("VAR lista = CONCATENATEX ( ALL ( %s ), \"<div class='it\" & IF ( %s[Orden] = sel, \" on\", \"\" ) & \"'><b>\" "
-             "& %s[Orden] & \". \" & %s[Titulo] & \"</b>%s</div>\", \"\", %s[Orden] )\n\t\t\t"
-             % (table, table, table, table, sub, table))
-    look = lambda col: "LOOKUPVALUE ( %s[%s], %s[Orden], sel )" % (table, col, table)
-    detail = ["<div class='row'><div style='flex:1'>", E("lista"), "</div><div class='det'>",
-              "<div class='h2'>", E(look("Titulo")), "</div><div class='lead' style='font-size:25px;margin:0 0 6px'>",
-              E(look("Corto")), "</div><p>", E(look("Texto")), "</p>"]
-    for label, col, cls in sections:
-        detail += sec(look, label, col, cls)
-    detail += ["</div></div>"]
-    return sel + lista + "RETURN\n\t\t\t" + wrap(*detail)
+def card(title, *paras, cls="", style=""):
+    return "<div class='card %s' style='%s'><h3>%s</h3>%s</div>" % (cls, style, title, "".join(paras))
 
 
-def sec(look, label, col, cls):
-    if cls == "code":
-        return ["<div class='sec'><span class='lab'>%s</span><div class='code'>" % label, E(look(col)), "</div></div>"]
-    if cls == "ba":
-        return ["<div class='ba'><div class='bx bef'><span class='lab'>Antes</span>", E(look("Antes")),
-                "</div><div class='arrow'>→</div><div class='bx aft'><span class='lab'>Después</span>",
-                E(look("Despues")), "</div></div>",
-                "<div class='sec'><span class='lab'>Ojo</span>", E(look(col)), "</div>"]
-    return ["<div class='sec'><span class='lab'>%s</span>" % label, E(look(col)), "</div>"]
+def p(text, label=None, cls=""):
+    lab = "<span class='lab'>%s</span>" % label if label else ""
+    return "<p class='%s'>%s%s</p>" % (cls, lab, text)
 
 
 def swatch(name, label):
-    return ["<div style='flex:1'><div class='sw' style='background:", C(name), "'></div><div class='cap'>",
-            label, " <i>", C(name), "</i></div></div>"]
+    return ("<div class='flex1'><div class='sw' style='background:%s'></div>"
+            "<div class='cap'>%s <i>%s</i></div></div>" % (C(name), label, C(name)))
 
 
+# ------------------------------------------------------- medidas por pestaña
 def measures():
     M = {}
     t = TIERS
+    P_, AC_, HL_ = C("Seed Brand Primary"), C("Seed Brand Accent"), C("Seed Brand Highlight")
+
     # 1 Portada
-    chips = []
-    for i, (n, m) in enumerate(AGENDA, 1):
-        chips += ["<div class='chip'><b>%d</b> · %s · %d min</div>" % (i, n, m)]
+    mock_bad = ("<div style='background:#FFFFFF;border:3px solid #C0392B;border-radius:6px;padding:1u;font-family:Comic Sans MS,cursive;flex:1'>"
+                "<div style='font-size:1.4u;color:#27AE60;font-weight:700'>Ventas 2026 (copia 3)</div>"
+                "<div style='height:1.1u;width:80%;background:#E67E22;margin:.6u 0;border-radius:3px'></div>"
+                "<div style='height:1.1u;width:55%;background:#8E44AD;margin:.6u 0;border-radius:3px'></div>"
+                "<div style='height:1.1u;width:35%;background:#2980B9;margin:.6u 0;border-radius:3px'></div>"
+                "<div style='font-size:1u;color:#BDC3C7'>texto gris clarito</div></div>")
+    mock_good = ("<div style='background:#FFFFFF;border-top:.4u solid %s;border-radius:6px;padding:1u;flex:1'>"
+                 "<div style='font-size:1.4u;color:%s;font-weight:800'>Ventas 2026</div>"
+                 "<div style='height:1.1u;width:80%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
+                 "<div style='height:1.1u;width:55%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
+                 "<div style='height:1.1u;width:35%%;background:%s;margin:.6u 0;border-radius:3px'></div>"
+                 "<div style='font-size:1u;color:%s'>texto con contraste AA</div></div>"
+                 % (AC_, P_, P_, AC_, HL_, C("Text Body")))
     M["HTML Portada"] = wrap(
-        "<div class='k'>Charla · Design Systems en Power BI</div>",
-        "<div class='h1'>Mismos datos.<br>Dos reportes.<br>Uno se mantiene solo.</div>",
-        "<div class='sub'>Decidir una vez cómo se ve todo, y que cada reporte lo herede.</div>",
-        "<div class='bar' style='width:62%;background:", C("Seed Brand Primary"), "'></div>",
-        "<div class='bar' style='width:44%;background:", C("Seed Brand Accent"), "'></div>",
-        "<div class='bar' style='width:28%;background:", C("Seed Brand Highlight"), "'></div>",
-        "<div class='row' style='margin-top:22px'>",
-        "<div class='card'><b>Qué es</b><span>Un sistema de diseño explicado sin tecnicismos, con ejemplos de un reporte real.</span></div>",
-        "<div class='card'><b>Cómo rescatar</b><span>Qué hago con un reporte que ya está desordenado, paso a paso.</span></div>",
-        "<div class='card'><b>Cómo funciona el mío</b><span>Una fuente, un comando y todo el reporte cambia de marca. Y lo veremos en vivo.</span></div>",
-        "</div>",
-        "<div class='k' style='margin-top:22px'>Lo que vamos a ver</div>",
-        "<div class='chips'>", *chips, "</div>")
-    # 2 Qué es
-    M["HTML Definicion"] = wrap(
-        "<div class='k'>Qué es un sistema de diseño</div>",
-        "<div class='lead'>Es el conjunto de <b>decisiones de aspecto que se toman una sola vez</b>: colores, tipografías, "
-        "tamaños, espacios y la forma de cada componente. Y que cada reporte <b>hereda</b> en lugar de repetir.</div>",
-        "<div class='lead' style='font-size:25px;color:", C("Text Muted"), "'>Piensa en la guía de estilo de una empresa. "
-        "No dice cómo es cada folleto: dice cómo se ve cualquiera. Tiene cuatro capas; elige una.</div>")
-    M["HTML Capas"] = selector_block(
-        "Capas", [("Sin esto", "SinEsto", "txt"), ("Ejemplo", "Ejemplo", "code")])
-    # 3 Por qué importa
-    cards = []
-    for ti, q, sin, con in BENEFICIOS:
-        cards += ["<div class='card'><b>", ti, "</b><em>", q, "</em>",
-                  "<span><span class='lab' style='color:", C("Sentiment Negative Base"), "'>Sin sistema</span>", sin, "</span>",
-                  "<span style='margin-top:14px'><span class='lab' style='color:", C("Sentiment Positive Base"), "'>Con sistema</span>", con, "</span></div>"]
+        "<div style='display:flex;gap:3u;flex:1;align-items:center'>"
+        "<div style='flex:1.9;display:flex;flex-direction:column;gap:1.5u'>"
+        "<div class='k'>The DataViz Factor Expert Summit · Noviembre 2026</div>"
+        "<div class='h1'>%s</div>"
+        "<div class='lead' style='font-size:2.2u'>Mismos datos. Dos reportes. <b>Uno se mantiene solo.</b></div>"
+        "<div class='who'>%s</div>"
+        "<div class='bars'><div class='bar' style='width:60%%;background:%s'></div>"
+        "<div class='bar' style='width:42%%;background:%s'></div>"
+        "<div class='bar' style='width:26%%;background:%s'></div></div>"
+        "<div class='tag'>#HAPPY VIZ</div></div>"
+        "<div style='flex:1;display:flex;flex-direction:column;gap:1.4u'>"
+        "<div class='card' style='background:transparent;border:none;padding:0;animation-delay:.2s'><span class='lab' style='color:%s'>Sin sistema</span>%s</div>"
+        "<div class='card' style='background:transparent;border:none;padding:0;animation-delay:.5s'><span class='lab' style='color:%s'>Con sistema</span>%s</div>"
+        "</div></div>" % (TITULO_CHARLA, PONENTE, P_, AC_, HL_, P_, mock_bad, P_, mock_good), cls="d cover")
+
+    # 2 Quién soy
+    quien = ("<ul style='margin:0;padding-left:1.4u;font-size:1.5u;line-height:1.7'>"
+             "<li>Escribo mucho en el grupo</li><li>Mando stickers</li><li>Duermo poco</li>"
+             "<li>Tranquilizo a Mar y Mónica</li></ul>"
+             "<div class='code' style='margin-top:.8u'>linkedin.com/in/ernesto-jimenez-borrego</div>")
+    objetivos = ("<ul style='margin:0;padding-left:1.4u;font-size:1.5u;line-height:1.7'>"
+                 "<li>Que entiendan qué es un design system</li>"
+                 "<li>Que se animen a implementarlo en sus reportes</li>"
+                 "<li>Que vean la demo y aplaudan al finalizar</li></ul>")
+    agenda = ("<ol style='margin:0;padding-left:1.6u;font-size:1.5u;line-height:1.7'>"
+              "<li>Qué es</li><li>Por qué importa</li><li>El limpiador</li><li>Cómo lo creé</li>"
+              "<li>Qué tuve en cuenta</li><li>Demo en vivo</li><li>Aplausos y salida en hombros</li></ol>")
+    M["HTML Quien"] = wrap(
+        "<div class='h2'>Antes de empezar</div>"
+        "<div class='grid g3'>" +
+        card("%s" % PONENTE, quien) + card("Objetivos", objetivos) + card("Agenda", agenda) + "</div>")
+
+    # 3 Qué es
+    cards = "".join(card(n, p(sub, cls="q"), p(tx), p(sin, "Sin esto", "neg"), "<div class='code'>%s</div>" % ej)
+                    for n, sub, tx, sin, ej in CAPAS)
+    M["HTML Capas"] = wrap(
+        "<div class='h2'>¿Qué es un design system?</div>"
+        "<div class='lead'>Es el conjunto de <b>decisiones de aspecto que se toman una sola vez</b> (colores, tipografías, "
+        "tamaños, espacios y la forma de cada componente) y que cada reporte <b>hereda</b> en lugar de repetir. "
+        "Como la guía de estilo de una empresa: no dice cómo es cada folleto, dice cómo se ve cualquiera.</div>"
+        "<div class='grid g4'>%s</div>"
+        "<div class='band'>Cuatro capas. Una sola idea: decidir una vez, heredar siempre.</div>" % cards)
+
+    # 4 Por qué importa
+    cards = "".join(card(n, p(q, cls="q"), p(sin, "Sin sistema", "neg"), p(con, "Con sistema", "pos"))
+                    for n, q, sin, con in BENEFICIOS)
     M["HTML Beneficios"] = wrap(
-        "<div class='k'>Por qué importa</div>",
-        "<div class='lead'>Sin sistema, <b>cada cambio se paga muchas veces</b>: una por visual, una por página, una por reporte.</div>",
-        "<div class='row' style='margin-top:14px'>", *cards, "</div>",
-        "<div class='lead' style='margin-top:18px'>Con sistema, <b>decides una vez y heredas siempre</b>. Eso es todo lo que compras.</div>")
-    # 4 El limpiador
-    M["HTML LimpiadorIntro"] = wrap(
-        "<div class='k'>El limpiador</div>",
-        "<div class='lead'>¿Y si el reporte ya existe y está desordenado? El limpiador <b>quita el formato escrito a mano "
-        "que el tema ya puede dar</b>. No toca datos ni medidas. Cinco pasos:</div>")
-    M["HTML Limpiador"] = selector_block(
-        "Limpiador", [("Antes → después", "Nota", "ba")], list_sub=False)
-    modos = []
-    for ti, tx, cmd in MODOS:
-        modos += ["<div class='card' style='padding:12px 18px'><b style='font-size:25px'>", ti, "</b><span style='font-size:20px'>", tx, "</span><div class='code' style='font-size:17px;margin-top:4px'>", cmd, "</div></div>"]
-    M["HTML Modos"] = wrap("<div class='row'>", *modos, "</div>")
-    # 5 Cómo se creó
+        "<div class='h2'>¿Por qué importa?</div>"
+        "<div class='lead'>Sin sistema, <b>cada cambio se paga muchas veces</b>: una por visual, una por página, una por reporte.</div>"
+        "<div class='grid g2'>%s</div>"
+        "<div class='band'>Con sistema decides una vez y heredas siempre. Eso es lo que compras.</div>" % cards)
+
+    # 5 El limpiador
+    steps = "".join(
+        "<div class='card'><div class='num'>%d</div><h3>%s</h3>%s%s</div>" % (i, n, p(q, cls="q"), p(tx))
+        for i, (n, q, tx) in enumerate(LIMPIADOR, 1))
+    M["HTML Limpiador"] = wrap(
+        "<div class='h2'>El limpiador: cómo rescato un reporte desordenado</div>"
+        "<div class='lead'>Es un <b>fichero de Python</b> (<span style='font-family:Consolas,monospace'>clean.py</span>) que escribí con apoyo de Claude. "
+        "Quita el formato escrito a mano que el tema ya puede dar. <b>No toca datos ni medidas.</b> "
+        "Es mi método, no un estándar.</div>"
+        "<div class='grid g5'>%s</div>"
+        "<div class='ba'><div class='bx bef'><span class='lab'>Antes · escrito a mano en el visual</span>"
+        "fontFamily: Verdana · color: #2A5298 · tamaño: 14</div>"
+        "<div class='arrow'>→</div>"
+        "<div class='bx aft'><span class='lab'>Después · el visual hereda</span>(sin propiedades: manda el tema)</div></div>" % steps)
+
+    # 6 Cómo se creó
     M["HTML Flujo"] = wrap(
-        "<div class='k'>Cómo se creó el mío</div>",
-        "<div class='h2'>Una fuente produce todo</div>",
-        "<div class='row'>",
-        "<div class='card' style='flex:1.2'><b>1 · El archivo de la marca</b><span>Tres colores, una tipografía y "
-        "una superficie. Ninguna otra decisión de color se toma a mano.</span><div class='code'>primary · accent · highlight</div></div>",
-        "<div class='arrow'>→</div>",
-        "<div class='card' style='flex:1.2'><b>2 · El build</b><span>Deriva las rampas de tonos, aplica los "
-        "mínimos de contraste y se detiene si algo no pasa.</span><div class='code'>python build.py</div></div>",
-        "<div class='arrow'>→</div>",
-        "<div class='card' style='flex:2'><b>3 · Cuatro salidas</b><span>"
-        "<b style='font-size:22px;display:inline'>Tema</b> para Power BI · "
-        "<b style='font-size:22px;display:inline'>Excel de tokens</b> para el modelo · "
-        "<b style='font-size:22px;display:inline'>Medidas DAX</b> de color · "
-        "<b style='font-size:22px;display:inline'>Documentación</b> para el cliente.</span></div></div>",
-        "<div class='row' style='margin-top:18px'>",
-        "<div class='stat'><b>%d</b><span>tokens en total</span></div>" % t["_total"],
-        "<div class='stat'><b>%d</b><span>derivados de las semillas</span></div>" % t["Derived"],
-        "<div class='stat'><b>%d</b><span>medidas de color para fx</span></div>" % t["_medidas"],
-        "<div class='stat'><b>3</b><span>colores que decido yo</span></div></div>",
-        "<div class='h2' style='margin-top:20px'>Tres tipos de token</div>",
-        "<div class='row'>",
-        "<div style='flex:1'><div class='sw' style='background:", C("Seed Brand Primary"), "'></div>"
-        "<div class='cap'><b>Semilla</b> · la decisión. La escribo yo. <i>", C("Seed Brand Primary"), "</i></div></div>",
-        "<div class='arrow'>→</div>",
-        "<div style='flex:1'><div class='sw' style='background:", C("Accent 500"), "'></div>"
-        "<div class='cap'><b>Derivado</b> · el tono calculado a partir de la semilla. <i>", C("Accent 500"), "</i></div></div>",
-        "<div class='arrow'>→</div>",
-        "<div style='flex:1'><div class='sw' style='background:", C("Sentiment Negative Base"), "'></div>"
-        "<div class='cap'><b>Semántico</b> · lo que significa: «negativo». <i>", C("Sentiment Negative Base"), "</i></div></div>",
-        "</div>")
-    # 6 Qué tuve en cuenta
-    M["HTML Decisiones"] = selector_block(
-        "Decisiones", [("Por qué lo decidí", "Porque", "txt"), ("Lo que me costó", "Costo", "txt")])
-    # 7 Demo
-    M["HTML Paleta"] = wrap(
-        "<div class='k'>La paleta de la marca</div>",
-        "<div class='row'>", *swatch("Seed Brand Primary", "Primario"),
-        *swatch("Seed Brand Accent", "Acento"), *swatch("Seed Brand Highlight", "Resaltado"),
-        *swatch("Sentiment Positive Base", "Positivo"), *swatch("Sentiment Negative Base", "Negativo"),
-        *swatch("Sentiment Warning Base", "Aviso"), "</div>")
-    M["HTML Pasos"] = selector_block(
-        "Pasos", [("Comando", "Comando", "code"), ("Qué se ve", "Resultado", "txt")])
-    # 8 Cierre
-    ck = []
-    for i, (ti, tx) in enumerate(CIERRE, 1):
-        ck += ["<div class='ck' style='animation-delay:%.1fs'><span class='n'>%d</span><div><b>%s</b><span>%s</span></div></div>"
-               % (i * 0.15, i, ti, tx)]
-    M["HTML Checklist"] = wrap("<div class='k'>Qué llevarse</div>",
-                               "<div class='h2'>Cinco cosas para empezar mañana</div>", *ck)
-    M["HTML Contraste"] = wrap(
-        "<div class='two'>",
-        "<div class='neg'><b>Sin sistema</b><ul style='margin:0;padding-left:22px'>"
-        "<li>Cada reporte inventa su aspecto.</li><li>Cambiar la marca es repintar a mano.</li>"
-        "<li>Nadie sabe cuál es el azul correcto.</li></ul></div>",
-        "<div class='pos'><b>Con sistema</b><ul style='margin:0;padding-left:22px'>"
-        "<li>El reporte hereda el aspecto.</li><li>Cambiar la marca es cambiar un archivo.</li>"
-        "<li>Lo que se publica ya cumple.</li></ul></div></div>",
-        "<div class='big' style='margin-top:14px;text-align:center'>Decide una vez. Hereda siempre.</div>")
+        "<div class='h2'>¿Cómo se creó el mío?</div>"
+        "<div class='row' style='flex:1.7'>"
+        "<div class='card' style='flex:1.1'><h3>1 · El archivo de la marca</h3>"
+        "<p>Un archivo de texto (YAML) con tres colores, una tipografía y el fondo. "
+        "Es la única decisión de color que tomo a mano.</p><div class='code'>clients/acme.yaml</div>"
+        "<h3 style='margin-top:.6u'>2 · El build</h3>"
+        "<p>Deriva los tonos, valida el contraste y genera cuatro salidas:</p>"
+        "<div class='code'>python build.py</div></div>"
+        "<div class='grid g2' style='flex:2.4'>" +
+        card("Tema", p("Main_Theme.json: lo aplico en Power BI Desktop. Pinta fuentes, textos, ejes, tablas y segmentaciones."), cls="s1") +
+        card("Excel de tokens", p("Tokens.xlsx con %d tokens. Lo subo al Lakehouse y el modelo lo lee en una tabla." % t["_total"])) +
+        card("Medidas de color", p("%d medidas DAX (_Color …) que leen el Excel. Las uso en el formato condicional (fx)." % t["_medidas"])) +
+        card("Documentación", p("design-system.html: la guía del sistema para quien lo use, generada con los mismos tokens.")) +
+        "</div></div>"
+        "<div class='grid g2' style='flex:.8'>"
+        "<div class='card' style='border-top-color:%s'><h3>Lo controla el tema</h3>"
+        "<p style='font-size:1.5u'>Fuentes, colores de textos, ejes, tablas, segmentaciones, fondos y bordes. <b>Cambia al aplicar el tema.</b></p></div>"
+        "<div class='card' style='border-top-color:%s'><h3>Lo controla fx</h3>"
+        "<p style='font-size:1.5u'>Colores de barras, KPI y semáforos enlazados a las medidas. <b>Cambia al subir el Excel y refrescar el modelo.</b></p></div></div>"
+        "<div class='band'>Me apoyé en Claude para escribir el limpiador y rellenar los tokens. Las decisiones de diseño, esas son mías.</div>"
+        % (AC_, HL_))
+
+    # 7 Decisiones
+    cards = ""
+    for i, (n, q, tx, por, cost) in enumerate(DECISIONES):
+        cards += card(n, p(q, cls="q"), p(tx), p(por, "Por qué lo decidí"), p(cost, "Lo que me costó", "neg"),
+                      cls="s2" if i < 3 else "s3")
+    M["HTML Decisiones"] = wrap(
+        "<div class='h2'>¿Qué tuve en cuenta?</div><div class='grid g6'>%s</div>" % cards)
+
+    # 8 Demo
+    steps = "".join(
+        "<div class='card'><div class='num'>%d</div><h3>%s</h3>%s%s<div class='code'>%s</div>%s</div>"
+        % (i, n, p(q, cls="q"), p(tx), cmd, p(res, "Qué se ve"))
+        for i, (n, q, tx, cmd, res) in enumerate(PASOS, 1))
+    M["HTML Pasos"] = wrap(
+        "<div class='h2'>Demo en vivo</div>"
+        "<div class='grid g5' style='flex:3'>%s</div>"
+        "<div class='row' style='flex:.7'>%s</div>" % (
+            steps,
+            swatch("Seed Brand Primary", "Primario") + swatch("Seed Brand Accent", "Acento") +
+            swatch("Seed Brand Highlight", "Resaltado") + swatch("Sentiment Positive Base", "Positivo") +
+            swatch("Sentiment Negative Base", "Negativo") + swatch("Sentiment Warning Base", "Aviso")))
+
+    # 9 Cierre
+    ck = "".join("<div class='card ck'><div class='num'>%d</div><div><b>%s</b><span class='t'>%s</span></div></div>" % (i, a, b)
+                 for i, (a, b) in enumerate(CIERRE, 1))
+    M["HTML Cierre"] = wrap(
+        "<div class='h2'>¿Qué me llevo?</div>"
+        "<div class='row' style='flex:1'>"
+        "<div class='grid' style='flex:1.5;grid-template-columns:1fr'>%s</div>"
+        "<div style='flex:1;display:flex;flex-direction:column;gap:1.1u'>"
+        "<div class='card neg' style='flex:1;border-top-color:%s'><h3 style='color:%s'>Sin sistema</h3>"
+        "<p style='font-size:1.5u'>Cada reporte inventa su aspecto.</p><p style='font-size:1.5u'>Cambiar la marca es repintar a mano.</p>"
+        "<p style='font-size:1.5u'>Nadie sabe cuál es el azul correcto.</p></div>"
+        "<div class='card pos' style='flex:1;border-top-color:%s'><h3 style='color:%s'>Con sistema</h3>"
+        "<p style='font-size:1.5u'>El reporte hereda el aspecto.</p><p style='font-size:1.5u'>Cambiar la marca es cambiar un archivo.</p>"
+        "<p style='font-size:1.5u'>Lo que se publica ya cumple.</p></div></div></div>"
+        "<div class='sage'><div class='h2'>¿Preguntas?</div><div class='who'>Decide una vez. Hereda siempre.</div></div>"
+        % (ck, C("Sentiment Negative Base"), C("Sentiment Negative Base"),
+           C("Sentiment Positive Base"), C("Sentiment Positive Base")))
     return M
 
 
@@ -435,16 +428,6 @@ def measures():
 def build_tables(h):
     """h = modulo build_model (col, m_table, table_file, partition, q)."""
     out = {}
-    for name, (header, rows) in TABLES.items():
-        body = ""
-        for c in header:
-            if c == "Orden":
-                body += h.col("Orden", "int64", fmt="0", hidden=True, summarize="none") + "\n"
-            else:
-                body += h.col(c, "string", sort_by="Orden" if c == "Titulo" else None) + "\n"
-        types = ["Int64.Type" if c == "Orden" else "type text" for c in header]
-        out[name] = h.table_file(name, "Contenido de la presentación (%s). Datos estáticos incrustados." % name,
-                                 body, h.partition(name, h.m_table(header, [list(r) for r in rows], types)))
     expr = ""
     M = {"_Css": css_measure(), **measures()}
     for mname, mexpr in M.items():
