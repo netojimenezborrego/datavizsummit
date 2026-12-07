@@ -1,0 +1,10 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table Capas
+ref table Limpiador
+ref table Decisiones
+ref table Pasos
+ref table Presentacion

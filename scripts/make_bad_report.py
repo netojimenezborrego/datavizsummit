@@ -225,13 +225,6 @@ def main():
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
-    for name in ("Capas", "Limpiador", "Decisiones", "Pasos", "Presentacion"):
-        (dst / "definition/tables" / f"{name}.tmdl").unlink(missing_ok=True)
-    mt = dst / "definition/model.tmdl"
-    mt.write_text("".join(l for l in mt.read_text().splitlines(True)
-                          if l.strip() not in {f"ref table {n}" for n in
-                                               ("Capas", "Limpiador", "Decisiones", "Pasos", "Presentacion")}),
-                  encoding="utf-8")
     plat = json.loads((dst / ".platform").read_text())
     plat["metadata"]["displayName"] = "AcmeSegurosMalo"
     plat["config"]["logicalId"] = str(uuid.uuid5(uuid.NAMESPACE_URL, "datavizsummit/AcmeSegurosMalo.SemanticModel"))

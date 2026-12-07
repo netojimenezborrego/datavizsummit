@@ -10,8 +10,3 @@ ref table DimRegion
 ref table DimChannel
 ref table Medidas
 ref table Tokens
-ref table Capas
-ref table Limpiador
-ref table Decisiones
-ref table Pasos
-ref table Presentacion

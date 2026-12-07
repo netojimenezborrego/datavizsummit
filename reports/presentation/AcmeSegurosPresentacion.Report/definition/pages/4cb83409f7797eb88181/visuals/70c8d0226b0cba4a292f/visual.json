@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "b1e348f311402b343ac5",
+  "name": "70c8d0226b0cba4a292f",
   "position": {
-    "x": 972,
-    "y": 119,
-    "z": 5000,
-    "height": 583,
-    "width": 916,
-    "tabOrder": 5000
+    "x": 32,
+    "y": 292,
+    "z": 4000,
+    "height": 409,
+    "width": 1856,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -23,11 +23,11 @@
                       "Entity": "Presentacion"
                     }
                   },
-                  "Property": "HTML Paleta"
+                  "Property": "HTML Pasos"
                 }
               },
-              "queryRef": "Presentacion.HTML Paleta",
-              "nativeQueryRef": "HTML Paleta"
+              "queryRef": "Presentacion.HTML Pasos",
+              "nativeQueryRef": "HTML Pasos"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Paleta viva: seis muestras de color leídas de la tabla de tokens.'"
+                  "Value": "'Paso elegido de la demo con su comando.'"
                 }
               }
             }

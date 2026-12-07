@@ -5,8 +5,8 @@ Lo usa scripts/build_model.py para añadir al modelo AcmeSeguros:
     Decisiones y Pasos
   - la tabla de medidas `Presentacion` con una medida HTML por bloque
 
-Todos los colores de los bloques salen de las medidas _Color de la tabla Tokens,
-nunca de valores escritos a mano: si cambia el Excel, cambia la presentacion.
+Los colores salen de los tokens del Design System (design-system/out/acme) y se fijan
+al generar el modelo: la presentacion no depende de Tokens ni del Lakehouse.
 """
 
 # --------------------------------------------------------------- contenido
@@ -111,8 +111,23 @@ def dax(parts):
     return " &\n\t\t\t".join(out)
 
 
+PALETTE = {}
+
+
+def load_palette(tokens_measures, tokens_xlsx):
+    """Lee los colores de design-system/out/acme (mismos tokens que Tokens.xlsx) y los fija."""
+    import re
+    import openpyxl
+    ids = dict(re.findall(r"measure '_Color ([^']+)' = LOOKUPVALUE\(Tokens\[value\], Tokens\[token_id\], \"([^\"]+)\"\)",
+                          open(tokens_measures, encoding="utf-8").read()))
+    ws = openpyxl.load_workbook(tokens_xlsx)["Tokens_Import"]
+    values = {r[0]: r[2] for r in list(ws.iter_rows(values_only=True))[1:]}
+    PALETTE.clear()
+    PALETTE.update({name: values[tid] for name, tid in ids.items()})
+
+
 def C(name):
-    return E("[_Color %s]" % name)
+    return PALETTE[name]
 
 
 CSS_COLORS = {"P": "Seed Brand Primary", "AC": "Seed Brand Accent", "HL": "Seed Brand Highlight",
@@ -251,7 +266,7 @@ def measures():
     M["HTML Decisiones"] = selector_block("Decisiones", "", None, lambda look: [])
     # 6 Demo: paleta y pasos
     M["HTML Paleta"] = wrap(
-        "<div class='k'>Paleta viva · leída de Tokens</div>",
+        "<div class='k'>La paleta de la marca</div>",
         "<div class='row'>", *swatch("Seed Brand Primary", "Primario"),
         *swatch("Seed Brand Accent", "Acento"), *swatch("Seed Brand Highlight", "Resaltado"), "</div>",
         "<div class='row' style='margin-top:14px'>", *swatch("Sentiment Positive Base", "Positivo"),
@@ -291,7 +306,7 @@ def build_tables(h):
     M = {"_Css": css_measure(), **measures()}
     for mname, mexpr in M.items():
         hidden = "\t\tisHidden\n" if mname.startswith("_") else ""
-        expr += ("\t/// Bloque HTML de la presentación; los colores salen de Tokens.\n\tmeasure %s =\n\t\t\t%s\n"
+        expr += ("\t/// Bloque HTML de la presentación.\n\tmeasure %s =\n\t\t\t%s\n"
                  "\t\tdisplayFolder: HTML\n%s" % (h.q(mname), mexpr, hidden))
     out["Presentacion"] = h.table_file(
         "Presentacion", "Medidas HTML de la presentación. No contiene datos.",

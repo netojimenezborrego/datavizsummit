@@ -4,17 +4,18 @@
 
 ## Report identity
 - Report name: Acme Seguros - Presentación
-- Semantic model: AcmeSeguros (el existente; se le añaden tablas y medidas de presentación)
+- Semantic model: **AcmePresentacion** (propio e independiente; solo contenido de la charla, sin Tokens, sin Lakehouse y sin credenciales)
 - Audience: asistentes a la charla de 40 min sobre Design Systems en Power BI (analistas y responsables de negocio)
 - Primary purpose: sustituir las diapositivas; explicar qué es un sistema de diseño, por qué importa, cómo funciona el limpiador, cómo se creó el mío y qué tuve en cuenta, y lanzar la demo en vivo
-- Delivery target: PBIP en `reports/good/AcmeSegurosPresentacion.Report`, commit a `main`, sincronización con `ws-neto-trial` por Git (la hace el usuario)
+- Delivery target: PBIP en `reports/presentation/AcmeSegurosPresentacion.Report`, commit a `main`, sincronización con `ws-neto-trial` por Git (la hace el usuario)
 - Restricción de contenido: ninguna mención a AXA ni a sus modelos; el repositorio es privado y no se enlaza
 
 ## Semantic model binding
-- Entry mode: Local Model
-- Model name: AcmeSeguros
-- connectionString: byPath `../AcmeSeguros.SemanticModel` (carpeta hermana: el reporte vive junto al modelo, porque Fabric Git no resuelve rutas hacia otra carpeta)
-- Motivo de reutilizar el modelo: la paleta viva lee `Tokens`; un solo refresh actualiza los tres reportes durante la demo
+- Entry mode: Local Model, propio
+- Model name: AcmePresentacion
+- connectionString: byPath `../AcmePresentacion.SemanticModel` (carpeta hermana)
+- Decisión del usuario: la presentación es solo un apoyo visual (como un PowerPoint); no explica cómo funciona y **no necesita que los colores cambien con los tokens**. Los colores salen del Design System al generar y quedan fijos
+- Sin refresh de datos externos: todo va incrustado, no hay credenciales que configurar
 
 ## Estado de dependencias
 
@@ -45,7 +46,7 @@
 
 ## Design identity
 - Tone: el del Design System de Acme (superficie blanca, azul marino, acento azul, resaltado naranja escaso); el reporte es en sí mismo la prueba de que el sistema funciona
-- Signature: bloques HTML coloreados con las mismas medidas `_Color …` de `Tokens`, de modo que **hasta la presentación cambia de color cuando cambia el Excel**
+- Signature: bloques HTML con la paleta de Acme tomada del Design System al generar (valores fijos)
 - Brownfield delta: no aplica
 
 ## Page plan (7 pestañas, 40 min; tras la aprobación)
@@ -55,12 +56,12 @@
    Debajo de los beneficios, el limpiador: cómo actúa, paso a paso: leer el tema, recorrer cada visual, quitar el formato manual que el tema ya cubre, respetar lo que no debe tocar (fx, cuadros de texto, series si no se pide), informar. Segmentación de pasos; el HTML muestra un «antes → después» de propiedades. Se cierra con los modos: ensayo, copia, escritura y las opciones de exclusión.
 4. **Cómo se creó el mío** (7 min). Archetype: Narrative. Un YAML (tres colores y una tipografía) produce tema, Excel, medidas y documentación. Niveles de tokens: semilla, derivado, semántico. HTML: flujo «un color → varios artefactos».
 5. **Qué tuve en cuenta** (5 min). Archetype: Narrative. Las decisiones difíciles, una por tarjeta: contraste AA validado, color semántico, las dos rutas (Excel y tema), presets propios y sus límites (degradados, cuadros de texto). Segmentación de decisión; el HTML despliega la elegida.
-6. **Demo en vivo** (10 min). Archetype: Narrative. Los cinco pasos de la demo como guion visible, la paleta viva leída de `Tokens` (cambia al refrescar) y los tokens en tabla. HTML: paleta de muestras.
+6. **Demo en vivo** (10 min). Archetype: Narrative. Los cinco pasos de la demo como guion visible y la paleta de la marca (fija). La demo real se hace en los otros reportes.
 7. **Qué llevarse** (4 min). Archetype: Narrative. Checklist de cinco acciones para empezar. Sin enlace al repositorio.
 
 ## Model requirements
-- Nuevas tablas incrustadas (datos estáticos, sin gateway): `Capas`, `Limpiador`, `Decisiones` y `Pasos` (orden, título, texto y campos de apoyo), una por selector; el contenido se edita en `scripts/presentation_content.py`. El checklist y el resto van directamente en las medidas HTML
-- Nueva tabla de medidas `Presentacion` con las medidas HTML (una por bloque). Los colores salen de las medidas `_Color …` de `Tokens`, nunca de valores escritos a mano
+- Tablas incrustadas (datos estáticos, sin gateway): `Capas`, `Limpiador`, `Decisiones` y `Pasos` (orden, título, texto y campos de apoyo), una por selector; el contenido se edita en `scripts/presentation_content.py`. El checklist y el resto van directamente en las medidas HTML
+- Tabla de medidas `Presentacion` con las medidas HTML (una por bloque). Los colores se leen de `design-system/out/acme` al generar el modelo, nunca se escriben a mano
 - Relaciones: las tablas de guion son independientes; la segmentación filtra su propia tabla
 - Pruebas: añadir a `tests/model-checks.dax` que cada medida HTML devuelve texto no vacío y que no contiene la cadena «AXA»
 
@@ -76,10 +77,8 @@
 - Accesibilidad: contraste AA, texto alternativo en cada visual, sin información solo por color
 
 ## Implementation notes
-- Generador: `scripts/build_presentation.py` (mismo patrón que `build_report.py`) y ampliación de `scripts/build_model.py`
+- Generadores: `scripts/build_presentation_model.py` (modelo) y `scripts/build_presentation.py` (reporte)
 - Validación: `powerbi-report-author validate`, capturas del servicio una a una (el modo `--all-pages` produce fundidos), y revisión del usuario en Desktop
-- El reporte malo conserva su copia del modelo; al regenerarla heredaría las tablas nuevas, así que `make_bad_report.py` las excluye
 - Risks:
   - Sin GUID del visual HTML no se puede construir ninguna pestaña con HTML
   - El visual HTML podría estar restringido en el tenant o requerir licencia por volumen de datos (se usan pocas filas)
-  - La paleta viva requiere que el refresh de `Tokens` funcione con la credencial del Lakehouse

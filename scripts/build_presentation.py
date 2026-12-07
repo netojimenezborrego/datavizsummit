@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Genera el reporte de presentacion (reports/good/AcmeSegurosPresentacion.Report).
+"""Genera el reporte de presentacion (reports/presentation/AcmeSegurosPresentacion.Report).
 
 Especificacion: _brief/presentation-spec.md (7 pestañas). Usa el modelo AcmeSeguros
-(tablas Capas, Limpiador, Decisiones, Pasos y medidas Presentacion[HTML ...]) y el
+(AcmePresentacion: tablas Capas, Limpiador, Decisiones, Pasos y medidas Presentacion[HTML ...]) y el
 visual personalizado "HTML Content" de AppSource.
 
-Uso:  python3 scripts/build_model.py && python3 scripts/build_presentation.py
+Uso:  python3 scripts/build_presentation_model.py && python3 scripts/build_presentation.py
 """
 import json
 import shutil
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_report as br  # noqa: E402  (helpers de maquetacion compartidos)
 
 ROOT = br.ROOT
-REPORT = ROOT / "reports/good/AcmeSegurosPresentacion.Report"
+REPORT = ROOT / "reports/presentation/AcmeSegurosPresentacion.Report"
 DEF = REPORT / "definition"
 THEME_FILE = br.THEME_FILE
 
@@ -78,15 +78,10 @@ def pages():
     out.append(p)
 
     p = frame("q6", "Demo en vivo", "Demo en vivo")
-    tiles(p, "pasos_sel", r(1, 2, 7, 4), "Pasos", "Selector del paso de la demo.")
-    html(p, "pasos", r(1, 4, 7, 9), "HTML Pasos", "Paso elegido de la demo con su comando.")
-    html(p, "paleta", r(7, 2, 13, 9), "HTML Paleta",
-         "Paleta viva: seis muestras de color leídas de la tabla de tokens.")
-    br.table(p, "token_table", r(1, 9, 13, 13), "Tokens leídos del Lakehouse", [
-        ("col", "Tokens", "category"), ("col", "Tokens", "token_id"),
-        ("col", "Tokens", "value"), ("col", "Tokens", "tier")],
-        ("Tokens", "category", "col", "Ascending"),
-        "Tabla: tokens de diseño leídos del Lakehouse.")
+    tiles(p, "pasos_sel", r(1, 2, 13, 4), "Pasos", "Selector del paso de la demo.")
+    html(p, "pasos", r(1, 4, 13, 9), "HTML Pasos", "Paso elegido de la demo con su comando.")
+    html(p, "paleta", r(1, 9, 13, 13), "HTML Paleta",
+         "Paleta de la marca: seis muestras de color con su código.")
     out.append(p)
 
     p = frame("q7", "Cierre", "¿Qué me llevo?")
