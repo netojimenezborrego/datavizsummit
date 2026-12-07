@@ -35,7 +35,8 @@ def frame(key, display):
     """Pagina sin titulo propio: solo el navegador arriba y un visual HTML que ocupa el resto."""
     p = br.Page(key, display, display)
     p.add("page_nav", br.region(1, 1, 13, 2), {"visualType": "pageNavigator"},
-          objects={"text": [{"properties": {"fontSize": br.lit("22D"), "bold": br.boolean(True)}}],
+          objects={"text": [{"properties": {"fontSize": br.lit("20D"), "bold": br.boolean(True)}, "selector": {"id": sel}}
+                            for sel in ("default", "hover", "selected", "disabled")],
                    "layout": [{"properties": {"cellPadding": br.lit("6L")}}]},
           vcos=br.vco(alt="Navegación entre las nueve pestañas de la presentación."))
     return p
@@ -43,11 +44,11 @@ def frame(key, display):
 
 PAGES = [
     ("q1", "Portada", "HTML Portada", "Portada: título de la charla, ponente, fecha del evento, objetivos y agenda."),
-    ("q2", "Qué es", "HTML Capas", "Qué es un design system y sus cuatro capas: tokens, tema, presets y reglas."),
-    ("q3", "Por qué importa", "HTML Problema", "El problema: cada desarrollador tiene su visión y un cambio rápido de color se repite en todos los informes."),
-    ("q4", "Qué gano", "HTML Beneficios", "Seis beneficios: imagen corporativa, accesibilidad, tiempo, cambios rápidos, coherencia y mantenimiento."),
+    ("q2", "¿Qué es?", "HTML Capas", "Qué es un design system y sus cuatro capas: tokens, tema, presets y reglas."),
+    ("q3", "¿Por qué importa?", "HTML Problema", "El problema: cada desarrollador tiene su visión y un cambio rápido de color se repite en todos los informes."),
+    ("q4", "¿Qué gano?", "HTML Beneficios", "Seis beneficios: imagen corporativa, accesibilidad, tiempo, cambios rápidos, coherencia y mantenimiento."),
     ("q5", "El limpiador", "HTML Limpiador", "El limpiador, un fichero de Python: cinco pasos y un antes y después."),
-    ("q6", "Cómo se creó", "HTML Flujo", "Archivo de la marca, build y cuatro salidas; qué controla el tema y qué controla fx; apoyo de Claude."),
+    ("q6", "¿Cómo se creó?", "HTML Flujo", "Archivo de la marca, build y cuatro salidas; qué controla el tema y qué controla fx; apoyo de Claude."),
     ("q7", "Decisiones", "HTML Decisiones", "Seis decisiones de diseño, con accesibilidad visual y la elección conjunta de color y tipografía."),
     ("q8", "Demo en vivo", "HTML Pasos", "Siete pasos de la demo, del reporte desordenado al reporte limpio, y la paleta de la marca."),
     ("q9", "Cierre", "HTML Cierre", "Cinco acciones para empezar, comparación sin y con sistema, y preguntas."),

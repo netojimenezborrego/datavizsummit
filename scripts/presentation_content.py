@@ -12,7 +12,7 @@ salvia de la portada es el de la plantilla del evento.
 import re
 
 SAGE = "#7DB596"          # plantilla The DataViz Factor Expert Summit
-TITULO_CHARLA = "Qué es un design system y por qué implementarlo en Power BI"
+TITULO_CHARLA = "¿Qué es un design system y por qué implementarlo en Power BI?"
 PONENTE = "Ernesto Jiménez (Neto)"
 
 # --------------------------------------------------------------- contenido
@@ -202,7 +202,7 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .card h3{font-size:1.9u;font-weight:800;color:{P};margin:0}
 .card .q{font-size:1.3u;font-style:italic;color:{TM};margin:0}
 .card p{font-size:1.4u;margin:0}
-.g3 .card p{font-size:1.55u}.g3 .card .q{font-size:1.4u}.tk p{font-size:1.6u}.tk .xl{font-size:1.3u}.dense .card p{font-size:1.25u}.dense .card h3{font-size:1.8u}.dense .num{width:2.2u;height:2.2u;font-size:1.3u}.g6 .card p{font-size:1.28u}.g5 .card p{font-size:1.6u}.g5 .card h3{font-size:2.1u}.g5 .card .q{font-size:1.4u}.g5 .code{font-size:1.05u}
+.g3 .card p{font-size:1.55u}.g3 .card .q{font-size:1.4u}.tk p{font-size:1.6u}.tk .xl{font-size:1.3u}.dense .card p{font-size:1.25u}.dense .card h3{font-size:1.8u}.dense .num{width:2.2u;height:2.2u;font-size:1.3u}.g6 .card p{font-size:1.2u}.g6 .card h3{font-size:1.75u}.g5 .card p{font-size:1.6u}.g5 .card h3{font-size:2.1u}.g5 .card .q{font-size:1.4u}.g5 .code{font-size:1.05u}
 .lab{display:block;font-size:.95u;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:{AC};margin-bottom:.15u}
 .neg .lab{color:{NE}}
 .pos .lab{color:{PO}}
@@ -230,9 +230,14 @@ min-height:0;position:relative;transition:transform .2s ease,box-shadow .2s ease
 .ck b{display:block;font-size:1.6u;color:{P}}
 .ck span.t{display:block;font-size:1.2u}
 .flex1{flex:1}
-.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.6u;line-height:1.35;transition:transform .2s ease;animation:fade .6s ease both}
+.evt{flex:none;text-align:right;font-size:1.05u;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:{TM}}
+.ag{display:flex;flex-wrap:wrap;gap:.5u;align-items:center}
+.ag span.l{font-size:1.2u;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-right:.3u}
+.ag span.c{background:rgba(255,255,255,.55);border-radius:2u;padding:.25u .8u;font-size:1.1u;font-weight:600}
+.ag span.c b{font-weight:800}
+.sticky{background:#FFFDF2;color:{TB};padding:.8u 1.2u;border-radius:.3u;box-shadow:.2u .3u .9u rgba(0,0,0,.28);font-family:'Segoe Print','Comic Sans MS',cursive;font-size:1.5u;line-height:1.3;transition:transform .2s ease;animation:fade .6s ease both}
 .sticky:hover{transform:rotate(0deg) scale(1.08)!important;z-index:9}
-.sticky b{font-family:'Segoe UI',Arial,sans-serif;font-size:1.05u;letter-spacing:.1em;text-transform:uppercase;color:{AC};display:block;margin-bottom:.2u}
+.sticky b{font-family:'Segoe UI',Arial,sans-serif;font-size:1.05u;letter-spacing:.1em;text-transform:uppercase;color:{P};display:block;margin-bottom:.2u}
 .bub{border-radius:1.2u;padding:.9u 1.5u;font-size:1.65u;max-width:72%;animation:up .6s ease both;transition:transform .2s ease}
 .bub:hover{transform:scale(1.03)}
 .bub.u{background:{SS};align-self:flex-start;border-bottom-left-radius:.2u}
@@ -264,8 +269,11 @@ def css_measure():
     return dax(chunks(css_html()))
 
 
-def wrap(html, cls="d"):
-    return dax([E("[_Css]"), *chunks(_units("<div class='%s'>%s</div>" % (cls, html)))])
+EVT = "<div class='evt'>The DataViz Factor Expert Summit · #HAPPYVIZ</div>"
+
+
+def wrap(html, cls="d", evt=True):
+    return dax([E("[_Css]"), *chunks(_units("<div class='%s'>%s%s</div>" % (cls, html, EVT if evt else "")))])
 
 
 def card(title, *paras, cls="", style=""):
@@ -309,22 +317,21 @@ def measures():
              + sticky("Objetivo 2", "Que se animen a implementarlo", 2.5, .7)
              + sticky("Objetivo 3", "Que vean la demo y aplaudan al final", -2, .85)
              + "</div>")
+    agenda = ["¿Qué es?", "¿Por qué importa?", "El limpiador", "¿Cómo lo creé?", "¿Qué tuve en cuenta?", "Demo en vivo",
+              "Aplausos y salida en hombros"]
+    chips = "".join("<span class='c'><b>%d</b> · %s</span>" % (i, a_) for i, a_ in enumerate(agenda, 1))
     M["HTML Portada"] = wrap(
         "<div style='display:flex;justify-content:space-between;align-items:baseline'>"
-        "<div class='k'>The DataViz Factor Expert Summit · %s</div><div class='tag'>#HAPPY VIZ</div></div>"
+        "<div class='k'>The DataViz Factor Expert Summit · %s</div><div class='tag'>#HAPPYVIZ</div></div>"
         "<div style='display:flex;gap:3u;flex:1;align-items:center'>"
-        "<div style='flex:1.5;display:flex;flex-direction:column;gap:1.4u'>"
+        "<div style='flex:1.5;display:flex;flex-direction:column;gap:1.6u'>"
         "<div class='h1'>%s</div>"
         "<div class='lead' style='font-size:2.1u'>Porque alguien siempre pide un cambio «rápido»…</div>"
-        "<div class='who' style='font-size:3u'>%s</div>"
-        "<div class='code' style='font-size:1.2u'>linkedin.com/in/ernesto-jimenez-borrego</div>"
-        "<div class='bars'><div class='bar' style='width:60%%;background:%s'></div>"
-        "<div class='bar' style='width:42%%;background:%s'></div>"
-        "<div class='bar' style='width:26%%;background:%s'></div></div></div>"
-        "<div style='flex:1.15'>%s</div></div>"
-        "<div style='font-size:1.4u;font-weight:700'>Agenda: qué es · por qué importa · el limpiador · cómo lo creé · qué tuve en cuenta · "
-        "demo en vivo · aplausos y salida en hombros</div>"
-        % (FECHA, TITULO_CHARLA, PONENTE, P_, AC_, HL_, notas), cls="d cover")
+        "<div class='lead' style='font-size:1.6u'>Me encuentras en LinkedIn como <b>Ernesto Jiménez Borrego</b>.</div></div>"
+        "<div style='flex:1.15;display:flex;flex-direction:column;gap:1.4u'>"
+        "<div class='who' style='font-size:3u'>%s</div>%s</div></div>"
+        "<div class='ag'><span class='l'>Agenda</span>%s</div>"
+        % (FECHA, TITULO_CHARLA, PONENTE, notas, chips), cls="d cover", evt=False)
 
     # 2 Qué es
     tokens = ("<div class='card tk' style='grid-row:span 3'><h3>Tokens</h3><p class='q'>Las decisiones, con nombre</p>"
@@ -417,7 +424,7 @@ def measures():
                          cls="s2" if i < 3 else "s3")
                     for i, (n, q, tx, por, cost) in enumerate(DECISIONES))
     M["HTML Decisiones"] = wrap(
-        "<div class='h2'>¿Qué tuve en cuenta?</div><div class='grid g6' style='grid-template-rows:1.3fr 1fr'>%s</div>" % cards)
+        "<div class='h2'>¿Qué tuve en cuenta?</div><div class='grid g6' style='grid-template-rows:1.38fr 1fr'>%s</div>" % cards)
 
     # 8 Demo
     pal = ("<div class='card' style='justify-content:center;text-align:center'><h3>Y si algo falla…</h3>"
