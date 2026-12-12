@@ -1,26 +1,47 @@
 // Pruebas del modelo AcmeSeguros. Ejecutar en DAX query view (Desktop o servicio).
 // Cada consulta devuelve una fila por comprobacion con Esperado, Obtenido y Resultado.
 // Valores esperados: tests/expected.json (los genera scripts/build_model.py).
+// Datos: enero 2024 a noviembre 2026.
 
 EVALUATE
 VAR Tol = 0.0001
 RETURN
 UNION(
-    ROW("Prueba", "Filas FactClaim", "Esperado", 50000, "Obtenido", COUNTROWS(FactClaim), "Resultado", IF(ABS(COUNTROWS(FactClaim) - 50000) <= Tol * MAX(1, ABS(50000)), "OK", "FALLA")),
-    ROW("Prueba", "Filas DimDate", "Esperado", 731, "Obtenido", COUNTROWS(DimDate), "Resultado", IF(ABS(COUNTROWS(DimDate) - 731) <= Tol * MAX(1, ABS(731)), "OK", "FALLA")),
+    ROW("Prueba", "Filas FactClaim", "Esperado", 74478, "Obtenido", COUNTROWS(FactClaim), "Resultado", IF(ABS(COUNTROWS(FactClaim) - 74478) <= Tol * MAX(1, ABS(74478)), "OK", "FALLA")),
+    ROW("Prueba", "Filas DimDate", "Esperado", 1096, "Obtenido", COUNTROWS(DimDate), "Resultado", IF(ABS(COUNTROWS(DimDate) - 1096) <= Tol * MAX(1, ABS(1096)), "OK", "FALLA")),
     ROW("Prueba", "Filas DimProduct", "Esperado", 8, "Obtenido", COUNTROWS(DimProduct), "Resultado", IF(ABS(COUNTROWS(DimProduct) - 8) <= Tol * MAX(1, ABS(8)), "OK", "FALLA")),
     ROW("Prueba", "Filas DimRegion", "Esperado", 6, "Obtenido", COUNTROWS(DimRegion), "Resultado", IF(ABS(COUNTROWS(DimRegion) - 6) <= Tol * MAX(1, ABS(6)), "OK", "FALLA")),
     ROW("Prueba", "Filas DimChannel", "Esperado", 4, "Obtenido", COUNTROWS(DimChannel), "Resultado", IF(ABS(COUNTROWS(DimChannel) - 4) <= Tol * MAX(1, ABS(4)), "OK", "FALLA")),
-    ROW("Prueba", "Siniestros", "Esperado", 50000, "Obtenido", [Siniestros], "Resultado", IF(ABS([Siniestros] - 50000) <= Tol * MAX(1, ABS(50000)), "OK", "FALLA")),
-    ROW("Prueba", "Siniestros pagados", "Esperado", 34036, "Obtenido", [Siniestros pagados], "Resultado", IF(ABS([Siniestros pagados] - 34036) <= Tol * MAX(1, ABS(34036)), "OK", "FALLA")),
-    ROW("Prueba", "Siniestros rechazados", "Esperado", 5859, "Obtenido", [Siniestros rechazados], "Resultado", IF(ABS([Siniestros rechazados] - 5859) <= Tol * MAX(1, ABS(5859)), "OK", "FALLA")),
-    ROW("Prueba", "Siniestros abiertos", "Esperado", 10105, "Obtenido", [Siniestros abiertos], "Resultado", IF(ABS([Siniestros abiertos] - 10105) <= Tol * MAX(1, ABS(10105)), "OK", "FALLA")),
-    ROW("Prueba", "Importe reclamado", "Esperado", 94165602.11, "Obtenido", [Importe reclamado], "Resultado", IF(ABS([Importe reclamado] - 94165602.11) <= Tol * MAX(1, ABS(94165602.11)), "OK", "FALLA")),
-    ROW("Prueba", "Importe pagado", "Esperado", 54415960.73, "Obtenido", [Importe pagado], "Resultado", IF(ABS([Importe pagado] - 54415960.73) <= Tol * MAX(1, ABS(54415960.73)), "OK", "FALLA")),
-    ROW("Prueba", "% Pagado", "Esperado", 0.68072, "Obtenido", [% Pagado], "Resultado", IF(ABS([% Pagado] - 0.68072) <= Tol * MAX(1, ABS(0.68072)), "OK", "FALLA")),
-    ROW("Prueba", "% Rechazado", "Esperado", 0.11718, "Obtenido", [% Rechazado], "Resultado", IF(ABS([% Rechazado] - 0.11718) <= Tol * MAX(1, ABS(0.11718)), "OK", "FALLA")),
-    ROW("Prueba", "% Abierto", "Esperado", 0.2021, "Obtenido", [% Abierto], "Resultado", IF(ABS([% Abierto] - 0.2021) <= Tol * MAX(1, ABS(0.2021)), "OK", "FALLA")),
-    ROW("Prueba", "Días medios de cierre", "Esperado", 39.048954, "Obtenido", [Días medios de cierre], "Resultado", IF(ABS([Días medios de cierre] - 39.048954) <= Tol * MAX(1, ABS(39.048954)), "OK", "FALLA"))
+    ROW("Prueba", "Siniestros", "Esperado", 74478, "Obtenido", [Siniestros], "Resultado", IF(ABS([Siniestros] - 74478) <= Tol * MAX(1, ABS(74478)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros pagados", "Esperado", 50619, "Obtenido", [Siniestros pagados], "Resultado", IF(ABS([Siniestros pagados] - 50619) <= Tol * MAX(1, ABS(50619)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros rechazados", "Esperado", 8202, "Obtenido", [Siniestros rechazados], "Resultado", IF(ABS([Siniestros rechazados] - 8202) <= Tol * MAX(1, ABS(8202)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros abiertos", "Esperado", 15657, "Obtenido", [Siniestros abiertos], "Resultado", IF(ABS([Siniestros abiertos] - 15657) <= Tol * MAX(1, ABS(15657)), "OK", "FALLA")),
+    ROW("Prueba", "Importe reclamado", "Esperado", 142700290.76, "Obtenido", [Importe reclamado], "Resultado", IF(ABS([Importe reclamado] - 142700290.76) <= Tol * MAX(1, ABS(142700290.76)), "OK", "FALLA")),
+    ROW("Prueba", "Importe pagado", "Esperado", 82445468.82, "Obtenido", [Importe pagado], "Resultado", IF(ABS([Importe pagado] - 82445468.82) <= Tol * MAX(1, ABS(82445468.82)), "OK", "FALLA")),
+    ROW("Prueba", "% Pagado", "Esperado", 0.67965, "Obtenido", [% Pagado], "Resultado", IF(ABS([% Pagado] - 0.67965) <= Tol * MAX(1, ABS(0.67965)), "OK", "FALLA")),
+    ROW("Prueba", "% Rechazado", "Esperado", 0.110126, "Obtenido", [% Rechazado], "Resultado", IF(ABS([% Rechazado] - 0.110126) <= Tol * MAX(1, ABS(0.110126)), "OK", "FALLA")),
+    ROW("Prueba", "% Abierto", "Esperado", 0.210223, "Obtenido", [% Abierto], "Resultado", IF(ABS([% Abierto] - 0.210223) <= Tol * MAX(1, ABS(0.210223)), "OK", "FALLA")),
+    ROW("Prueba", "Días medios de cierre", "Esperado", 36.946312, "Obtenido", [Días medios de cierre], "Resultado", IF(ABS([Días medios de cierre] - 36.946312) <= Tol * MAX(1, ABS(36.946312)), "OK", "FALLA"))
+)
+ORDER BY [Resultado] DESC, [Prueba]
+
+// Comparativa interanual sin filtros: 2026 (ene-nov) frente a 2025 (ene-nov, cortado el 30/11)
+EVALUATE
+VAR Tol = 0.0001
+RETURN
+UNION(
+    ROW("Prueba", "Año de referencia", "Esperado", 2026, "Obtenido", [Año de referencia], "Resultado", IF(ABS([Año de referencia] - 2026) <= Tol * MAX(1, ABS(2026)), "OK", "FALLA")),
+    ROW("Prueba", "Corte año de referencia", "Esperado", 20261130, "Obtenido", [Corte año de referencia], "Resultado", IF(ABS([Corte año de referencia] - 20261130) <= Tol * MAX(1, ABS(20261130)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros (año ref.)", "Esperado", 24478, "Obtenido", [Siniestros (año ref.)], "Resultado", IF(ABS([Siniestros (año ref.)] - 24478) <= Tol * MAX(1, ABS(24478)), "OK", "FALLA")),
+    ROW("Prueba", "Siniestros (año ant.)", "Esperado", 23157, "Obtenido", [Siniestros (año ant.)], "Resultado", IF(ABS([Siniestros (año ant.)] - 23157) <= Tol * MAX(1, ABS(23157)), "OK", "FALLA")),
+    ROW("Prueba", "Var. Siniestros", "Esperado", 0.057045, "Obtenido", [Var. Siniestros], "Resultado", IF(ABS([Var. Siniestros] - 0.057045) <= Tol * MAX(1, ABS(0.057045)), "OK", "FALLA")),
+    ROW("Prueba", "% Pagado (año ref.)", "Esperado", 0.677465, "Obtenido", [% Pagado (año ref.)], "Resultado", IF(ABS([% Pagado (año ref.)] - 0.677465) <= Tol * MAX(1, ABS(0.677465)), "OK", "FALLA")),
+    ROW("Prueba", "% Pagado (año ant.)", "Esperado", 0.680788, "Obtenido", [% Pagado (año ant.)], "Resultado", IF(ABS([% Pagado (año ant.)] - 0.680788) <= Tol * MAX(1, ABS(0.680788)), "OK", "FALLA")),
+    ROW("Prueba", "Var. % Pagado", "Esperado", -0.332219, "Obtenido", [Var. % Pagado], "Resultado", IF(ABS([Var. % Pagado] - -0.332219) <= Tol * MAX(1, ABS(-0.332219)), "OK", "FALLA")),
+    ROW("Prueba", "Importe pagado (año ref.)", "Esperado", 28029508.09, "Obtenido", [Importe pagado (año ref.)], "Resultado", IF(ABS([Importe pagado (año ref.)] - 28029508.09) <= Tol * MAX(1, ABS(28029508.09)), "OK", "FALLA")),
+    ROW("Prueba", "Importe pagado (año ant.)", "Esperado", 24773590.49, "Obtenido", [Importe pagado (año ant.)], "Resultado", IF(ABS([Importe pagado (año ant.)] - 24773590.49) <= Tol * MAX(1, ABS(24773590.49)), "OK", "FALLA")),
+    ROW("Prueba", "Días medios de cierre (año ref.)", "Esperado", 32.514055, "Obtenido", [Días medios de cierre (año ref.)], "Resultado", IF(ABS([Días medios de cierre (año ref.)] - 32.514055) <= Tol * MAX(1, ABS(32.514055)), "OK", "FALLA")),
+    ROW("Prueba", "Días medios de cierre (año ant.)", "Esperado", 39.12471, "Obtenido", [Días medios de cierre (año ant.)], "Resultado", IF(ABS([Días medios de cierre (año ant.)] - 39.12471) <= Tol * MAX(1, ABS(39.12471)), "OK", "FALLA"))
 )
 ORDER BY [Resultado] DESC, [Prueba]
 
@@ -35,21 +56,18 @@ SUMMARIZECOLUMNS(
 ORDER BY DimProduct[ProductLine]
 
 // Esperado por linea:
-//   Auto: Siniestros=17152, Importe pagado=19416608.13, % Rechazado=0.114564
-//   Comercio: Siniestros=6517, Importe pagado=13647926.39, % Rechazado=0.116158
-//   Hogar: Siniestros=12922, Importe pagado=8431034.08, % Rechazado=0.12057
-//   Salud: Siniestros=11457, Importe pagado=5479137.76, % Rechazado=0.117745
-//   Vida: Siniestros=1952, Importe pagado=7441254.37, % Rechazado=0.117828
+//   Auto: Siniestros=25646, Importe pagado=29478412.03, % Rechazado=0.108672
+//   Comercio: Siniestros=9354, Importe pagado=19945061.96, % Rechazado=0.108082
+//   Hogar: Siniestros=19234, Importe pagado=13022435.21, % Rechazado=0.111677
+//   Salud: Siniestros=17310, Importe pagado=8364472.08, % Rechazado=0.111207
+//   Vida: Siniestros=2934, Importe pagado=11635087.54, % Rechazado=0.112815
 
-// Tokens: 161 filas y 116 medidas _Color ocultas (comprobar en Model view)
-EVALUATE ROW("Filas Tokens", COUNTROWS(Tokens), "Color Seed Brand Primary", [_Color Seed Brand Primary])
-
-// Comparativa interanual (sin filtro de año: referencia = 2025, anterior = 2024)
+// Colores: las medidas de color devuelven un hex leido de Tokens.xlsx
 EVALUATE
 ROW(
-    "Año de referencia", [Año de referencia],
-    "Siniestros año actual", [Siniestros año actual],
-    "Siniestros año anterior", [Siniestros año anterior],
-    "Var. % vs año anterior", [Var. % vs año anterior]
+    "Filas Tokens", COUNTROWS(Tokens),
+    "Color Seed Brand Primary", [_Color Seed Brand Primary],
+    "Color Var. Siniestros", [Color Var. Siniestros],
+    "Color % Pagado por canal", [Color % Pagado por canal],
+    "Fondo % Rechazado", [Fondo % Rechazado]
 )
-// Esperado: 2025, 25086, 24914, +0.0069 (25086/24914 - 1 = 0.006904)
