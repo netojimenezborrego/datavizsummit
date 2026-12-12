@@ -474,7 +474,7 @@ def tooltip_page(key, display, measures, colors, alt):
     """Página de tooltip (320x240): ficha de la celda o barra sobre la que pasa el ratón.
     colors: {medida: medida de color fx} para los valores con color semántico."""
     p = Page(key, display, "", extra={
-        "pageBinding": {"name": "Pod", "type": "Tooltip", "parameters": []},
+        "pageBinding": {"name": hid("binding", key), "type": "Tooltip", "parameters": []},
         "visibility": "HiddenInViewMode", "width": 320, "height": 240,
         "displayOption": "ActualSize"})
     # una tarjeta por valor en rejilla de 2 columnas (la tarjeta multivalor no reparte bien en 320 px)
