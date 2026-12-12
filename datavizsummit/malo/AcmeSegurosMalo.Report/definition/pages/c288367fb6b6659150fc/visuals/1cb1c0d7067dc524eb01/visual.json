@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "1cb1c0d7067dc524eb01",
   "position": {
-    "x": 973,
-    "y": 541,
+    "x": 951,
+    "y": 526,
     "z": 10000,
-    "height": 215,
-    "width": 875,
+    "height": 272,
+    "width": 914,
     "tabOrder": 10000
   },
   "visual": {
@@ -77,7 +77,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3465A4'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -108,7 +108,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#3465A4'"
                     }
                   }
                 }
@@ -119,7 +119,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C6D0E0'"
+                      "Value": "'#BFBFBF'"
                     }
                   }
                 }
@@ -134,7 +134,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courier New'"
+                  "Value": "'Verdana'"
                 }
               }
             },
@@ -150,7 +150,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F5597'"
+                      "Value": "'#255FA8'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
             "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -172,14 +172,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibri'"
+                  "Value": "'Times New Roman'"
                 }
               }
             },
@@ -195,7 +195,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3465A4'"
+                      "Value": "'#00B050'"
                     }
                   }
                 }
@@ -206,6 +206,65 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Días medios de cierre por línea: en ámbar, más lentas que la media'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Courier New'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#255FA8'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -261,7 +320,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E3C72'"
+                      "Value": "'#00B050'"
                     }
                   }
                 }
@@ -277,7 +336,7 @@
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "2D"
                 }
               }
             }

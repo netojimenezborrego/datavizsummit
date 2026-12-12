@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "21dd45866630b7754cc8",
+  "name": "963207e1d487cd1e26f7",
   "position": {
-    "x": 10,
-    "y": 0,
-    "z": 1000,
-    "height": 190,
-    "width": 279,
-    "tabOrder": 1000
+    "x": 151,
+    "y": 26,
+    "z": 2000,
+    "height": 108,
+    "width": 136,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,108 +23,49 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros"
+                  "Property": "% Rechazado medio"
                 }
               },
-              "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Var. Siniestros"
-                }
-              },
-              "queryRef": "Medidas.Var. Siniestros",
-              "nativeQueryRef": "Var. Siniestros"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% Pagado"
-                }
-              },
-              "queryRef": "Medidas.% Pagado",
-              "nativeQueryRef": "% Pagado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% Rechazado"
-                }
-              },
-              "queryRef": "Medidas.% Rechazado",
-              "nativeQueryRef": "% Rechazado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Importe pagado"
-                }
-              },
-              "queryRef": "Medidas.Importe pagado",
-              "nativeQueryRef": "Importe pagado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Días medios de cierre"
-                }
-              },
-              "queryRef": "Medidas.Días medios de cierre",
-              "nativeQueryRef": "Días medios de cierre"
+              "queryRef": "Medidas.% Rechazado medio",
+              "nativeQueryRef": "% Rechazado medio"
             }
           ]
         }
       }
     },
     "objects": {
-      "layout": [
+      "value": [
         {
           "properties": {
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Cards'"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2F5597'"
+                    }
+                  }
                 }
               }
             },
-            "columnCount": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "30D"
                 }
               }
             },
-            "maxTiles": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "'Calibri'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -134,7 +75,7 @@
           }
         }
       ],
-      "value": [
+      "label": [
         {
           "properties": {
             "fontColor": {
@@ -142,7 +83,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#404040'"
                     }
                   }
                 }
@@ -151,21 +92,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "9D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Georgia'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Times New Roman'"
                 }
               }
             }
@@ -190,43 +124,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3465A4'"
+                      "Value": "'#255FA8'"
                     }
                   }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "label": [
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7F7F7F'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Arial'"
                 }
               }
             }
@@ -251,7 +151,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F4E79'"
+                      "Value": "'#255FA8'"
                     }
                   }
                 }
@@ -278,7 +178,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tahoma'"
+                  "Value": "'Arial'"
                 }
               }
             },
@@ -301,7 +201,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F5597'"
+                      "Value": "'#2A5298'"
                     }
                   }
                 }
@@ -332,7 +232,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F4E79'"
+                      "Value": "'#00B050'"
                     }
                   }
                 }
@@ -341,45 +241,14 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "0D"
                 }
               }
             },
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E8EEF5'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "1D"
                 }
               }
             }

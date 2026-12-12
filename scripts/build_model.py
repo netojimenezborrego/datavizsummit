@@ -273,13 +273,24 @@ def main():
         "VAR v = [Días medios de cierre] VAR media = CALCULATE ( [Días medios de cierre], ALLSELECTED ( DimProduct[ProductLine] ) ) "
         "RETURN IF ( v > media, 'Tokens'[_Color Sentiment Warning Base], 'Tokens'[_Color Seed Brand Primary] )",
         "", "Colores", "Warning colour for lines that close slower than the average; brand primary for the rest."))
+    # media de rechazo de la seleccion (año, canal) sobre todas las regiones y lineas:
+    # la misma referencia para el color de la matriz y para su tooltip
+    M.append(measure("% Rechazado medio",
+        "CALCULATE ( [% Rechazado], REMOVEFILTERS ( DimRegion ), REMOVEFILTERS ( DimProduct ) )",
+        "0.0%", "Ratios", "Rejection rate over all regions and product lines, keeping the year and channel filters. Reference for the heatmap."))
+    M.append(measure("Diferencia vs. media",
+        "IF ( NOT ISBLANK ( [% Rechazado] ), ( [% Rechazado] - [% Rechazado medio] ) * 100 )",
+        '"▲ "+0.0" pp";"▼ "-0.0" pp";"= 0 pp"', "Ratios", "Rejection rate minus the average, in percentage points."))
+    M.append(measure("Color Diferencia vs. media",
+        "VAR v = [Diferencia vs. media] RETURN IF ( v > 0, 'Tokens'[_Color Sentiment Negative Base], 'Tokens'[_Color Sentiment Positive Base] )",
+        "", "Colores", "Negative colour above the average rejection rate, positive below it."))
     M.append(measure("Fondo % Rechazado",
-        "VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) "
+        "VAR v = [% Rechazado] VAR media = [% Rechazado medio] "
         "RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= media * 1.08, 'Tokens'[_Color Sentiment Negative Base], "
         "v >= media, 'Tokens'[_Color Sentiment Negative 100], 'Tokens'[_Color Surface Visual] )",
         "", "Colores", "Cell background: strong negative 8% over the average rejection rate, soft negative above it, plain otherwise."))
     M.append(measure("Texto % Rechazado",
-        "VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) "
+        "VAR v = [% Rechazado] VAR media = [% Rechazado medio] "
         "RETURN IF ( v >= media * 1.08, 'Tokens'[_Color Text OnBrand], 'Tokens'[_Color Text Body] )",
         "", "Colores", "Cell text colour that keeps contrast over the background of Fondo % Rechazado."))
     tables["Medidas"] = table_file(

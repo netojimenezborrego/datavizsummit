@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "db1cf0d931307242a1f6",
   "position": {
-    "x": 34,
-    "y": 28,
+    "x": 26,
+    "y": 29,
     "z": 1000,
-    "height": 52,
-    "width": 1229,
+    "height": 53,
+    "width": 1217,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,14 +21,14 @@
                   {
                     "value": "Siniestros: ¿pagamos más y cerramos antes que el año pasado?",
                     "textStyle": {
-                      "fontFamily": "Tahoma",
-                      "fontSize": "17px",
+                      "fontFamily": "Georgia",
+                      "fontSize": "26px",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
+                      "color": "#1F3A5F"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "left"
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -36,31 +36,13 @@
       ]
     },
     "visualContainerObjects": {
-      "background": [
+      "dropShadow": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E8EEF5'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }

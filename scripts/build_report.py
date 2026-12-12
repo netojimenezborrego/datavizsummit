@@ -333,6 +333,7 @@ FILTERS = [("year_slicer", "DimDate", "Year", "Año"),
            ("region_slicer", "DimRegion", "Region", "Región"),
            ("channel_slicer", "DimChannel", "Channel", "Canal")]
 TIP_PAGE = hid("page", "tip")
+TIP_REJ = hid("page", "tip_rej")
 
 
 def band(c1, c2, y, h):
@@ -421,7 +422,7 @@ def page2():
     heatmap(p, "rejection_heatmap", band(1, 13, Y0, hh),
             "% Rechazado por región y línea: en rojo, por encima de la media",
             "Matriz: porcentaje de rechazo por región y línea de producto; las celdas por encima de la media se marcan en rojo.",
-            tip_page=TIP_PAGE)
+            tip_page=TIP_REJ)
     bar_chart(p, "paid_by_channel", band(1, 7, y2, mh), "barChart",
               "% Pagado por canal: el canal más bajo, resaltado",
               ("DimChannel", "Channel", "Canal"), ("% Pagado", "% Pagado"), "Color % Pagado por canal",
@@ -469,28 +470,48 @@ def page3():
     return p
 
 
-def tooltip_page():
-    """Página de tooltip (320x240): ficha de la categoría sobre la que pasa el ratón."""
-    p = Page("tip", "Tooltip ficha", "", extra={
+def tooltip_page(key, display, measures, colors, alt):
+    """Página de tooltip (320x240): ficha de la celda o barra sobre la que pasa el ratón.
+    colors: {medida: medida de color fx} para los valores con color semántico."""
+    p = Page(key, display, "", extra={
         "pageBinding": {"name": "Pod", "type": "Tooltip", "parameters": []},
         "visibility": "HiddenInViewMode", "width": 320, "height": 240,
         "displayOption": "ActualSize"})
-    p.id = TIP_PAGE
-    measures = [("Siniestros", "Siniestros"), ("Var. Siniestros", "vs. año anterior"),
-                ("% Pagado", "% Pagado"), ("% Rechazado", "% Rechazado"),
-                ("Importe pagado", "Importe pagado"), ("Días medios de cierre", "Días de cierre")]
-    p.add("tip_card", (8, 8, 304, 224), {"visualType": "cardVisual"},
-          query={"queryState": {"Data": {"projections": [mproj(m, n) for m, n in measures]}}},
-          objects={
-              "layout": [{"properties": {"style": s("Cards"), "columnCount": lit("2L"),
-                                         "maxTiles": lit("6L")}, "selector": {"id": "default"}}],
-              "value": [{"properties": {"fontSize": num(16)}, "selector": {"id": "default"}},
-                        {"properties": {"fontColor": {"solid": {"color": {"expr": meas_field(
-                            "Medidas", "Color Var. Siniestros")}}}},
-                         "selector": {"metadata": "Medidas.Var. Siniestros"}}],
-              "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}]},
-          vcos=vco(alt="Ficha de tooltip: siniestros, variación, porcentajes, importe y días de cierre."))
+    # una tarjeta por valor en rejilla de 2 columnas (la tarjeta multivalor no reparte bien en 320 px)
+    cols, gap, pad = 2, 8, 8
+    rows = -(-len(measures) // cols)
+    w = (320 - 2 * pad - (cols - 1) * gap) // cols
+    h = (240 - 2 * pad - (rows - 1) * gap) // rows
+    for i, (m, n) in enumerate(measures):
+        x, y = pad + (i % cols) * (w + gap), pad + (i // cols) * (h + gap)
+        value = {"fontSize": num(16)}
+        if m in colors:
+            value["fontColor"] = {"solid": {"color": {"expr": meas_field("Medidas", colors[m])}}}
+        p.add(f"tip_{i}", (x, y, w, h), {"visualType": "cardVisual"},
+              query={"queryState": {"Data": {"projections": [mproj(m, n)]}}},
+              objects={
+                  "value": [{"properties": value, "selector": {"id": "default"}}],
+                  "label": [{"properties": {"text": s(n), "fontSize": num(10)}, "selector": {"id": "default"}}],
+                  "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}],
+},
+              vcos=vco(alt=f"{alt} {n}."))
     return p
+
+
+def tooltip_pages():
+    return [
+        tooltip_page("tip", "Tooltip ficha",
+                     [("Siniestros", "Siniestros"), ("Var. Siniestros", "vs. año anterior"),
+                      ("% Pagado", "% Pagado"), ("% Rechazado", "% Rechazado"),
+                      ("Importe pagado", "Importe pagado"), ("Días medios de cierre", "Días de cierre")],
+                     {"Var. Siniestros": "Color Var. Siniestros"},
+                     "Ficha de tooltip: siniestros, variación, porcentajes, importe y días de cierre."),
+        tooltip_page("tip_rej", "Tooltip rechazo",
+                     [("% Rechazado", "% Rechazado"), ("% Rechazado medio", "Media"),
+                      ("Diferencia vs. media", "Diferencia"), ("Siniestros rechazados", "Rechazados")],
+                     {"Diferencia vs. media": "Color Diferencia vs. media"},
+                     "Ficha de tooltip: porcentaje rechazado de la celda, la media y la diferencia en puntos."),
+    ]
 
 
 # --------------------------------------------------------------------- main
@@ -500,7 +521,7 @@ def write_json(path, obj):
 
 
 def main():
-    pages = [page1(), page2(), page3(), tooltip_page()]
+    pages = [page1(), page2(), page3(), *tooltip_pages()]
 
     # paginas y visuales (se reescriben por completo)
     pages_dir = DEF / "pages"

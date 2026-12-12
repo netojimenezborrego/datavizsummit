@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAFAFA'"
+                    "Value": "'#E8EEF5'"
                   }
                 }
               }

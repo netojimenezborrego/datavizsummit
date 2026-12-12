@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "41630fb0e30de64aae22",
   "position": {
-    "x": 1266,
-    "y": 102,
+    "x": 1268,
+    "y": 100,
     "z": 7000,
-    "height": 80,
-    "width": 644,
+    "height": 89,
+    "width": 611,
     "tabOrder": 7000
   },
   "visual": {
@@ -42,7 +42,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F5597'"
+                      "Value": "'#1E3C72'"
                     }
                   }
                 }
@@ -51,14 +51,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "33D"
+                  "Value": "19D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courier New'"
+                  "Value": "'Comic Sans MS'"
                 }
               }
             },
@@ -83,7 +83,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#404040'"
+                      "Value": "'#7F7F7F'"
                     }
                   }
                 }
@@ -92,7 +92,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "10D"
                 }
               }
             },
@@ -124,7 +124,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F4E79'"
+                      "Value": "'#00B050'"
                     }
                   }
                 }
@@ -142,7 +142,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -151,7 +151,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#255FA8'"
+                      "Value": "'#2E75B6'"
                     }
                   }
                 }
@@ -178,7 +178,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Georgia'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
@@ -201,7 +201,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#C00000'"
                     }
                   }
                 }
@@ -210,7 +210,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }

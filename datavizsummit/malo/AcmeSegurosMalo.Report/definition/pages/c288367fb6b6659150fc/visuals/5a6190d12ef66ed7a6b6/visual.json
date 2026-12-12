@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "5a6190d12ef66ed7a6b6",
   "position": {
-    "x": 26,
-    "y": 42,
+    "x": 20,
+    "y": 43,
     "z": 1000,
-    "height": 61,
-    "width": 1243,
+    "height": 74,
+    "width": 1237,
     "tabOrder": 1000
   },
   "visual": {
@@ -22,9 +22,9 @@
                     "value": "¿Dónde se concentran los rechazos? Producto, región y canal",
                     "textStyle": {
                       "fontFamily": "Times New Roman",
-                      "fontSize": "21px",
+                      "fontSize": "23px",
                       "fontWeight": "normal",
-                      "color": "#00B050"
+                      "color": "#1B4F8F"
                     }
                   }
                 ],
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#70AD47'"
+                      "Value": "'#5B9BD5'"
                     }
                   }
                 }
@@ -60,14 +60,14 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "4D"
                 }
               }
             },
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "2D"
                 }
               }
             }
@@ -99,6 +99,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

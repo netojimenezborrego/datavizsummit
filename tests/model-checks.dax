@@ -69,5 +69,6 @@ ROW(
     "Color Seed Brand Primary", [_Color Seed Brand Primary],
     "Color Var. Siniestros", [Color Var. Siniestros],
     "Color % Pagado por canal", [Color % Pagado por canal],
-    "Fondo % Rechazado", [Fondo % Rechazado]
+    "Fondo % Rechazado", [Fondo % Rechazado],
+    "% Rechazado medio (esperado 0.110126)", [% Rechazado medio]
 )

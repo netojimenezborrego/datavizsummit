@@ -159,12 +159,26 @@ table Medidas
 	measure 'Color Días por línea' = VAR v = [Días medios de cierre] VAR media = CALCULATE ( [Días medios de cierre], ALLSELECTED ( DimProduct[ProductLine] ) ) RETURN IF ( v > media, 'Tokens'[_Color Sentiment Warning Base], 'Tokens'[_Color Seed Brand Primary] )
 		displayFolder: Colores
 
+	/// Rejection rate over all regions and product lines, keeping the year and channel filters. Reference for the heatmap.
+	measure '% Rechazado medio' = CALCULATE ( [% Rechazado], REMOVEFILTERS ( DimRegion ), REMOVEFILTERS ( DimProduct ) )
+		formatString: 0.0%
+		displayFolder: Ratios
+
+	/// Rejection rate minus the average, in percentage points.
+	measure 'Diferencia vs. media' = IF ( NOT ISBLANK ( [% Rechazado] ), ( [% Rechazado] - [% Rechazado medio] ) * 100 )
+		formatString: """▲ ""+0.0"" pp"";""▼ ""-0.0"" pp"";""= 0 pp"""
+		displayFolder: Ratios
+
+	/// Negative colour above the average rejection rate, positive below it.
+	measure 'Color Diferencia vs. media' = VAR v = [Diferencia vs. media] RETURN IF ( v > 0, 'Tokens'[_Color Sentiment Negative Base], 'Tokens'[_Color Sentiment Positive Base] )
+		displayFolder: Colores
+
 	/// Cell background: strong negative 8% over the average rejection rate, soft negative above it, plain otherwise.
-	measure 'Fondo % Rechazado' = VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= media * 1.08, 'Tokens'[_Color Sentiment Negative Base], v >= media, 'Tokens'[_Color Sentiment Negative 100], 'Tokens'[_Color Surface Visual] )
+	measure 'Fondo % Rechazado' = VAR v = [% Rechazado] VAR media = [% Rechazado medio] RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= media * 1.08, 'Tokens'[_Color Sentiment Negative Base], v >= media, 'Tokens'[_Color Sentiment Negative 100], 'Tokens'[_Color Surface Visual] )
 		displayFolder: Colores
 
 	/// Cell text colour that keeps contrast over the background of Fondo % Rechazado.
-	measure 'Texto % Rechazado' = VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) RETURN IF ( v >= media * 1.08, 'Tokens'[_Color Text OnBrand], 'Tokens'[_Color Text Body] )
+	measure 'Texto % Rechazado' = VAR v = [% Rechazado] VAR media = [% Rechazado medio] RETURN IF ( v >= media * 1.08, 'Tokens'[_Color Text OnBrand], 'Tokens'[_Color Text Body] )
 		displayFolder: Colores
 
 	/// Placeholder column so the table can exist.
