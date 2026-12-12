@@ -447,7 +447,7 @@ R.tag = () => `<div class="card"><h2>Guardar la base</h2>
   <p class="lead">Una etiqueta en el commit actual, para volver a él después del ensayo. Hazlo <b>antes</b> de cambiar nada.</p>
   ${cmd(`cd ${q(S.root)}`,"1. Ir a la raíz del repo")}
   ${cmd(`git pull`,"2. Traer lo último",{action:"git_pull"})}
-  ${cmd(`git tag -a base-demo b5e0212 -m "Base antes del ensayo de la demo"`,"3. Etiquetar (b5e0212 es el commit base)",{action:"git_tag"})}
+  ${cmd(`git tag -a base-demo -m "Base antes del ensayo de la demo"`,"3. Etiquetar el último commit (ya incluye este asistente)",{action:"git_tag"})}
   ${cmd(`git push origin base-demo`,"4. Subir la etiqueta",{action:"git_push_tag",then:ok("tagok","ok")})}
   ${msg("info","Si ya existe la etiqueta, <code>git tag</code> dirá <code>already exists</code>: no pasa nada, ya la tienes.")}
   ${checks("tagok",[["ok","Etiqueta creada y subida"]])}

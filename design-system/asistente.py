@@ -26,7 +26,6 @@ ROOT = DS.parent                               # raíz del repo
 PAGE = DS / "asistente-demo.html"
 PY = sys.executable
 TOKEN = secrets.token_urlsafe(24)
-BASE_COMMIT = "b5e0212"
 
 SLUG = re.compile(r"^[A-Za-z0-9_-]+$")
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -176,7 +175,7 @@ ACTIONS = {
     "git_commit":   a_commit,
     "git_push":     lambda p: [(["git", "push"], ROOT)],
     "git_pull":     lambda p: [(["git", "pull"], ROOT)],
-    "git_tag":      lambda p: [(["git", "tag", "-a", "base-demo", BASE_COMMIT, "-m",
+    "git_tag":      lambda p: [(["git", "tag", "-a", "base-demo", "-m",
                                  "Base antes del ensayo de la demo"], ROOT)],
     "git_push_tag": lambda p: [(["git", "push", "origin", "base-demo"], ROOT)],
     "git_revert":   lambda p: [(["git", "revert", "--no-commit", "base-demo..HEAD"], ROOT)],
