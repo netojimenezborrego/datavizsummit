@@ -112,9 +112,8 @@ PASOS = [
      "Instalo el tema en el reporte, hago commit y Actualizar todo.",
      "build.py --client acme --apply", "Cambian textos, ejes y tablas."),
     ("Limpio el reporte malo", "Del desorden al sistema",
-     "Primero un ensayo: me cuenta qué quitaría y no toca nada. Luego pido una copia limpia en otra carpeta "
-     "y abro las dos para ver la diferencia.",
-     "python clean.py --client acme", "El desorden adopta la marca."),
+     "Un ensayo: me cuenta qué quitaría. Luego una copia limpia en otra carpeta, le aplico el tema y abro las dos para comparar.",
+     "clean.py --out · build.py --apply", "Adopta la marca; lo escrito a mano en cuadros de texto sigue ahí."),
 ]
 
 CIERRE = [
