@@ -22,6 +22,7 @@
                     "value": "Cómo se mantiene este reporte: un color, una sola fuente",
                     "textStyle": {
                       "fontSize": "22px",
+                      "color": "#1F3A5F",
                       "fontWeight": "bold"
                     }
                   }

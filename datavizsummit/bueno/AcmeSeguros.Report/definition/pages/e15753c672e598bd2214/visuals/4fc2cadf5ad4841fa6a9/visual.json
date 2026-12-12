@@ -3,11 +3,11 @@
   "name": "4fc2cadf5ad4841fa6a9",
   "position": {
     "x": 32,
-    "y": 292,
-    "z": 10000,
-    "height": 409,
+    "y": 393,
+    "z": 11000,
+    "height": 316,
     "width": 916,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,11 +23,11 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "MonthStart"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "DimDate.MonthStart",
-              "nativeQueryRef": "MonthStart"
+              "queryRef": "DimDate.Month",
+              "nativeQueryRef": "Month"
             }
           ]
         },
@@ -41,38 +41,35 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros"
+                  "Property": "Siniestros año actual"
                 }
               },
-              "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
+              "queryRef": "Medidas.Siniestros año actual",
+              "nativeQueryRef": "Siniestros año actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Siniestros año anterior"
+                }
+              },
+              "queryRef": "Medidas.Siniestros año anterior",
+              "nativeQueryRef": "Siniestros año anterior"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "DimDate"
-                  }
-                },
-                "Property": "MonthStart"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
-      "dataPoint": [
+      "lineStyles": [
         {
           "properties": {
-            "fill": {
+            "strokeColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -90,17 +87,9 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "roles": [
-                  "Category"
-                ]
-              }
-            ]
+            "metadata": "Medidas.Siniestros año actual"
           }
-        }
-      ],
-      "lineStyles": [
+        },
         {
           "properties": {
             "strokeColor": {
@@ -113,9 +102,32 @@
                           "Entity": "Tokens"
                         }
                       },
-                      "Property": "_Color Seed Brand Primary"
+                      "Property": "_Color Neutral 400"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Siniestros año anterior"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -137,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Siniestros por mes'"
+                  "Value": "'Siniestros por mes: año de referencia frente al anterior'"
                 }
               }
             }
@@ -163,7 +175,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de líneas: siniestros por mes de 2024 a 2025.'"
+                  "Value": "'Gráfico de líneas: siniestros de cada mes del año seleccionado frente al mismo mes del año anterior.'"
                 }
               }
             }

@@ -61,6 +61,26 @@ table Medidas
 		formatString: 0.0
 		displayFolder: Tiempos
 
+	/// Year selected in the slicer; with no selection, the latest year in the data.
+	measure 'Año de referencia' = SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ) ) )
+		formatString: 0
+		displayFolder: Comparativa
+
+	/// Claims in the reference year, keeping the month on the axis.
+	measure 'Siniestros año actual' = VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
+		formatString: #,##0
+		displayFolder: Comparativa
+
+	/// Claims in the year before the reference year, same month.
+	measure 'Siniestros año anterior' = VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: Comparativa
+
+	/// Change in claims against the previous year. Blank when there is no previous year.
+	measure 'Var. % vs año anterior' = DIVIDE ( [Siniestros año actual] - [Siniestros año anterior], [Siniestros año anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparativa
+
 	/// Placeholder column so the table can exist.
 	column Columna
 		dataType: int64

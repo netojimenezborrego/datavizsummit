@@ -5,7 +5,7 @@
     "x": 32,
     "y": 119,
     "z": 3000,
-    "height": 143,
+    "height": 76,
     "width": 446,
     "tabOrder": 3000
   },
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -75,7 +75,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtro de lista por año.'"
+                  "Value": "'Filtro desplegable por año.'"
                 }
               }
             }
@@ -116,6 +116,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Year",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

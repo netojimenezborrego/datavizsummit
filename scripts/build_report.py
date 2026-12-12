@@ -111,7 +111,7 @@ class Page:
         self.visuals = []
         self.z = 0
 
-    def add(self, vid, rect, body, vcos=None, query=None, objects=None, tab=None):
+    def add(self, vid, rect, body, vcos=None, query=None, objects=None, tab=None, sync=None):
         x, y, w, h = rect
         self.z += 1000
         visual = dict(body)
@@ -121,6 +121,8 @@ class Page:
             visual["objects"] = objects
         if vcos:
             visual["visualContainerObjects"] = vcos
+        if sync:
+            visual["syncGroup"] = {"groupName": sync, "fieldChanges": True, "filterChanges": True}
         self.visuals.append({
             "$schema": VISUAL_SCHEMA,
             "name": hid(self.key, vid),
@@ -131,8 +133,10 @@ class Page:
 
 
 # ------------------------------------------------------------- componentes
-def textbox(page, vid, rect, text, size="20px", bold=False):
+def textbox(page, vid, rect, text, size="20px", bold=False, color=None):
     run = {"value": text, "textStyle": {"fontSize": size}}
+    if color:
+        run["textStyle"]["color"] = color
     if bold:
         run["textStyle"]["fontWeight"] = "bold"
     page.add(vid, rect, {"visualType": "textbox"},
@@ -141,7 +145,7 @@ def textbox(page, vid, rect, text, size="20px", bold=False):
 
 
 def title_box(page, rect):
-    textbox(page, "page_title", rect, page.title, size="22px", bold=True)
+    textbox(page, "page_title", rect, page.title, size="22px", bold=True, color=TITLE_COLOR)
 
 
 def navigator(page, rect):
@@ -150,12 +154,12 @@ def navigator(page, rect):
                           "Detalle de rechazos y Mantenimiento."))
 
 
-def slicer(page, vid, rect, table, column, mode, label, alt):
+def slicer(page, vid, rect, table, column, mode, label, alt, sync=None):
     page.add(vid, rect, {"visualType": "slicer"},
              query={"queryState": {"Values": {"projections": [proj("col", table, column)]}}},
              objects={"data": [{"properties": {"mode": s(mode)}}],
                       "header": [{"properties": {"show": boolean(True), "text": s(label)}}]},
-             vcos=vco(alt=alt, padding=8))
+             vcos=vco(alt=alt, padding=8), sync=sync)
 
 
 def kpi(page, vid, rect, measure, context, color_measure, alt):
@@ -174,16 +178,20 @@ def kpi(page, vid, rect, measure, context, color_measure, alt):
                    "visualTooltip": [{"properties": {"show": boolean(True)}}]})
 
 
-def line_chart(page, vid, rect, title, cat, meas, color_measure, alt):
+def line_chart(page, vid, rect, title, cat, meas, color_now, color_prev, alt):
+    """Dos series: año de referencia (fx marca) y año anterior (fx neutro)."""
+    now, prev = meas
     page.add(vid, rect, {"visualType": "lineChart"},
              query={"queryState": {
                  "Category": {"projections": [proj("col", *cat)]},
-                 "Y": {"projections": [mproj(meas)]}},
-                 "sortDefinition": sort_def(cat[0], cat[1], "col", "Ascending")},
+                 "Y": {"projections": [mproj(now), mproj(prev)]}}},
              objects={
-                 "dataPoint": [{"properties": {"fill": fx_color(color_measure)},
-                                "selector": {"data": [{"roles": ["Category"]}]}}],
-                 "lineStyles": [{"properties": {"strokeColor": fx_color(color_measure)}}]},
+                 "lineStyles": [
+                     {"properties": {"strokeColor": fx_color(color_now)},
+                      "selector": {"metadata": f"Medidas.{now}"}},
+                     {"properties": {"strokeColor": fx_color(color_prev)},
+                      "selector": {"metadata": f"Medidas.{prev}"}}],
+                 "legend": [{"properties": {"show": boolean(True), "position": s("Top")}}]},
              vcos=vco(title=title, alt=alt))
 
 
@@ -215,8 +223,8 @@ def heatmap(page, vid, rect, title, alt):
     gradient = {"solid": {"color": {"expr": {"FillRule": {
         "Input": {"SelectRef": {"ExpressionName": f"Medidas.{measure}"}},
         "FillRule": {"linearGradient2": {
-            "min": {"color": {"Literal": {"Value": "'#F4E4E4'"}}},
-            "max": {"color": {"Literal": {"Value": "'#B34E4E'"}}},
+            "min": {"color": {"Literal": {"Value": "'#E3E5E8'"}}},
+            "max": {"color": {"Literal": {"Value": "'#1F3A5F'"}}},
             "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}}
     page.add(vid, rect, {"visualType": "pivotTable"},
              query={"queryState": {
@@ -235,22 +243,38 @@ def heatmap(page, vid, rect, title, alt):
 
 # ------------------------------------------------------------------ paginas
 NAV = "Resumen | Detalle de rechazos | Mantenimiento"
+TITLE_COLOR = "#1F3A5F"  # text.heading del tema: mismo color que los titulos de visual
+FILTER_H = 76
+Y_FILTERS = MARGIN + round(RH) + GUTTER           # fila de filtros, igual en todas las paginas
+Y0 = Y_FILTERS + FILTER_H + GUTTER                # arranque del contenido
+BOTTOM = H - MARGIN
+FILTERS = [("year_slicer", "DimDate", "Year", "Año"),
+           ("line_slicer", "DimProduct", "ProductLine", "Línea de producto"),
+           ("region_slicer", "DimRegion", "Region", "Región"),
+           ("channel_slicer", "DimChannel", "Channel", "Canal")]
+
+
+def band(c1, c2, y, h):
+    x1, _, w, _ = region(c1, 1, c2, 2)
+    return x1, y, w, h
+
+
+def filter_row(p):
+    """Mismos cuatro desplegables, misma posicion y mismo estilo en cada pagina."""
+    x, _, w, _ = region(1, 1, 13, 2)
+    sw = round((w - 3 * GUTTER) / 4)
+    for i, (vid, t, c, label) in enumerate(FILTERS):
+        slicer(p, vid, (x + i * (sw + GUTTER), Y_FILTERS, sw, FILTER_H), t, c, "Dropdown", label,
+               f"Filtro desplegable por {label.lower()}.", sync=c)
 
 
 def page1():
     p = Page("p1", "Resumen", "Siniestros 2024-2025: ¿cuánto se paga y cuánto tarda en cerrarse?")
-    title_box(p, region(1, 1, 6, 2))
-    navigator(p, region(6, 1, 9, 2))
-    # tres segmentaciones en linea dentro de la region `filters`
-    fx, fy, fw, _ = region(9, 1, 13, 2)
-    sw = round((fw - 2 * GUTTER) / 3)
-    for i, (vid, t, c, label) in enumerate([
-            ("year_slicer", "DimDate", "Year", "Año"),
-            ("line_slicer", "DimProduct", "ProductLine", "Línea de producto"),
-            ("region_slicer", "DimRegion", "Region", "Región")]):
-        slicer(p, vid, (fx + i * (sw + GUTTER), fy, sw, 80), t, c, "Dropdown", label,
-               f"Filtro desplegable por {label.lower()}.")
-    kx, ky, kw, kh = region(1, 2, 13, 4)
+    title_box(p, region(1, 1, 9, 2))
+    navigator(p, region(9, 1, 13, 2))
+    filter_row(p)
+    kh = 150
+    kx, _, kw, _ = region(1, 1, 13, 2)
     cw4 = round((kw - 3 * GUTTER) / 4)
     specs = [
         ("kpi_claims", "Siniestros", "Siniestros abiertos", "_Color Seed Brand Primary",
@@ -264,19 +288,24 @@ def page1():
          "Tarjeta: días medios de cierre; el tooltip muestra los días de los siniestros pagados."),
     ]
     for i, (vid, m, ctx, colr, alt) in enumerate(specs):
-        kpi(p, vid, (kx + i * (cw4 + GUTTER), ky, cw4, kh), m, ctx, colr, alt)
-    line_chart(p, "claims_trend", region(1, 4, 7, 9), "Siniestros por mes",
-               ("DimDate", "MonthStart"), "Siniestros", "_Color Seed Brand Primary",
-               "Gráfico de líneas: siniestros por mes de 2024 a 2025.")
-    bar_chart(p, "claims_by_line", region(7, 4, 13, 9), "barChart", "Siniestros por línea de producto",
+        kpi(p, vid, (kx + i * (cw4 + GUTTER), Y0, cw4, kh), m, ctx, colr, alt)
+    y2 = Y0 + kh + GUTTER
+    mid = y2 + round((BOTTOM - y2 - GUTTER) * 0.5)
+    line_chart(p, "claims_trend", band(1, 7, y2, mid - y2),
+               "Siniestros por mes: año de referencia frente al anterior",
+               ("DimDate", "Month"), ["Siniestros año actual", "Siniestros año anterior"],
+               "_Color Seed Brand Primary", "_Color Neutral 400",
+               "Gráfico de líneas: siniestros de cada mes del año seleccionado frente al mismo mes del año anterior.")
+    bar_chart(p, "claims_by_line", band(7, 13, y2, mid - y2), "barChart", "Siniestros por línea de producto",
               ("DimProduct", "ProductLine"), "Siniestros", "_Color Seed Brand Primary",
               "Gráfico de barras: siniestros por línea de producto, de mayor a menor.")
-    table(p, "product_detail", region(1, 9, 13, 13), "Detalle por producto", [
+    table(p, "product_detail", band(1, 13, mid + GUTTER, BOTTOM - mid - GUTTER), "Detalle por producto", [
         ("col", "DimProduct", "ProductName"), ("meas", "Medidas", "Siniestros"),
-        ("meas", "Medidas", "Importe reclamado"), ("meas", "Medidas", "Importe pagado"),
+        ("meas", "Medidas", "Siniestros año anterior"), ("meas", "Medidas", "Var. % vs año anterior"),
+        ("meas", "Medidas", "Importe pagado"),
         ("meas", "Medidas", "% Pagado"), ("meas", "Medidas", "Días medios de cierre")],
         ("Medidas", "Siniestros", "meas", "Descending"),
-        "Tabla: siniestros, importes, porcentaje pagado y días de cierre por producto.")
+        "Tabla: siniestros, variación frente al año anterior, importe pagado, porcentaje pagado y días de cierre por producto.")
     return p
 
 
@@ -285,27 +314,20 @@ def page2():
              "¿Dónde se concentran los rechazos? Producto, región y canal")
     title_box(p, region(1, 1, 9, 2))
     navigator(p, region(9, 1, 13, 2))
-    rx, ry, rw, rh = region(1, 2, 4, 13)
-    items = [("year_slicer", "DimDate", "Year", "Año", 2),
-             ("line_slicer", "DimProduct", "ProductLine", "Línea de producto", 4),
-             ("region_slicer", "DimRegion", "Region", "Región", 6),
-             ("channel_slicer", "DimChannel", "Channel", "Canal", 4)]
-    weights = [n + 2 for *_, n in items]
-    avail = rh - 3 * GUTTER
-    y = ry
-    for (vid, t, c, label, _), wgt in zip(items, weights):
-        h = round(avail * wgt / sum(weights))
-        slicer(p, vid, (rx, y, rw, h), t, c, "Basic", label, f"Filtro de lista por {label.lower()}.")
-        y += h + GUTTER
-    heatmap(p, "rejection_heatmap", region(4, 2, 13, 6), "% Rechazado por región y línea de producto",
+    filter_row(p)
+    hh = round((BOTTOM - Y0 - 2 * GUTTER) * 0.36)
+    y2 = Y0 + hh + GUTTER
+    mh = round((BOTTOM - Y0 - 2 * GUTTER) * 0.30)
+    y3 = y2 + mh + GUTTER
+    heatmap(p, "rejection_heatmap", band(1, 13, Y0, hh), "% Rechazado por región y línea de producto",
             "Matriz: porcentaje de rechazo por región y línea de producto; más oscuro significa más rechazo.")
-    bar_chart(p, "paid_by_channel", region(4, 6, 8, 9), "barChart", "% Pagado por canal",
-              ("DimChannel", "Channel"), "% Pagado", "_Color Sentiment Positive Base",
+    bar_chart(p, "paid_by_channel", band(1, 7, y2, mh), "barChart", "% Pagado por canal",
+              ("DimChannel", "Channel"), "% Pagado", "_Color Seed Brand Primary",
               "Gráfico de barras: porcentaje de siniestros pagados por canal.")
-    bar_chart(p, "days_by_line", region(8, 6, 13, 9), "columnChart", "Días medios de cierre por línea",
-              ("DimProduct", "ProductLine"), "Días medios de cierre", "_Color Sentiment Warning Base",
+    bar_chart(p, "days_by_line", band(7, 13, y2, mh), "columnChart", "Días medios de cierre por línea",
+              ("DimProduct", "ProductLine"), "Días medios de cierre", "_Color Seed Brand Primary",
               "Gráfico de columnas: días medios de cierre por línea de producto.")
-    table(p, "product_table", region(4, 9, 13, 13), "Productos con más importe y rechazos", [
+    table(p, "product_table", band(1, 13, y3, BOTTOM - y3), "Productos con más importe y rechazos", [
         ("col", "DimProduct", "ProductName"), ("meas", "Medidas", "Siniestros"),
         ("meas", "Medidas", "Importe reclamado"), ("meas", "Medidas", "Importe pagado"),
         ("meas", "Medidas", "% Rechazado")],

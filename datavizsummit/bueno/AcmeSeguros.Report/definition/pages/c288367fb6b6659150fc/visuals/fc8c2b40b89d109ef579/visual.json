@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "fc8c2b40b89d109ef579",
   "position": {
-    "x": 32,
-    "y": 286,
+    "x": 502,
+    "y": 119,
     "z": 4000,
-    "height": 214,
+    "height": 76,
     "width": 446,
     "tabOrder": 4000
   },
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -75,7 +75,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtro de lista por línea de producto.'"
+                  "Value": "'Filtro desplegable por línea de producto.'"
                 }
               }
             }
@@ -116,6 +116,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "ProductLine",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

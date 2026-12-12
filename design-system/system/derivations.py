@@ -346,9 +346,8 @@ def build_graph(cfg):
     put('state.focus', highlight, 'brand.highlight')
 
     # --- components (what the schema maps into the JSON)
-    put('slicer.header.background', T['surface.brand'], 'surface.brand')
-    put('slicer.header.foreground', T['text.onBrand'],
-        'text.onBrand - fixes the long-standing 1.83:1 failure')
+    put('slicer.header.background', T['surface.visual'], 'surface.visual - the header is a plain label, not a coloured band')
+    put('slicer.header.foreground', T['text.heading'], 'text.heading')
     put('slicer.item.foreground', T['text.body'], 'text.body')
     put('slicer.item.background', T['surface.visual'], 'surface.visual')
     put('table.header.background', T['surface.brand'], 'surface.brand')

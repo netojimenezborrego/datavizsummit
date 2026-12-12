@@ -6,7 +6,7 @@
     "y": 32,
     "z": 1000,
     "height": 63,
-    "width": 759,
+    "width": 1229,
     "tabOrder": 1000
   },
   "visual": {
@@ -22,6 +22,7 @@
                     "value": "Siniestros 2024-2025: ¿cuánto se paga y cuánto tarda en cerrarse?",
                     "textStyle": {
                       "fontSize": "22px",
+                      "color": "#1F3A5F",
                       "fontWeight": "bold"
                     }
                   }

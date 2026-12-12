@@ -43,3 +43,13 @@ ORDER BY DimProduct[ProductLine]
 
 // Tokens: 161 filas y 116 medidas _Color ocultas (comprobar en Model view)
 EVALUATE ROW("Filas Tokens", COUNTROWS(Tokens), "Color Seed Brand Primary", [_Color Seed Brand Primary])
+
+// Comparativa interanual (sin filtro de año: referencia = 2025, anterior = 2024)
+EVALUATE
+ROW(
+    "Año de referencia", [Año de referencia],
+    "Siniestros año actual", [Siniestros año actual],
+    "Siniestros año anterior", [Siniestros año anterior],
+    "Var. % vs año anterior", [Var. % vs año anterior]
+)
+// Esperado: 2025, 25086, 24914, +0.0069 (25086/24914 - 1 = 0.006904)

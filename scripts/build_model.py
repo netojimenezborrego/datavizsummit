@@ -222,6 +222,17 @@ def main():
     M.append(measure("% Abierto", "DIVIDE ( [Siniestros abiertos], [Siniestros] )", "0.0%", "Ratios", "Share of claims still Abierto, by number of claims."))
     M.append(measure("Días medios de cierre", "AVERAGE ( %s[DaysToClose] )" % f, "0.0", "Tiempos", "Average days to close. Open claims have no value and are left out."))
     M.append(measure("Días medios de cierre (pagados)", "CALCULATE ( [Días medios de cierre], %s[Status] = \"Pagado\" )" % f, "0.0", "Tiempos", "Average days to close for claims that ended Pagado."))
+    ref = "SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ) ) )"
+    M.append(measure("Año de referencia", ref, "0", "Comparativa", "Year selected in the slicer; with no selection, the latest year in the data."))
+    M.append(measure("Siniestros año actual",
+        "VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )",
+        "#,##0", "Comparativa", "Claims in the reference year, keeping the month on the axis."))
+    M.append(measure("Siniestros año anterior",
+        "VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1 )",
+        "#,##0", "Comparativa", "Claims in the year before the reference year, same month."))
+    M.append(measure("Var. % vs año anterior",
+        "DIVIDE ( [Siniestros año actual] - [Siniestros año anterior], [Siniestros año anterior] )",
+        "+0.0%;-0.0%;0.0%", "Comparativa", "Change in claims against the previous year. Blank when there is no previous year."))
     tables["Medidas"] = table_file(
         "Medidas", "Measures of the claims model. It holds no data.",
         "\n".join(M) + "\n" + col("Columna", "int64", hidden=True, fmt="0", desc="Placeholder column so the table can exist."),

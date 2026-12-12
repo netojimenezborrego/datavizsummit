@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "2806a30086229262d518",
   "position": {
-    "x": 40,
-    "y": 834,
+    "x": 1450,
+    "y": 119,
     "z": 6000,
-    "height": 202,
+    "height": 64,
     "width": 425,
     "tabOrder": 6000
   },
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -273,6 +273,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Channel",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

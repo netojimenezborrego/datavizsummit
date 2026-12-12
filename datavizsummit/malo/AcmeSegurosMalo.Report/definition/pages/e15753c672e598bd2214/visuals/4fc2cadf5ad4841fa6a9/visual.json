@@ -3,11 +3,11 @@
   "name": "4fc2cadf5ad4841fa6a9",
   "position": {
     "x": 35,
-    "y": 279,
-    "z": 10000,
-    "height": 430,
+    "y": 380,
+    "z": 11000,
+    "height": 337,
     "width": 940,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,11 +23,11 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "MonthStart"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "DimDate.MonthStart",
-              "nativeQueryRef": "MonthStart"
+              "queryRef": "DimDate.Month",
+              "nativeQueryRef": "Month"
             }
           ]
         },
@@ -41,51 +41,31 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros"
+                  "Property": "Siniestros año actual"
                 }
               },
-              "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
+              "queryRef": "Medidas.Siniestros año actual",
+              "nativeQueryRef": "Siniestros año actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Siniestros año anterior"
+                }
+              },
+              "queryRef": "Medidas.Siniestros año anterior",
+              "nativeQueryRef": "Siniestros año anterior"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "DimDate"
-                  }
-                },
-                "Property": "MonthStart"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#3465A4'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
       "lineStyles": [
         {
           "properties": {
@@ -104,6 +84,43 @@
               "expr": {
                 "Literal": {
                   "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3465A4'"
+                    }
+                  }
                 }
               }
             }
@@ -243,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Siniestros por mes'"
+                  "Value": "'Siniestros por mes: año de referencia frente al anterior'"
                 }
               }
             },

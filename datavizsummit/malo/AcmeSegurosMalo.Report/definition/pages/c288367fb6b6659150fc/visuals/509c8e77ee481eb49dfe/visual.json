@@ -5,7 +5,7 @@
     "x": 39,
     "y": 118,
     "z": 3000,
-    "height": 126,
+    "height": 59,
     "width": 452,
     "tabOrder": 3000
   },
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -267,6 +267,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Year",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

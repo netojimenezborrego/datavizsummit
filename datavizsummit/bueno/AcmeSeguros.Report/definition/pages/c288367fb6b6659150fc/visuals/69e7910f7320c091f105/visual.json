@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "69e7910f7320c091f105",
   "position": {
-    "x": 502,
-    "y": 465,
+    "x": 32,
+    "y": 524,
     "z": 8000,
-    "height": 236,
-    "width": 603,
+    "height": 234,
+    "width": 916,
     "tabOrder": 8000
   },
   "visual": {
@@ -82,7 +82,7 @@
                           "Entity": "Tokens"
                         }
                       },
-                      "Property": "_Color Sentiment Positive Base"
+                      "Property": "_Color Seed Brand Primary"
                     }
                   }
                 }

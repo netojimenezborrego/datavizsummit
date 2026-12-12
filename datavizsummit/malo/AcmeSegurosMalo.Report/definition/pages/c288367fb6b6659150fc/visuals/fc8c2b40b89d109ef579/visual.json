@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "fc8c2b40b89d109ef579",
   "position": {
-    "x": 36,
-    "y": 278,
+    "x": 506,
+    "y": 111,
     "z": 4000,
-    "height": 199,
+    "height": 61,
     "width": 456,
     "tabOrder": 4000
   },
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -229,6 +229,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "ProductLine",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

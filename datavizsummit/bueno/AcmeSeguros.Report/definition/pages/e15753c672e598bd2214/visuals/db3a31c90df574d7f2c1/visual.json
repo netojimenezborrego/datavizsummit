@@ -3,11 +3,11 @@
   "name": "db3a31c90df574d7f2c1",
   "position": {
     "x": 32,
-    "y": 725,
-    "z": 12000,
-    "height": 323,
+    "y": 733,
+    "z": 13000,
+    "height": 315,
     "width": 1856,
-    "tabOrder": 12000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -51,11 +51,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Importe reclamado"
+                  "Property": "Siniestros año anterior"
                 }
               },
-              "queryRef": "Medidas.Importe reclamado",
-              "nativeQueryRef": "Importe reclamado"
+              "queryRef": "Medidas.Siniestros año anterior",
+              "nativeQueryRef": "Siniestros año anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. % vs año anterior"
+                }
+              },
+              "queryRef": "Medidas.Var. % vs año anterior",
+              "nativeQueryRef": "Var. % vs año anterior"
             },
             {
               "field": {
@@ -182,7 +196,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla: siniestros, importes, porcentaje pagado y días de cierre por producto.'"
+                  "Value": "'Tabla: siniestros, variación frente al año anterior, importe pagado, porcentaje pagado y días de cierre por producto.'"
                 }
               }
             }

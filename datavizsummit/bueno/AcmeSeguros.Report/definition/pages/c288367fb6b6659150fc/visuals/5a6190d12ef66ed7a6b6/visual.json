@@ -22,6 +22,7 @@
                     "value": "¿Dónde se concentran los rechazos? Producto, región y canal",
                     "textStyle": {
                       "fontSize": "22px",
+                      "color": "#1F3A5F",
                       "fontWeight": "bold"
                     }
                   }
