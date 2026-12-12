@@ -474,6 +474,7 @@ def tooltip_page(key, display, measures, colors, alt):
     """Página de tooltip (320x240): ficha de la celda o barra sobre la que pasa el ratón.
     colors: {medida: medida de color fx} para los valores con color semántico."""
     p = Page(key, display, "", extra={
+        "type": "Tooltip",
         "pageBinding": {"name": hid("binding", key), "type": "Tooltip", "parameters": []},
         "visibility": "HiddenInViewMode", "width": 320, "height": 240,
         "displayOption": "ActualSize"})

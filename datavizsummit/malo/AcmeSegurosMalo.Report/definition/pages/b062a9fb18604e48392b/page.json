@@ -5,6 +5,7 @@
   "displayOption": "ActualSize",
   "height": 240,
   "width": 320,
+  "type": "Tooltip",
   "pageBinding": {
     "name": "bfcc7f829d0e3abb2892",
     "type": "Tooltip",
