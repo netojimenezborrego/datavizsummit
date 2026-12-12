@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de la demo</title>
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#1A2433; --body:#4E555F; --muted:#6D7785;
+  --line:#E3E5E8; --brand:#1F3A5F; --accent:#2E86AB; --hi:#F18F01;
+  --ok:#308C9A; --bad:#B34E4E; --warn:#B9791F; --code:#0F1B2B; --codeink:#E6EDF5;
+  --chip:#EEF3F8; --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B; --surface:#171E28; --ink:#E8EDF3; --body:#C3CBD5; --muted:#8C97A5;
+    --line:#2A3441; --brand:#8FB3E0; --accent:#5DB3D5; --hi:#F5A83A;
+    --ok:#5BB8C4; --bad:#E07C7C; --warn:#E3B04F; --code:#0A0F15; --codeink:#E6EDF5; --chip:#1F2935;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B; --surface:#171E28; --ink:#E8EDF3; --body:#C3CBD5; --muted:#8C97A5;
+  --line:#2A3441; --brand:#8FB3E0; --accent:#5DB3D5; --hi:#F5A83A;
+  --ok:#5BB8C4; --bad:#E07C7C; --warn:#E3B04F; --code:#0A0F15; --codeink:#E6EDF5; --chip:#1F2935;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:19px;color:var(--ink)}
+header .sub{color:var(--muted);font-size:13px}
+header .sp{flex:1}
+.wrap{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1180px;margin:24px auto;padding:0 16px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+nav.steps{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;align-self:start;position:sticky;top:16px}
+nav.steps h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 8px 10px}
+nav.steps button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--body);padding:8px;border-radius:8px;font:inherit;cursor:pointer}
+nav.steps button:hover{background:var(--chip)}
+nav.steps button.on{background:var(--chip);color:var(--ink);font-weight:600}
+nav.steps .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+nav.steps .done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+main{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+.card h2{margin:0 0 4px;color:var(--ink);font-size:21px}
+.card h3{margin:22px 0 8px;color:var(--ink);font-size:16px}
+.lead{color:var(--muted);margin:0 0 16px}
+.q{font-weight:600;color:var(--ink);margin:18px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+:root[data-theme="dark"] .opt.sel{color:#0F141B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .opt.sel{color:#0F141B}}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.task{display:flex;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;align-items:flex-start}
+.task:hover{border-color:var(--accent)}
+.task input{margin-top:3px;accent-color:var(--brand)}
+.task b{color:var(--ink);display:block}
+.task small{color:var(--muted)}
+label.f{display:block;font-weight:600;color:var(--ink);margin:14px 0 6px}
+input[type=text],select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:14px Consolas,"Cascadia Mono",monospace}
+input[type=text]:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.hint code,.lead code,p code,li code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:13px;color:var(--ink)}
+.msg{border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px;border-left:4px solid}
+.msg.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.msg.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.msg.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.msg.info{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.cmd{position:relative;background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 90px 12px 14px;margin:8px 0;font:13.5px/1.5 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-all}
+.cmd .lbl{display:block;color:#8FA3BA;font-family:"Segoe UI",sans-serif;font-size:12px;margin-bottom:4px}
+.cmd .acts{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.cmd button{border:0;border-radius:6px;padding:5px 10px;background:#3A4A5E;color:#fff;font:12px "Segoe UI",sans-serif;cursor:pointer}
+.cmd button.run{background:#2E86AB;font-weight:600}
+.cmd button:disabled{opacity:.6;cursor:wait}
+.cmd button.copied{background:#308C9A}
+.api .cmd.runnable{padding-right:190px}
+pre.out{margin:-4px 0 10px;background:var(--chip);color:var(--ink);border-radius:0 0 8px 8px;border-left:4px solid var(--muted);padding:10px 14px;font:12.5px/1.45 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+pre.out.ok{border-color:var(--ok)} pre.out.bad{border-color:var(--bad)}
+.badge{font-size:12px;border-radius:999px;padding:4px 10px;background:var(--chip);color:var(--muted)}
+.badge.on{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ink)}
+ol.steps-list{padding-left:20px} ol.steps-list li{margin:6px 0}
+.checks label{display:flex;gap:10px;align-items:center;margin:8px 0;color:var(--ink);cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ok)}
+.foot{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 18px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+.btn.pri{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#0F141B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.pri{color:#0F141B}}
+.btn.sec{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.colors{display:grid;gap:12px}
+.crow{display:grid;grid-template-columns:28px 1fr;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:12px}
+.crow.on{border-color:var(--accent)}
+.crow input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);margin-top:3px}
+.crow b{color:var(--ink)}
+.cedit{display:none;margin-top:10px;gap:10px;align-items:center;flex-wrap:wrap}
+.crow.on .cedit{display:flex}
+.sw{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);cursor:pointer;padding:0}
+.hexin{width:120px!important}
+.ratio{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--chip);color:var(--ink)}
+.cur{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin:0 4px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+small.k{color:var(--muted)}
+.kbd{font:12px Consolas,monospace;background:var(--chip);border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--ink)}
+.themebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Asistente de la demo · Design System en Power BI</h1>
+    <div class="sub" id="subt">Te pregunta, valida y te prepara cada comando.</div>
+  </div>
+  <div class="sp"></div>
+  <span class="badge" id="badge"></span>
+  <button class="themebtn" id="reset" title="Empezar de cero">Empezar de cero</button>
+  <button class="themebtn" id="mode" title="Cambiar claro/oscuro">◐</button>
+</header>
+
+<div class="wrap">
+  <nav class="steps" id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ datos */
+const CLIENTS = ["acme","example-red","example-yellow","example-dark","reference"];
+const ACME = {primary:"#1F3A5F",accent:"#2E86AB",highlight:"#F18F01",base:"#FFFFFF",negative:"#B34E4E",positive:"#308C9A",warning:"#E59F3B"};
+const COLORS = [
+  {k:"primary",  name:"Primario de marca",  yaml:"primary",  impact:"Por Fx (Excel): KPI de Siniestros, línea del año, barras por línea, barras y columnas de Detalle. Por tema: cabeceras de tabla, títulos, navegador. También tiñe los grises (los neutros salen de aquí).",
+   presets:["#7A1F3D","#1B5E4B","#4B2E83","#0B4F6C","#1F3A5F"]},
+  {k:"accent",   name:"Acento",             yaml:"accent",   impact:"Por Fx: KPI de Importe pagado. Por tema: selección, enlaces y la segunda serie por defecto.",
+   presets:["#2E86AB","#C2185B","#00897B","#6A4C93"]},
+  {k:"highlight",name:"Realce",             yaml:"highlight",impact:"Por Fx: el canal con menor % pagado en Detalle. Por tema: foco y énfasis puntual.",
+   presets:["#F18F01","#E63946","#8338EC","#06A77D"]},
+  {k:"base",     name:"Fondo (surface base)",yaml:"base",    impact:"Todo el lienzo. Un valor oscuro invierte el sistema entero (modo oscuro). Úsalo solo si quieres enseñar ese efecto.",
+   presets:["#FFFFFF","#F7F5F0","#14181F"]},
+  {k:"negative", name:"Sentimiento negativo",yaml:"negative",impact:"Por Fx: rojos de la matriz de rechazos, variaciones malas en KPIs y tabla, diferencia en el tooltip.",
+   presets:["#B34E4E","#C0392B","#9B2242","#D1495B"]},
+  {k:"positive", name:"Sentimiento positivo",yaml:"positive",impact:"Por Fx: KPI de % Pagado, variaciones buenas en KPIs y tabla.",
+   presets:["#308C9A","#2E7D32","#1B998B","#3A86FF"]},
+  {k:"warning",  name:"Aviso",               yaml:"warning", impact:"Por Fx: KPI de Días de cierre y las líneas más lentas que la media en Detalle.",
+   presets:["#E59F3B","#D97706","#C9A227","#E76F51"]},
+];
+const TASKS = [
+  {k:"deps",  t:"Dependencias",          d:"Comprobar o instalar Python y paquetes"},
+  {k:"color", t:"Cambiar colores",       d:"Elegir qué color y cuál nuevo; editar el YAML"},
+  {k:"build", t:"Generar el sistema",    d:"build.py: tema, Excel, medidas y documentación"},
+  {k:"excel", t:"Excel → Lakehouse",     d:"Subir Tokens.xlsx y actualizar el modelo (vía Fx)"},
+  {k:"theme", t:"Aplicar el tema",       d:"En Desktop o con código (--apply)"},
+  {k:"clean", t:"Limpiar un reporte",    d:"Ensayo, copia limpia o en sitio"},
+  {k:"git",   t:"Commit y Actualizar todo",d:"Subir los cambios y sincronizar el workspace"},
+  {k:"tag",   t:"Guardar la base",       d:"Etiqueta base-demo para volver luego"},
+  {k:"revert",t:"Volver a la base",      d:"Deshacer el ensayo y dejar el azul"},
+];
+const DEFAULT_TASKS = ["deps","color","build","excel","theme","clean","git"];
+
+/* ----------------------------------------------------------------- estado */
+const KEY = "dvf-asistente-demo-v1";
+const API = window.DVF_API || null;   /* lo inyecta asistente.py */
+let S = load() || fresh();
+if(API){ S.root = API.root; }
+const RUNS = {}, OUT = {}, BUSY = {};
+function setChk(n,k){ S.a[n]=S.a[n]||{}; S.a[n][k]=true; }
+function fresh(){ return {step:"setup", root:"", client:"acme", clientOther:"", tasks:[...DEFAULT_TASKS],
+  done:{}, a:{}, colors:{}, picked:[] }; }
+function load(){ try{ const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* --------------------------------------------------------------- utilidades */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function client(){ return S.client==="otro" ? (S.clientOther||"").trim() : S.client; }
+
+/* Normaliza una ruta de Windows y dice qué está mal. */
+function checkPath(raw, {mustNotBe, kind}={}){
+  let p = (raw||"").trim();
+  const out = {ok:true, p:"", msgs:[]};
+  if(!p){ out.ok=false; return out; }
+  if(/^["'].*["']$/.test(p)){ p=p.slice(1,-1); out.msgs.push(["info","Quité las comillas: el asistente las pone él solo."]); }
+  if(p.includes("/") && p.includes("\\")){ p=p.replace(/\//g,"\\"); out.msgs.push(["warn","Mezclabas / y \\. Lo dejé todo con \\."]); }
+  else if(p.includes("/") && /^[A-Za-z]:/.test(p)){ p=p.replace(/\//g,"\\"); out.msgs.push(["info","Cambié / por \\ (formato de Windows)."]); }
+  if(/[\\]+$/.test(p) && !/^[A-Za-z]:\\$/.test(p)){ p=p.replace(/[\\]+$/,""); out.msgs.push(["info","Quité la barra final: entre comillas, \\\" rompe el argumento en Python."]); }
+  if(!/^[A-Za-z]:\\/.test(p) && !/^\\\\/.test(p) && !(API && p.startsWith("/"))){ out.ok=false; out.msgs.push(["bad","Usa una ruta completa que empiece por la unidad, por ejemplo C:\\Users\\neto\\datavizsummit"]); }
+  if(/[<>|?*]/.test(p.replace(/^[A-Za-z]:/,""))){ out.ok=false; out.msgs.push(["bad","Hay caracteres no válidos en rutas de Windows (< > | ? *)."]); }
+  if(kind==="report" && /\.(pbip|pbix)$/i.test(p)){ out.ok=false; out.msgs.push(["bad","Apunta a la CARPETA del reporte (…\\malo o …\\AcmeSegurosMalo.Report), no al archivo .pbip."]); }
+  if(kind==="out" && S.root && p.toLowerCase().startsWith(S.root.toLowerCase()+"\\")){ out.msgs.push(["warn","Esa carpeta está dentro del repo: la copia acabaría en el commit. Mejor algo como C:\\demo\\limpio."]); }
+  if(mustNotBe && p.toLowerCase()===mustNotBe.toLowerCase()){ out.ok=false; out.msgs.push(["bad","No puede ser la misma carpeta que el reporte original."]); }
+  out.p = p; return out;
+}
+const q = p => `"${p}"`;
+function ds(){ return `${S.root}\\design-system`; }
+function reportDir(which, other){ return which==="bueno" ? `${S.root}\\datavizsummit\\bueno` : which==="malo" ? `${S.root}\\datavizsummit\\malo` : other; }
+
+function hexOk(h){ return /^#[0-9A-Fa-f]{6}$/.test(h); }
+function lum(h){ const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)); return .2126*c[0]+.7152*c[1]+.0722*c[2]; }
+function ratio(a,b){ const x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+
+function hash(s){ let h=5381; for(const ch of s) h=((h*33)^ch.charCodeAt(0))>>>0; return h.toString(36); }
+/* run = {action, params, then(code, text)}: solo se usa si lo abrió asistente.py */
+function cmd(text, label, run){
+  if(API && !run && /^cd /.test(text)) return "";   /* el asistente ya ejecuta en la carpeta correcta */
+  const id = "c"+hash((label||"")+"|"+text);
+  let btns = `<button data-copy="${id}">Copiar</button>`;
+  const can = API && run;
+  if(can){ RUNS[id]=run; btns = `<button class="run" data-run="${id}" ${BUSY[id]?"disabled":""}>${BUSY[id]?"Ejecutando…":"▶ Ejecutar"}</button>`+btns; }
+  const o = OUT[id];
+  return `<div class="cmd ${can?"runnable":""}">${label?`<span class="lbl">${esc(label)}</span>`:""}<span id="${id}">${esc(text)}</span><div class="acts">${btns}</div></div>`+
+    (o?`<pre class="out ${o.code===0?"ok":o.code==null?"":"bad"}" id="o${id}">${esc(o.text)}</pre>`:"");
+}
+async function runAction(id){
+  const run = RUNS[id]; if(!run||BUSY[id]) return;
+  BUSY[id]=true; OUT[id]={text:"",code:null}; render();
+  try{
+    const r = await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json","X-DVF-Token":API.token},
+      body:JSON.stringify({action:run.action, params:run.params||{}})});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const rd=r.body.getReader(), dec=new TextDecoder();
+    for(;;){ const {value,done}=await rd.read(); if(done) break;
+      OUT[id].text += dec.decode(value,{stream:true});
+      const el=document.getElementById("o"+id); if(el){ el.textContent=OUT[id].text.replace(/\n?__EXIT__ -?\d+\n?$/,""); el.scrollTop=el.scrollHeight; } }
+  }catch(e){ OUT[id].text += "\n✗ No pude hablar con el asistente ("+e.message+"). ¿Sigue abierta la ventana donde lanzaste python asistente.py?"; }
+  const m = OUT[id].text.match(/__EXIT__ (-?\d+)/);
+  OUT[id].code = m ? +m[1] : 1;
+  OUT[id].text = OUT[id].text.replace(/\n?__EXIT__ -?\d+\n?$/,"");
+  BUSY[id]=false;
+  try{ run.then && run.then(OUT[id].code, OUT[id].text); }catch(e){}
+  render();
+}
+const ok = (n,k,re) => (c,t) => { if(c===0 && (!re || re.test(t))) setChk(n,k); };
+function msg(kind, html){ return `<div class="msg ${kind}">${html}</div>`; }
+function opts(name, list){ return `<div class="opts">${list.map(([v,l])=>`<button class="opt ${S.a[name]===v?"sel":""}" data-opt="${name}" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</div>`; }
+function checks(name, list){ S.a[name]=S.a[name]||{}; return `<div class="checks">${list.map(([v,l])=>`<label><input type="checkbox" data-chk="${name}" data-v="${v}" ${S.a[name][v]?"checked":""}> ${l}</label>`).join("")}</div>`; }
+function allChecked(name, n){ const o=S.a[name]||{}; return Object.values(o).filter(Boolean).length>=n; }
+
+/* ------------------------------------------------------------------ pasos */
+function order(){ return ["setup", ...TASKS.map(t=>t.k).filter(k=>S.tasks.includes(k)), "end"]; }
+function title(k){ return k==="setup"?"Configuración":k==="end"?"Resumen":TASKS.find(t=>t.k===k).t; }
+
+const R = {};
+
+R.setup = () => {
+  const rp = checkPath(S.root);
+  return `<div class="card"><h2>Antes de empezar</h2>
+  <p class="lead">Tres datos y eliges qué quieres hacer. Todo se guarda en este navegador, puedes cerrar y seguir luego.</p>
+  <label class="f">¿Dónde está tu copia del repo <code>datavizsummit</code>?</label>
+  <input type="text" id="root" value="${esc(S.root)}" placeholder="C:\\Users\\neto\\source\\datavizsummit" ${API?"readonly":""}>
+  ${API?msg("ok","Detectada por el asistente: es la carpeta desde la que lo lanzaste."):msg("info","¿Quieres que los comandos se ejecuten solos? Cierra esta pestaña y en PowerShell, dentro de <code>design-system</code>, lanza <code>python asistente.py</code>. Se abrirá este mismo asistente con botones <b>▶ Ejecutar</b>.")}
+  <div class="hint">La carpeta que contiene <code>design-system</code> y <code>datavizsummit</code>. Ejemplos válidos: <code>C:\\Users\\neto\\source\\datavizsummit</code> · <code>D:\\repos\\datavizsummit</code>. Sin barra final; con espacios también vale.</div>
+  <div id="rootmsg">${rp.msgs.map(([k,m])=>msg(k,esc(m))).join("")}</div>
+  <div class="q">¿Con qué cliente trabajas?</div>
+  ${opts("client", [...CLIENTS.map(c=>[c,c]),["otro","Otro…"]])}
+  ${S.client==="otro"?`<label class="f">Nombre del cliente (el del archivo <code>clients\\&lt;nombre&gt;.yaml</code>)</label><input type="text" id="clientOther" value="${esc(S.clientOther)}" placeholder="mi-cliente">`:""}
+  <div class="hint">En la demo es <b>acme</b>. Los demás son ejemplos del sistema (rojo, amarillo, oscuro).</div>
+  <div class="q">¿Qué quieres hacer hoy?</div>
+  <div class="tasks">${TASKS.map(t=>`<label class="task"><input type="checkbox" data-task="${t.k}" ${S.tasks.includes(t.k)?"checked":""}><span><b>${t.t}</b><small>${t.d}</small></span></label>`).join("")}</div>
+  <div class="hint">Para el ensayo completo deja marcados: dependencias, colores, generar, Excel, tema, limpiar y commit.</div>
+  </div>`;
+};
+R.setup.ready = () => checkPath(S.root).ok && client() && S.tasks.length>0;
+
+R.deps = () => `<div class="card"><h2>Dependencias</h2>
+  <p class="lead">Python 3 y dos paquetes: PyYAML y openpyxl.</p>
+  <div class="q">¿Ya las instalaste en este equipo?</div>
+  ${opts("deps",[["si","Sí, ya están"],["no","No / no lo sé"]])}
+  ${S.a.deps==="si"?msg("ok","Perfecto. Si quieres asegurarte, este comando no cambia nada:")+cmd(`python -c "import yaml, openpyxl; print('OK')"`,"Comprobación (debe decir OK)",{action:"check_deps",then:ok("depsok","ok",/OK/)}):""}
+  ${S.a.deps==="no"?`<h3>Ejecuta en PowerShell</h3>
+    ${cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")}
+    ${cmd(`python -m pip install -r requirements.txt`,"2. Instalar",{action:"install_deps",then:ok("depsok","ok",/OK/)})}
+    ${cmd(`python -c "import yaml, openpyxl; print('OK')"`,"3. Comprobar (debe decir OK)",{action:"check_deps",then:ok("depsok","ok",/OK/)})}
+    ${msg("info","Si PowerShell dice que <code>python</code> no se reconoce, usa <code>py</code> en su lugar (<code>py -m pip install -r requirements.txt</code>) y en el resto de pasos cambia <code>python</code> por <code>py</code>.")}`:""}
+  ${S.a.deps?checks("depsok",[["ok","Ya me sale OK"]]):""}
+</div>`;
+R.deps.ready = () => allChecked("depsok",1);
+
+R.color = () => {
+  const c = client(), isAcme = c==="acme";
+  return `<div class="card"><h2>Cambiar colores</h2>
+  <p class="lead">Marca uno o varios. Para la demo basta con el <b>primario</b>: es el que más se nota.</p>
+  ${!isAcme?msg("info",`Los valores "actuales" son los de acme. Mira los de <code>clients\\${esc(c)}.yaml</code> antes de cambiar.`):""}
+  <div class="colors">${COLORS.map(col=>{
+    const on = S.picked.includes(col.k), cur = ACME[col.k], v = S.colors[col.k]||col.presets[0]===cur?col.presets[1]:col.presets[0];
+    const val = S.colors[col.k] || (col.presets.find(p=>p!==cur)||col.presets[0]);
+    const r = hexOk(val)? ratio(val, S.colors.base&&S.picked.includes("base")?S.colors.base:"#FFFFFF") : 0;
+    return `<div class="crow ${on?"on":""}"><input type="checkbox" data-pick="${col.k}" ${on?"checked":""}>
+      <div><b>${col.name}</b> <small class="k">· actual <span class="cur" style="background:${cur}"></span>${cur}</small>
+      <div class="hint">${col.impact}</div>
+      <div class="cedit">
+        ${col.presets.filter(p=>p!==cur).map(p=>`<button class="sw" title="${p}" style="background:${p}" data-preset="${col.k}" data-v="${p}"></button>`).join("")}
+        <input type="color" value="${hexOk(val)?val:"#000000"}" data-colpick="${col.k}" title="Elegir otro">
+        <input type="text" class="hexin" value="${esc(val)}" data-hex="${col.k}">
+        ${hexOk(val)?`<span class="ratio">contraste con el fondo ${r.toFixed(1)}:1</span>`:`<span class="ratio" style="color:var(--bad)">hex no válido</span>`}
+      </div></div></div>`; }).join("")}</div>
+  ${colorWarnings()}
+  ${S.picked.length?colorCommands():""}
+  ${S.picked.length?checks("colorok",[["ok","El YAML ya tiene el color nuevo"]]):""}
+  </div>`;
+};
+function colorVal(k){ const col=COLORS.find(c=>c.k===k); return S.colors[k] || (col.presets.find(p=>p!==ACME[k])||col.presets[0]); }
+function colorWarnings(){
+  let h="";
+  if(S.picked.includes("primary")){ const v=colorVal("primary"); if(hexOk(v)&&ratio(v,"#FFFFFF")<7) h+=msg("warn",`El primario se usa para títulos y pide 7:1 de contraste. Con ${v} hay ${ratio(v,"#FFFFFF").toFixed(1)}:1: el build lo oscurecerá o fallará. Elige uno más oscuro.`); }
+  S.picked.forEach(k=>{ if(!hexOk(colorVal(k))) h+=msg("bad",`${COLORS.find(c=>c.k===k).name}: escribe un hex de 6 cifras, por ejemplo #7A1F3D.`); });
+  return h;
+}
+function colorCommands(){
+  const c = client(), f = `clients\\${c}.yaml`;
+  const lines = S.picked.map(k=>{ const col=COLORS.find(x=>x.k===k); return {col, v:colorVal(k)}; });
+  const manual = lines.map(({col,v})=>`${col.yaml}:   "${v}"`).join("\n");
+  const ps = [`$f = Resolve-Path ${q(f)}`, `$t = [IO.File]::ReadAllText($f)`]
+    .concat(lines.map(({col,v})=>`$t = $t -replace '(?m)^(\\s+${col.yaml}:\\s+)"#[0-9A-Fa-f]{6}"', '\${1}"${v}"'`))
+    .concat([`[IO.File]::WriteAllText($f, $t)`]).join("\n");
+  const params = {client:c, colors:Object.fromEntries(lines.map(({col,v})=>[col.k,v]))};
+  return `<div class="tabs">${opts("colorhow",[...(API?[["auto","Que lo cambie el asistente"]]:[]),["manual","Lo edito a mano"],["ps","Que lo haga PowerShell"]])}</div>
+  ${S.a.colorhow==="auto"?cmd(manual,`Cambiar en ${f}`,{action:"set_colors",params,then:ok("colorok","ok")})+cmd(`git diff ${f}`,"Ver qué cambió",{action:"yaml_diff",params:{client:c}}):""}
+  ${S.a.colorhow==="manual"?`<p>Abre <code>${esc(ds())}\\${esc(f)}</code> y deja estas líneas así (respeta la sangría y las comillas):</p>${cmd(manual,"Valores nuevos")}`:""}
+  ${S.a.colorhow==="ps"?cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")+cmd(ps,"2. Reemplazar en el YAML (guarda en UTF-8 sin BOM)")+cmd(`git diff ${f}`,"3. Ver qué cambió",{action:"yaml_diff",params:{client:c}}):""}`;
+}
+R.color.ready = () => S.picked.length>0 && S.picked.every(k=>hexOk(colorVal(k))) && allChecked("colorok",1);
+
+R.build = () => `<div class="card"><h2>Generar el sistema</h2>
+  <p class="lead">Del YAML salen el tema, el Excel de tokens, las medidas y la documentación, en <code>out\\${esc(client())}</code>.</p>
+  ${cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")}
+  ${cmd(`python build.py --client ${client()}`,"2. Generar",{action:"build",params:{client:client()},
+      then:(c,t)=>{ S.a.build = /RESULT: PASSED/.test(t)?"pass": /RESULT: FAILED/.test(t)?"fail":"err"; }})}
+  <div class="q">¿Cómo terminó?</div>
+  ${opts("build",[["pass","RESULT: PASSED"],["fail","RESULT: FAILED"],["err","Error de Python"]])}
+  ${S.a.build==="pass"?msg("ok","Listo. Mientras esperas otros pasos, enseña la documentación generada:")+cmd(`start out\\${client()}\\design-system.html`,"Opcional: abrir la documentación",{action:"open",params:{path:`${ds()}\\out\\${client()}\\design-system.html`}}):""}
+  ${S.a.build==="fail"?msg("bad","Algún color no llega al contraste mínimo. Mira las líneas con <code>FAIL</code>: dicen qué token y qué par fallan. Vuelve a <b>Cambiar colores</b>, elige uno más oscuro (o más claro si es el fondo) y repite."):""}
+  ${S.a.build==="err"?msg("bad","Si dice <code>No module named yaml</code> u <code>openpyxl</code>, falta el paso de dependencias. Si dice <code>clients/…yaml not found</code>, revisa el nombre del cliente. Si es un error de YAML, revisa la sangría y las comillas de la línea que cambiaste."):""}
+</div>`;
+R.build.ready = () => S.a.build==="pass";
+
+R.excel = () => `<div class="card"><h2>Primera vía: el Excel (Fx)</h2>
+  <p class="lead">El modelo lee <code>Tokens.xlsx</code> del Lakehouse. Lo enlazado por Fx cambia al actualizar los datos, sin tocar el reporte.</p>
+  <ol class="steps-list">
+    <li>En el workspace abre el lakehouse <b>lh_acme_tokens</b> → <b>Files</b>.</li>
+    <li><b>Cargar → Cargar archivos</b>, elige el archivo de abajo, marca <b>Sobrescribir</b> y sube.</li>
+    <li>Actualiza el modelo: en el servicio, <b>Actualizar ahora</b> sobre <b>AcmeSeguros</b>; o en Desktop, <b>Inicio → Actualizar</b>.</li>
+    <li>Recarga el reporte.</li>
+  </ol>
+  ${cmd(`${ds()}\\out\\${client()}\\Tokens.xlsx`,"Archivo a subir")}
+  ${cmd(`explorer ${q(ds()+"\\out\\"+client())}`,"Atajo: abrir la carpeta en el Explorador",{action:"open",params:{path:ds()+"\\out\\"+client()}})}
+  ${checks("excelok",[["up","Subido y sobrescrito en Files"],["ref","Modelo actualizado"],["see","Recargué el reporte"]])}
+  ${msg("info","<b>Qué debe cambiar:</b> KPIs, líneas, barras, variaciones y matriz, según el color. <b>Qué no, todavía:</b> cabeceras de tabla, títulos, navegador y filtros (eso es del tema). Ese contraste es lo que enseñas aquí.")}
+  ${msg("warn","El Lakehouse es compartido: si actualizas también el modelo del servicio, el cambio se verá allí aunque no hayas hecho commit.")}
+</div>`;
+R.excel.ready = () => allChecked("excelok",3);
+
+R.theme = () => {
+  const w = S.a.themewhere, which = S.a.themetarget;
+  let body = "";
+  if(w==="desktop"){
+    body = `<h3>En Power BI Desktop</h3><ol class="steps-list">
+      <li>Abre el reporte (<code>…\\datavizsummit\\bueno\\AcmeSeguros.pbip</code>).${API?cmd(`start ${q(S.root+"\\datavizsummit\\bueno\\AcmeSeguros.pbip")}`,"Abrir en Desktop",{action:"open",params:{path:S.root+"\\datavizsummit\\bueno\\AcmeSeguros.pbip"}}):""}</li>
+      <li><b>Vista → Temas → Buscar temas</b> y elige el archivo de abajo.</li>
+      <li>Guarda con <span class="kbd">Ctrl</span>+<span class="kbd">S</span>.</li></ol>
+      ${cmd(`${ds()}\\out\\${client()}\\Main_Theme.json`,"Archivo del tema")}
+      ${msg("warn","No publiques desde Desktop a ws-neto-trial: provoca conflictos con Git. El cambio sube con commit → push → Actualizar todo.")}
+      ${checks("themeok",[["ok","Ya lo apliqué y guardé en Desktop"]])}`;
+  } else if(w==="code"){
+    const other = which==="otro" ? checkPath(S.a.themepath,{kind:"report"}) : null;
+    const target = which==="otro" ? (other.ok?other.p:"") : which ? reportDir(which) : "";
+    body = `<div class="q">¿A qué reporte?</div>${opts("themetarget",[["bueno","Reporte bueno"],["malo","Reporte malo"],["otro","Otra ruta…"]])}
+      ${which==="otro"?`<label class="f">Ruta del reporte</label><input type="text" id="themepath" value="${esc(S.a.themepath||"")}" placeholder="C:\\demo\\limpio">
+        <div class="hint">Vale la carpeta del reporte o la que la contiene. Ejemplos: <code>C:\\demo\\limpio</code> · <code>C:\\demo\\limpio\\AcmeSegurosMalo.Report</code> · <code>${esc(S.root||"C:\\…\\datavizsummit")}\\datavizsummit\\bueno</code>. No el archivo .pbip.</div>
+        <div id="pathmsg">${other.msgs.map(([k,m])=>msg(k,esc(m))).join("")}</div>`:""}
+      ${target?msg("warn","Cierra el .pbip en Desktop antes: Desktop no recarga cambios hechos desde fuera y, si guardas después, pisa el tema.")+cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")+cmd(`python build.py --client ${client()} --apply ${q(target)}`,"2. Aplicar el tema",{action:"apply_theme",params:{client:client(),path:target},then:ok("themeok","ok",/applying to/)})+
+        msg("info","Debe decir <code>applying to 1 report(s)</code> y la ruta del .Report. Si dice <code>no *.Report folder … found</code>, la ruta no es la buena.")+checks("themeok",[["ok","Dijo applying to 1 report(s)"]]):""}`;
+  }
+  return `<div class="card"><h2>Segunda vía: el tema</h2>
+  <p class="lead">El tema gobierna lo que no va por Fx: tablas, títulos, navegador, filtros, tipografía.</p>
+  <div class="q">¿Cómo lo aplicas?</div>
+  ${opts("themewhere",[["desktop","En Desktop (importar tema)"],["code","Con código (--apply)"]])}
+  ${body}</div>`;
+};
+R.theme.ready = () => allChecked("themeok",1);
+
+R.clean = () => {
+  const which = S.a.cleanwhich, mode = S.a.cleanmode;
+  const other = which==="otro" ? checkPath(S.a.cleanpath,{kind:"report"}) : null;
+  const src = which==="otro" ? (other.ok?other.p:"") : which ? reportDir(which) : "";
+  const outc = mode==="copy" ? checkPath(S.a.cleanout,{kind:"out",mustNotBe:src}) : null;
+  const flags = (S.a.cleanseries?" --series":"") + ((S.a.cleankeep||"").trim()?` --keep-type ${S.a.cleankeep.trim()}`:"");
+  const base = src ? `python clean.py --client ${client()} --report ${q(src)}` : "";
+  const name = which==="malo"?"AcmeSegurosMalo":which==="bueno"?"AcmeSeguros":"";
+  let out = "";
+  const cp = {client:client(), report:src, series:!!S.a.cleanseries, keep:(S.a.cleankeep||"").trim()};
+  if(src && mode==="dry") out = cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")+cmd(base+flags,"2. Ensayo: solo informa, no toca nada",{action:"clean",params:{...cp,mode:"dry"},then:ok("cleanok","ok")})+
+     msg("info","Enseña el resumen: propiedades que quitaría, colores escritos a mano y textos con estilo que respeta.")+checks("cleanok",[["ok","Ya vi el informe"]]);
+  if(src && mode==="write") out = msg("warn","Modifica el reporte original. Hazlo solo sobre una copia o con todo en Git para poder deshacer.")+cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")+cmd(base+" --write"+flags,"2. Limpiar en sitio",{action:"clean",params:{...cp,mode:"write"},then:ok("cleanok","ok")})+checks("cleanok",[["ok","Terminó y vi el cleaner.log"]]);
+  if(src && mode==="copy"){
+    out = `<label class="f">¿Dónde guardo la copia limpia?</label>
+      <input type="text" id="cleanout" value="${esc(S.a.cleanout||"")}" placeholder="C:\\demo\\limpio">
+      <div class="hint">Una carpeta que <b>no exista</b> (el limpiador se niega a pisar una existente) y mejor fuera del repo. Ejemplos: <code>C:\\demo\\limpio</code> · <code>C:\\Users\\neto\\Desktop\\limpio</code>.</div>
+      <div id="outmsg">${outc.msgs.map(([k,m])=>msg(k,esc(m))).join("")}</div>`;
+    if(outc.ok){
+      const t = outc.p;
+      out += cmd(`Test-Path ${q(t)}`,"0. Comprobar que no existe (debe decir False)",{action:"test_path",params:{path:t}})+cmd(`cd ${q(ds())}`,"1. Ir a la carpeta del sistema")+cmd(base+` --out ${q(t)}`+flags,"2. Copia limpia",{action:"clean",params:{...cp,mode:"copy",out:t},then:ok("cleanok","ok")});
+      out += `<div class="q">La copia no tiene tema: sin él se ve con el azul de Power BI. ¿Cómo se lo aplicas?</div>${opts("cleantheme",[["code","Con código"],["desktop","En Desktop"],["none","No, quiero enseñarla sin tema"]])}`;
+      if(S.a.cleantheme==="code") out += cmd(`python build.py --client ${client()} --apply ${q(t)}`,"3. Tema a la copia",{action:"apply_theme",params:{client:client(),path:t}});
+      if(name){
+        const src2 = reportDir(which);
+        out += `<h3>Para abrir la copia en Desktop</h3><p>Necesita a su lado el modelo y el .pbip:</p>`+
+          cmd(`Copy-Item -Recurse ${q(src2+"\\"+name+".SemanticModel")} ${q(t+"\\")}`,"Copiar el modelo",{action:"copy",params:{src:src2+"\\"+name+".SemanticModel",dst:t}})+
+          cmd(`Copy-Item ${q(src2+"\\"+name+".pbip")} ${q(t+"\\")}`,"Copiar el .pbip",{action:"copy",params:{src:src2+"\\"+name+".pbip",dst:t}})+
+          cmd(`start ${q(t+"\\"+name+".pbip")}`,"Abrir en Desktop",{action:"open",params:{path:t+"\\"+name+".pbip"}})+
+          msg("info","Al abrir, pulsa <b>Actualizar</b>. La tabla Tokens pedirá iniciar sesión en el Lakehouse con tu cuenta de organización.");
+      } else out += msg("info","Para abrirla en Desktop copia junto a la carpeta .Report su .SemanticModel y su .pbip.");
+      if(S.a.cleantheme==="desktop") out += msg("info",`Con la copia abierta: <b>Vista → Temas → Buscar temas</b> → <code>${esc(ds())}\\out\\${esc(client())}\\Main_Theme.json</code>, y guarda.`);
+      out += checks("cleanok",[["ok","Copia creada"],["cmp","Comparé la copia con el original"]]);
+      out += msg("info","<b>Mensaje:</b> la copia adopta la marca (colores, fuentes, tablas). Se quedan el título (cuadro de texto), los botones del navegador y algunos bordes: el limpiador quita lo que el tema puede gobernar, no lo escrito dentro de un texto.");
+    }
+  }
+  return `<div class="card"><h2>Limpiar un reporte</h2>
+  <p class="lead">Quita el formato escrito a mano en cada visual para que mande el tema. Nunca toca lo enlazado por Fx.</p>
+  <div class="q">¿Qué reporte?</div>${opts("cleanwhich",[["malo","Reporte malo"],["bueno","Reporte bueno"],["otro","Otra ruta…"]])}
+  ${which==="otro"?`<label class="f">Ruta del reporte</label><input type="text" id="cleanpath" value="${esc(S.a.cleanpath||"")}" placeholder="C:\\…\\MiReporte.Report">
+     <div class="hint">La carpeta <code>.Report</code> o una que contenga varias. Ejemplos: <code>C:\\pbi\\Ventas\\Ventas.Report</code> · <code>C:\\pbi\\Ventas</code>.</div>
+     <div id="pathmsg">${other.msgs.map(([k,m])=>msg(k,esc(m))).join("")}</div>`:""}
+  ${src?`<div class="q">¿Qué quieres hacer?</div>${opts("cleanmode",[["dry","Ensayo (solo ver)"],["copy","Copia limpia"],["write","Limpiar en sitio"]])}
+     <div class="checks"><label><input type="checkbox" id="cleanseries" ${S.a.cleanseries?"checked":""}> Quitar también colores de una sola serie o columna (<code>--series</code>)</label></div>
+     <label class="f">Tipos de visual que no tocar (opcional, separados por espacio)</label><input type="text" id="cleankeep" value="${esc(S.a.cleankeep||"")}" placeholder="slicer textbox">`:""}
+  ${out}</div>`;
+};
+R.clean.ready = () => { const m=S.a.cleanmode; return m==="copy" ? allChecked("cleanok",2) : allChecked("cleanok",1); };
+
+R.git = () => {
+  const m = S.a.commitmsg || "Demo: cambio de color";
+  return `<div class="card"><h2>Commit y Actualizar todo</h2>
+  <p class="lead">Lo que cambiaste en local llega al workspace por Git, nunca publicando desde Desktop.</p>
+  ${cmd(`cd ${q(S.root)}`,"1. Ir a la raíz del repo")}
+  ${cmd(`git status`,"2. Revisar qué cambió",{action:"git_status"})}
+  ${msg("info","Lo esperado: <code>design-system/clients/…yaml</code>, <code>design-system/out/…</code> y el tema del reporte en <code>StaticResources/RegisteredResources</code>. Si aplicaste el tema en Desktop puede haber más archivos (Desktop reescribe el PBIP al guardar). Si ves cambios en el <b>.SemanticModel</b>, para y revísalo antes de subir.")}
+  <label class="f">Mensaje del commit</label><input type="text" id="commitmsg" value="${esc(m)}">
+  ${cmd(`git add -A`,"3. Preparar",{action:"git_add"})}
+  ${cmd(`git commit -m "${m.replace(/"/g,"'")}"`,"4. Commit",{action:"git_commit",params:{msg:m}})}
+  ${cmd(`git push`,"5. Subir",{action:"git_push",then:ok("gitok","push")})}
+  <h3>En el servicio</h3><ol class="steps-list"><li>Workspace <b>ws-neto-trial</b> → <b>Control de código fuente</b> → <b>Actualizaciones</b>.</li><li><b>Actualizar todo</b> (1–2 min).</li><li>Si cambió el Excel y no actualizaste el modelo del servicio: <b>Actualizar ahora</b> sobre AcmeSeguros.</li><li>Recarga el reporte.</li></ol>
+  ${msg("warn","Si aparece un <b>conflicto</b>, elige <b>Aceptar cambios entrantes</b> (Git manda).")}
+  ${checks("gitok",[["push","Push hecho"],["upd","Actualizar todo terminado"],["see","El reporte ya se ve con la marca nueva"]])}
+</div>`;
+};
+R.git.ready = () => allChecked("gitok",3);
+
+R.tag = () => `<div class="card"><h2>Guardar la base</h2>
+  <p class="lead">Una etiqueta en el commit actual, para volver a él después del ensayo. Hazlo <b>antes</b> de cambiar nada.</p>
+  ${cmd(`cd ${q(S.root)}`,"1. Ir a la raíz del repo")}
+  ${cmd(`git pull`,"2. Traer lo último",{action:"git_pull"})}
+  ${cmd(`git tag -a base-demo b5e0212 -m "Base antes del ensayo de la demo"`,"3. Etiquetar (b5e0212 es el commit base)",{action:"git_tag"})}
+  ${cmd(`git push origin base-demo`,"4. Subir la etiqueta",{action:"git_push_tag",then:ok("tagok","ok")})}
+  ${msg("info","Si ya existe la etiqueta, <code>git tag</code> dirá <code>already exists</code>: no pasa nada, ya la tienes.")}
+  ${checks("tagok",[["ok","Etiqueta creada y subida"]])}
+</div>`;
+R.tag.ready = () => allChecked("tagok",1);
+
+R.revert = () => `<div class="card"><h2>Volver a la base</h2>
+  <p class="lead">Deshace todo lo posterior a <code>base-demo</code> en un solo commit, sin reescribir historia.</p>
+  ${cmd(`cd ${q(S.root)}`,"1. Ir a la raíz del repo")}
+  ${cmd(`git revert --no-commit base-demo..HEAD`,"2. Deshacer los cambios",{action:"git_revert"})}
+  ${cmd(`git commit -m "Vuelta a la base de la demo"`,"3. Commit",{action:"git_commit",params:{msg:"Vuelta a la base de la demo"}})}
+  ${cmd(`git push`,"4. Subir",{action:"git_push",then:ok("revok","push")})}
+  <h3>El Excel no vuelve solo</h3>
+  <ol class="steps-list"><li>Sube de nuevo <code>${esc(ds())}\\out\\${esc(client())}\\Tokens.xlsx</code> (ya revertido) a <b>lh_acme_tokens → Files</b>, sobrescribiendo.</li>
+  <li>En el workspace: <b>Actualizar todo</b>.</li><li><b>Actualizar ahora</b> sobre AcmeSeguros y AcmeSegurosMalo.</li></ol>
+  ${checks("revok",[["push","Revert subido"],["xl","Excel original en el Lakehouse"],["upd","Actualizar todo y modelos actualizados"]])}
+</div>`;
+R.revert.ready = () => allChecked("revok",3);
+
+R.end = () => {
+  const pend = order().filter(k=>k!=="end"&&!S.done[k]);
+  return `<div class="card"><h2>${pend.length?"Casi":"¡Listo!"}</h2>
+  ${pend.length?msg("warn","Te faltan: "+pend.map(title).join(", ")+"."):msg("ok","Hiciste todos los pasos que elegiste.")}
+  <p>Puedes volver a cualquier paso desde la izquierda, o empezar de cero con el botón de arriba.</p></div>`;
+};
+R.end.ready = () => true;
+
+/* ------------------------------------------------------------------ render */
+function render(){
+  document.body.classList.toggle("api", !!API);
+  $("#badge").textContent = API ? "● Conectado: ejecuta en tu equipo" : "Modo copiar y pegar";
+  $("#badge").classList.toggle("on", !!API);
+  $("#subt").textContent = API ? "Te pregunta, valida y ejecuta cada paso con ▶ Ejecutar. La salida aparece debajo." : "Te pregunta, valida y te prepara cada comando. Tú lo pegas en PowerShell.";
+  const ord = order(); if(!ord.includes(S.step)) S.step = "setup";
+  $("#nav").innerHTML = `<h2>Pasos</h2>`+ord.map((k,i)=>`<button data-go="${k}" class="${S.step===k?"on":""} ${S.done[k]?"done":""}"><span class="dot">${S.done[k]?"✓":i+1}</span>${title(k)}</button>`).join("");
+  const i = ord.indexOf(S.step), r = R[S.step];
+  $("#main").innerHTML = r() + `<div class="foot">
+    <button class="btn sec" data-nav="-1" ${i===0?"disabled":""}>← Atrás</button>
+    ${S.step==="end"?"":`<button class="btn pri" data-nav="1" ${r.ready()?"":"disabled"}>${S.step==="setup"?"Empezar →":"Hecho, siguiente →"}</button>`}
+  </div>`;
+  save();
+}
+function go(k){ S.step=k; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* inputs que no deben re-renderizar en cada tecla (pierden el foco) */
+function bindText(id, set, after){
+  const el = document.getElementById(id); if(!el) return;
+  el.addEventListener("change", ()=>{ set(el.value); render(); after&&after(); });
+}
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button,input"); if(!t) return;
+  if(t.dataset.copy){ const txt=document.getElementById(t.dataset.copy).textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{t.textContent="Copiado";t.classList.add("copied");setTimeout(()=>{t.textContent="Copiar";t.classList.remove("copied")},1400)})
+    .catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(t.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent="Ctrl+C";});
+    return; }
+  if(t.dataset.run){ runAction(t.dataset.run); return; }
+  if(t.dataset.go){ go(t.dataset.go); return; }
+  if(t.dataset.nav){ const ord=order(), i=ord.indexOf(S.step);
+    if(t.dataset.nav==="1"){ S.done[S.step]=true; go(ord[Math.min(i+1,ord.length-1)]); } else go(ord[Math.max(i-1,0)]); return; }
+  if(t.dataset.opt){ const n=t.dataset.opt, v=t.dataset.v;
+    if(n==="client"){ S.client=v; } else S.a[n]=v; render(); return; }
+  if(t.dataset.task){ const k=t.dataset.task; S.tasks = t.checked ? [...new Set([...S.tasks,k])] : S.tasks.filter(x=>x!==k);
+    S.tasks = TASKS.map(x=>x.k).filter(x=>S.tasks.includes(x)); render(); return; }
+  if(t.dataset.chk){ S.a[t.dataset.chk]=S.a[t.dataset.chk]||{}; S.a[t.dataset.chk][t.dataset.v]=t.checked; render(); return; }
+  if(t.dataset.pick){ const k=t.dataset.pick; S.picked = t.checked ? [...new Set([...S.picked,k])] : S.picked.filter(x=>x!==k); render(); return; }
+  if(t.dataset.preset){ S.colors[t.dataset.preset]=t.dataset.v; render(); return; }
+  if(t.id==="cleanseries"){ S.a.cleanseries=t.checked; render(); return; }
+});
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if(t.id==="root"){ S.root = checkPath(t.value).p || t.value.trim(); render(); }
+  else if(t.id==="clientOther"){ S.clientOther=t.value; render(); }
+  else if(t.id==="themepath"){ S.a.themepath=t.value; render(); }
+  else if(t.id==="cleanpath"){ S.a.cleanpath=t.value; render(); }
+  else if(t.id==="cleanout"){ S.a.cleanout=t.value; render(); }
+  else if(t.id==="cleankeep"){ S.a.cleankeep=t.value; render(); }
+  else if(t.id==="commitmsg"){ S.a.commitmsg=t.value; render(); }
+  else if(t.dataset.hex){ S.colors[t.dataset.hex]=t.value.trim().toUpperCase(); render(); }
+  else if(t.dataset.colpick){ S.colors[t.dataset.colpick]=t.value.toUpperCase(); render(); }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input[type=text]")) e.target.blur(); });
+
+$("#reset").onclick = ()=>{ if(confirm("¿Borrar las respuestas y empezar de cero?")){ S=fresh(); if(API) S.root=API.root; render(); } };
+$("#mode").onclick = ()=>{ const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark?"light":"dark"; };
+render();
+</script>
+</body>
+</html>
