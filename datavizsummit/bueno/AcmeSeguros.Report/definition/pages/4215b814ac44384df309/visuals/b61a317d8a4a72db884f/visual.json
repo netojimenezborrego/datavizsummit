@@ -5,7 +5,7 @@
     "x": 1285,
     "y": 119,
     "z": 5000,
-    "height": 496,
+    "height": 300,
     "width": 603,
     "tabOrder": 5000
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Antes de publicar. Validación en PASSED, Excel y tema actualizados a la vez, reporte revisado página por página en Power BI Desktop.",
                     "textStyle": {
-                      "fontSize": "26px"
+                      "fontSize": "22px"
                     }
                   }
                 ],

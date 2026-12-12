@@ -248,6 +248,11 @@ visualStyles:
     title:
       fontColor: text.heading
 
+  # Straight segments between months: smoothing invents values between points.
+  lineChart:
+    lineStyles:
+      lineChartType: {value: linear}
+
   bookmarkNavigator:
     fill:
       fillColor: button.background
@@ -269,7 +274,9 @@ chart_defaults:
   legend:
     labelColor: legend.foreground
     titleColor: axis.title.foreground
+  # Data labels on by default: nobody should have to guess a value.
   labels:
+    show:  {value: true}
     color: text.body
   title:
     fontColor: text.heading

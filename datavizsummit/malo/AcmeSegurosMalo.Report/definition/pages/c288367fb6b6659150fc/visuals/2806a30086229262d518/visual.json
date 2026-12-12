@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "2806a30086229262d518",
   "position": {
-    "x": 1450,
-    "y": 119,
+    "x": 982,
+    "y": 115,
     "z": 6000,
-    "height": 64,
-    "width": 425,
+    "height": 96,
+    "width": 295,
     "tabOrder": 6000
   },
   "visual": {
@@ -67,7 +67,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Georgia'"
+                  "Value": "'Times New Roman'"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -90,7 +90,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A5298'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -101,7 +101,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F7F2E8'"
+                      "Value": "'#FAFAFA'"
                     }
                   }
                 }
@@ -116,14 +116,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courier New'"
+                  "Value": "'Georgia'"
                 }
               }
             },
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "12D"
                 }
               }
             },
@@ -132,7 +132,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4F8F'"
+                      "Value": "'#404040'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
           }
         }
       ],
-      "title": [
+      "border": [
         {
           "properties": {
             "show": {
@@ -187,42 +187,28 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Arial'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFC000'"
+                      "Value": "'#ED7D31'"
                     }
                   }
                 }
               }
             },
-            "alignment": {
+            "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "16D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -244,7 +230,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8EEF5'"
+                      "Value": "'#EEF3F8'"
                     }
                   }
                 }
@@ -253,20 +239,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "0D"
                 }
               }
             }

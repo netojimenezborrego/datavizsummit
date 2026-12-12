@@ -5,7 +5,7 @@
     "x": 659,
     "y": 119,
     "z": 4000,
-    "height": 496,
+    "height": 300,
     "width": 603,
     "tabOrder": 4000
   },
@@ -19,9 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el modelo. El tema cambia todo lo demás al aplicarlo y sincronizar.",
+                    "value": "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el modelo: barras, líneas, KPIs, variaciones y la matriz de rechazos. El tema cambia todo lo demás al aplicarlo.",
                     "textStyle": {
-                      "fontSize": "26px"
+                      "fontSize": "22px"
                     }
                   }
                 ],

@@ -4,10 +4,10 @@
   "position": {
     "x": 972,
     "y": 524,
-    "z": 9000,
-    "height": 234,
+    "z": 10000,
+    "height": 250,
     "width": 916,
-    "tabOrder": 9000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "columnChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProduct.ProductLine",
-              "nativeQueryRef": "ProductLine"
+              "nativeQueryRef": "ProductLine",
+              "displayName": "Línea"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "Medidas.Días medios de cierre",
-              "nativeQueryRef": "Días medios de cierre"
+              "nativeQueryRef": "Días medios de cierre",
+              "displayName": "Días de cierre"
             }
           ]
         }
@@ -79,10 +81,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Tokens"
+                          "Entity": "Medidas"
                         }
                       },
-                      "Property": "_Color Seed Brand Primary"
+                      "Property": "Color Días por línea"
                     }
                   }
                 }
@@ -97,6 +99,39 @@
                 ]
               }
             ]
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -115,7 +150,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Días medios de cierre por línea'"
+                  "Value": "'Días medios de cierre por línea: en ámbar, más lentas que la media'"
                 }
               }
             }
@@ -141,7 +176,34 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de columnas: días medios de cierre por línea de producto.'"
+                  "Value": "'Gráfico de columnas: días medios de cierre por línea; las más lentas que la media van en ámbar.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'b062a9fb18604e48392b'"
                 }
               }
             }

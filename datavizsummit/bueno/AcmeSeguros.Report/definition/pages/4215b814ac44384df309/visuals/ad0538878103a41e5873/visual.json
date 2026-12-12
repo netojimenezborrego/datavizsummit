@@ -5,7 +5,7 @@
     "x": 32,
     "y": 119,
     "z": 3000,
-    "height": 496,
+    "height": 300,
     "width": 603,
     "tabOrder": 3000
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Una fuente de verdad. El color vive en el archivo del cliente (tres colores de marca y una tipografía). El build genera el tema, el Excel de tokens, las medidas y la documentación.",
                     "textStyle": {
-                      "fontSize": "26px"
+                      "fontSize": "22px"
                     }
                   }
                 ],

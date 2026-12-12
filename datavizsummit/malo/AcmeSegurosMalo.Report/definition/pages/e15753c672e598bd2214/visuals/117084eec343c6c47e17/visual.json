@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "117084eec343c6c47e17",
   "position": {
-    "x": 1436,
-    "y": 232,
-    "z": 10000,
-    "height": 163,
-    "width": 427,
-    "tabOrder": 10000
+    "x": 1427,
+    "y": 226,
+    "z": 11000,
+    "height": 189,
+    "width": 403,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,16 +23,48 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Días medios de cierre"
+                  "Property": "Días medios de cierre (año ref.)"
                 }
               },
-              "queryRef": "Medidas.Días medios de cierre",
-              "nativeQueryRef": "Días medios de cierre"
+              "queryRef": "Medidas.Días medios de cierre (año ref.)",
+              "nativeQueryRef": "Días medios de cierre (año ref.)"
+            }
+          ]
+        },
+        "TrendVisualCategory": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "DimDate.Month",
+              "nativeQueryRef": "Month"
             }
           ]
         },
         "Tooltips": {
           "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Días medios de cierre (año ant.)"
+                }
+              },
+              "queryRef": "Medidas.Días medios de cierre (año ant.)",
+              "nativeQueryRef": "Días medios de cierre (año ant.)"
+            },
             {
               "field": {
                 "Measure": {
@@ -60,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B4F8F'"
+                      "Value": "'#2A5298'"
                     }
                   }
                 }
@@ -69,14 +101,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "31D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Times New Roman'"
+                  "Value": "'Comic Sans MS'"
                 }
               }
             },
@@ -84,33 +116,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "accentBar": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F3A5F'"
-                    }
-                  }
                 }
               }
             }
@@ -128,7 +133,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7F7F7F'"
+                      "Value": "'#000000'"
                     }
                   }
                 }
@@ -137,14 +142,41 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "13D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courier New'"
+                  "Value": "'Tahoma'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "accentBar": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E3C72'"
+                    }
+                  }
                 }
               }
             }
@@ -160,7 +192,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -169,7 +201,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A5298'"
+                      "Value": "'#2E75B6'"
                     }
                   }
                 }
@@ -178,6 +210,132 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. Días medios de cierre"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vs. año anterior'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2E75B6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "trendVisualLibrary": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "chartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'line'"
+                }
+              }
+            },
+            "showTooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineTrendVisual": [
+        {
+          "properties": {
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B4F8F'"
+                    }
+                  }
+                }
+              }
+            },
+            "lineShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
+            "fillArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fillAreaTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
           }
         }
       ]
@@ -209,14 +367,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courier New'"
+                  "Value": "'Calibri'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "14D"
                 }
               }
             },
@@ -232,7 +390,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00B050'"
+                      "Value": "'#C00000'"
                     }
                   }
                 }
@@ -241,14 +399,14 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'center'"
+                  "Value": "'left'"
                 }
               }
             }
           }
         }
       ],
-      "border": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -263,23 +421,29 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#70AD47'"
+                      "Value": "'#EEF3F8'"
                     }
                   }
                 }
               }
             },
-            "radius": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "0D"
                 }
               }
-            },
-            "width": {
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "true"
                 }
               }
             }

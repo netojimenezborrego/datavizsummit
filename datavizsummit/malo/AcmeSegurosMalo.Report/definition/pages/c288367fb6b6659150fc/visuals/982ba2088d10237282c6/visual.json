@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "982ba2088d10237282c6",
   "position": {
-    "x": 10,
-    "y": 790,
-    "z": 10000,
-    "height": 266,
-    "width": 1895,
-    "tabOrder": 10000
+    "x": 32,
+    "y": 785,
+    "z": 11000,
+    "height": 276,
+    "width": 1882,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -51,6 +51,34 @@
                       "Entity": "Medidas"
                     }
                   },
+                  "Property": "Siniestros rechazados"
+                }
+              },
+              "queryRef": "Medidas.Siniestros rechazados",
+              "nativeQueryRef": "Siniestros rechazados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% Rechazado"
+                }
+              },
+              "queryRef": "Medidas.% Rechazado",
+              "nativeQueryRef": "% Rechazado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
                   "Property": "Importe reclamado"
                 }
               },
@@ -70,20 +98,6 @@
               },
               "queryRef": "Medidas.Importe pagado",
               "nativeQueryRef": "Importe pagado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% Rechazado"
-                }
-              },
-              "queryRef": "Medidas.% Rechazado",
-              "nativeQueryRef": "% Rechazado"
             }
           ]
         }
@@ -113,14 +127,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Georgia'"
+                  "Value": "'Tahoma'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "13D"
                 }
               }
             },
@@ -136,7 +150,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -147,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3465A4'"
+                      "Value": "'#2A5298'"
                     }
                   }
                 }
@@ -176,7 +190,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comic Sans MS'"
+                  "Value": "'Verdana'"
                 }
               }
             },
@@ -192,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#000000'"
                     }
                   }
                 }
@@ -203,7 +217,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#EEF3F8'"
                     }
                   }
                 }
@@ -214,7 +228,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FAFAFA'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -256,65 +270,6 @@
       ]
     },
     "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Productos con más importe y rechazos'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Georgia'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#255FA8'"
-                    }
-                  }
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "subTitle": [
         {
           "properties": {
@@ -322,44 +277,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#2F5597'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "3D"
                 }
               }
             }

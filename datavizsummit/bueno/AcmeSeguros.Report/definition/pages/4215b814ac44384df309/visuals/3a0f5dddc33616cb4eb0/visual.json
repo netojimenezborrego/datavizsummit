@@ -3,9 +3,9 @@
   "name": "3a0f5dddc33616cb4eb0",
   "position": {
     "x": 32,
-    "y": 639,
+    "y": 443,
     "z": 6000,
-    "height": 409,
+    "height": 605,
     "width": 1856,
     "tabOrder": 6000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Tokens.category",
-              "nativeQueryRef": "category"
+              "nativeQueryRef": "category",
+              "displayName": "Categoría"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Tokens.token_id",
-              "nativeQueryRef": "token_id"
+              "nativeQueryRef": "token_id",
+              "displayName": "Token"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Tokens.value",
-              "nativeQueryRef": "value"
+              "nativeQueryRef": "value",
+              "displayName": "Valor"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Tokens.tier",
-              "nativeQueryRef": "tier"
+              "nativeQueryRef": "tier",
+              "displayName": "Nivel"
             }
           ]
         }
@@ -128,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tokens leídos del Lakehouse'"
+                  "Value": "'Tokens leídos del Lakehouse (Tokens.xlsx)'"
                 }
               }
             }

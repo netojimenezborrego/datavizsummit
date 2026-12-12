@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "5a6190d12ef66ed7a6b6",
   "position": {
-    "x": 25,
-    "y": 36,
+    "x": 26,
+    "y": 42,
     "z": 1000,
-    "height": 52,
-    "width": 1206,
+    "height": 61,
+    "width": 1243,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,14 +21,14 @@
                   {
                     "value": "¿Dónde se concentran los rechazos? Producto, región y canal",
                     "textStyle": {
-                      "fontFamily": "Calibri",
-                      "fontSize": "29px",
+                      "fontFamily": "Times New Roman",
+                      "fontSize": "21px",
                       "fontWeight": "normal",
-                      "color": "#3465A4"
+                      "color": "#00B050"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F4E79'"
+                      "Value": "'#70AD47'"
                     }
                   }
                 }
@@ -60,7 +60,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "8D"
                 }
               }
             },
@@ -89,7 +89,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FAFAFA'"
+                      "Value": "'#F2F6FA'"
                     }
                   }
                 }
@@ -98,7 +98,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "10D"
                 }
               }
             }

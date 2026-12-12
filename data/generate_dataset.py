@@ -41,11 +41,14 @@ def main():
 
     start, end = dt.date(2024, 1, 1), dt.date(2025, 12, 31)
     days = (end - start).days + 1
+    # 2026: datos hasta el cierre de noviembre; el calendario cubre el año entero.
+    start26, end26, cal_end = dt.date(2026, 1, 1), dt.date(2026, 11, 30), dt.date(2026, 12, 31)
+    days26 = (end26 - start26).days + 1
     with open(os.path.join(a.out, "DimDate.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["DateKey", "Date", "Year", "Quarter", "MonthNumber", "Month"])
         meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
-        for i in range(days):
+        for i in range((cal_end - start).days + 1):
             d = start + dt.timedelta(days=i)
             w.writerow([date_key(d), d.isoformat(), d.year, f"T{(d.month - 1)//3 + 1}", d.month, meses[d.month - 1]])
 
@@ -79,7 +82,25 @@ def main():
             days_close = rnd.randint(3, 75) if st != "Abierto" else ""
             w.writerow([cid, date_key(d), p[0], rnd.choice(REGIONS)[0], rnd.choice(CHANNELS)[0],
                         st, round(claimed, 2), paid, days_close])
-    print(f"wrote {a.rows} claims to {a.out}")
+
+        # 2026 (semilla propia: 2024-2025 no cambian). Algo más de volumen,
+        # menos rechazos, cierres más rápidos y más abiertos en los últimos meses.
+        r26 = random.Random(a.seed + 2026)
+        n26 = round(a.rows / 2 * 1.07 * days26 / 365)
+        for i in range(n26):
+            cid = a.rows + 1 + i
+            p = r26.choices(PRODUCTS, weights=[24, 12, 17, 9, 15, 9, 4, 12])[0]
+            d = start26 + dt.timedelta(days=r26.randrange(days26))
+            if p[1] in ("Auto", "Hogar") and d.month in (11, 1, 2) and r26.random() < 0.25:
+                d = start26 + dt.timedelta(days=r26.randrange(days26))
+            claimed = max(50.0, r26.lognormvariate(0, p[4]) * p[3] * 1.04 / 1.4)
+            open_w = 20 + (25 if d.month >= 10 else 0)
+            st = r26.choices(STATUS, weights=[70, open_w, 10])[0]
+            paid = round(claimed * r26.uniform(0.72, 1.0), 2) if st == "Pagado" else 0.0
+            days_close = r26.randint(3, 62) if st != "Abierto" else ""
+            w.writerow([cid, date_key(d), p[0], r26.choice(REGIONS)[0], r26.choice(CHANNELS)[0],
+                        st, round(claimed, 2), paid, days_close])
+    print(f"wrote {a.rows + n26} claims to {a.out}")
 
 
 if __name__ == "__main__":

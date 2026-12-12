@@ -3,11 +3,11 @@
   "name": "3904d7c13739b0b1621c",
   "position": {
     "x": 972,
-    "y": 393,
-    "z": 12000,
-    "height": 316,
+    "y": 433,
+    "z": 13000,
+    "height": 307,
     "width": 916,
-    "tabOrder": 12000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "barChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProduct.ProductLine",
-              "nativeQueryRef": "ProductLine"
+              "nativeQueryRef": "ProductLine",
+              "displayName": "Línea"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
+              "nativeQueryRef": "Siniestros",
+              "displayName": "Siniestros"
             }
           ]
         }
@@ -99,6 +101,39 @@
             ]
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -142,6 +177,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Gráfico de barras: siniestros por línea de producto, de mayor a menor.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'b062a9fb18604e48392b'"
                 }
               }
             }

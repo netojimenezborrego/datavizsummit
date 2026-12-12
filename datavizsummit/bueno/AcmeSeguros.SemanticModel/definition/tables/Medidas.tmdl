@@ -61,25 +61,111 @@ table Medidas
 		formatString: 0.0
 		displayFolder: Tiempos
 
-	/// Year selected in the slicer; with no selection, the latest year in the data.
-	measure 'Año de referencia' = SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ) ) )
+	/// Year selected in the slicer; with no selection, the latest year with claims.
+	measure 'Año de referencia' = SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ), 'FactClaim' ) )
 		formatString: 0
 		displayFolder: Comparativa
 
-	/// Claims in the reference year, keeping the month on the axis.
-	measure 'Siniestros año actual' = VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
+	/// Last claim date (yyyymmdd) of the reference year. The previous year is cut at the same day.
+	measure 'Corte año de referencia' = VAR y = [Año de referencia] RETURN CALCULATE ( MAX ( 'FactClaim'[DateKey] ), REMOVEFILTERS ( DimDate ), DimDate[Year] = y )
+		formatString: 0
+		displayFolder: Comparativa
+
+	/// Text that names the two periods being compared.
+	measure 'Periodo de referencia' = VAR y = [Año de referencia] VAR k = [Corte año de referencia] VAR m = FORMAT ( DATE ( y, MOD ( INT ( k / 100 ), 100 ), 1 ), "mmm" ) RETURN "ene–" & m & " " & y & " frente a ene–" & m & " " & ( y - 1 )
+		displayFolder: Comparativa
+
+	/// Siniestros in the reference year. Keeps the month on the axis.
+	measure 'Siniestros (año ref.)' = VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
 		formatString: #,##0
 		displayFolder: Comparativa
 
-	/// Claims in the year before the reference year, same month.
-	measure 'Siniestros año anterior' = VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1 )
+	/// Siniestros in the previous year, cut at the same day as the reference year.
+	measure 'Siniestros (año ant.)' = VAR y = [Año de referencia] VAR k = [Corte año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1, DimDate[DateKey] <= k - 10000 )
 		formatString: #,##0
 		displayFolder: Comparativa
 
-	/// Change in claims against the previous year. Blank when there is no previous year.
-	measure 'Var. % vs año anterior' = DIVIDE ( [Siniestros año actual] - [Siniestros año anterior], [Siniestros año anterior] )
-		formatString: +0.0%;-0.0%;0.0%
+	/// Change of Siniestros against the same period of the previous year.
+	measure 'Var. Siniestros' = DIVIDE ( [Siniestros (año ref.)] - [Siniestros (año ant.)], [Siniestros (año ant.)] )
+		formatString: """▲ ""+0.0%;""▼ ""-0.0%;""= ""0.0%"
 		displayFolder: Comparativa
+
+	/// Sentiment colour for the change of Siniestros, read from Tokens.xlsx.
+	measure 'Color Var. Siniestros' = VAR v = [Var. Siniestros] RETURN SWITCH ( TRUE (), ISBLANK ( v ), 'Tokens'[_Color Text Muted], v > 0, 'Tokens'[_Color Sentiment Negative Base], v < 0, 'Tokens'[_Color Sentiment Positive Base], 'Tokens'[_Color Text Muted] )
+		displayFolder: Colores
+
+	/// Importe pagado in the reference year. Keeps the month on the axis.
+	measure 'Importe pagado (año ref.)' = VAR y = [Año de referencia] RETURN CALCULATE ( [Importe pagado], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
+		formatString: #,##0
+		displayFolder: Comparativa
+
+	/// Importe pagado in the previous year, cut at the same day as the reference year.
+	measure 'Importe pagado (año ant.)' = VAR y = [Año de referencia] VAR k = [Corte año de referencia] RETURN CALCULATE ( [Importe pagado], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1, DimDate[DateKey] <= k - 10000 )
+		formatString: #,##0
+		displayFolder: Comparativa
+
+	/// Change of Importe pagado against the same period of the previous year.
+	measure 'Var. Importe pagado' = DIVIDE ( [Importe pagado (año ref.)] - [Importe pagado (año ant.)], [Importe pagado (año ant.)] )
+		formatString: """▲ ""+0.0%;""▼ ""-0.0%;""= ""0.0%"
+		displayFolder: Comparativa
+
+	/// Sentiment colour for the change of Importe pagado, read from Tokens.xlsx.
+	measure 'Color Var. Importe pagado' = VAR v = [Var. Importe pagado] RETURN SWITCH ( TRUE (), ISBLANK ( v ), 'Tokens'[_Color Text Muted], v > 0, 'Tokens'[_Color Text Muted], v < 0, 'Tokens'[_Color Text Muted], 'Tokens'[_Color Text Muted] )
+		displayFolder: Colores
+
+	/// % Pagado in the reference year. Keeps the month on the axis.
+	measure '% Pagado (año ref.)' = VAR y = [Año de referencia] RETURN CALCULATE ( [% Pagado], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
+		formatString: 0.0%
+		displayFolder: Comparativa
+
+	/// % Pagado in the previous year, cut at the same day as the reference year.
+	measure '% Pagado (año ant.)' = VAR y = [Año de referencia] VAR k = [Corte año de referencia] RETURN CALCULATE ( [% Pagado], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1, DimDate[DateKey] <= k - 10000 )
+		formatString: 0.0%
+		displayFolder: Comparativa
+
+	/// Change of % Pagado against the same period of the previous year.
+	measure 'Var. % Pagado' = IF ( NOT ISBLANK ( [% Pagado (año ant.)] ), ( [% Pagado (año ref.)] - [% Pagado (año ant.)] ) * 100 )
+		formatString: """▲ ""+0.0"" pp"";""▼ ""-0.0"" pp"";""= 0 pp"""
+		displayFolder: Comparativa
+
+	/// Sentiment colour for the change of % Pagado, read from Tokens.xlsx.
+	measure 'Color Var. % Pagado' = VAR v = [Var. % Pagado] RETURN SWITCH ( TRUE (), ISBLANK ( v ), 'Tokens'[_Color Text Muted], v > 0, 'Tokens'[_Color Sentiment Positive Base], v < 0, 'Tokens'[_Color Sentiment Negative Base], 'Tokens'[_Color Text Muted] )
+		displayFolder: Colores
+
+	/// Días medios de cierre in the reference year. Keeps the month on the axis.
+	measure 'Días medios de cierre (año ref.)' = VAR y = [Año de referencia] RETURN CALCULATE ( [Días medios de cierre], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )
+		formatString: 0.0
+		displayFolder: Comparativa
+
+	/// Días medios de cierre in the previous year, cut at the same day as the reference year.
+	measure 'Días medios de cierre (año ant.)' = VAR y = [Año de referencia] VAR k = [Corte año de referencia] RETURN CALCULATE ( [Días medios de cierre], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1, DimDate[DateKey] <= k - 10000 )
+		formatString: 0.0
+		displayFolder: Comparativa
+
+	/// Change of Días medios de cierre against the same period of the previous year.
+	measure 'Var. Días medios de cierre' = IF ( NOT ISBLANK ( [Días medios de cierre (año ant.)] ), [Días medios de cierre (año ref.)] - [Días medios de cierre (año ant.)] )
+		formatString: """▲ ""+0.0"" días"";""▼ ""-0.0"" días"";""= 0 días"""
+		displayFolder: Comparativa
+
+	/// Sentiment colour for the change of Días medios de cierre, read from Tokens.xlsx.
+	measure 'Color Var. Días medios de cierre' = VAR v = [Var. Días medios de cierre] RETURN SWITCH ( TRUE (), ISBLANK ( v ), 'Tokens'[_Color Text Muted], v > 0, 'Tokens'[_Color Sentiment Negative Base], v < 0, 'Tokens'[_Color Sentiment Positive Base], 'Tokens'[_Color Text Muted] )
+		displayFolder: Colores
+
+	/// Highlight colour for the channel with the lowest paid rate; brand primary for the rest.
+	measure 'Color % Pagado por canal' = VAR v = [% Pagado] VAR peor = MINX ( ALLSELECTED ( DimChannel[Channel] ), [% Pagado] ) RETURN IF ( v = peor, 'Tokens'[_Color Seed Brand Highlight], 'Tokens'[_Color Seed Brand Primary] )
+		displayFolder: Colores
+
+	/// Warning colour for lines that close slower than the average; brand primary for the rest.
+	measure 'Color Días por línea' = VAR v = [Días medios de cierre] VAR media = CALCULATE ( [Días medios de cierre], ALLSELECTED ( DimProduct[ProductLine] ) ) RETURN IF ( v > media, 'Tokens'[_Color Sentiment Warning Base], 'Tokens'[_Color Seed Brand Primary] )
+		displayFolder: Colores
+
+	/// Cell background: strong negative 8% over the average rejection rate, soft negative above it, plain otherwise.
+	measure 'Fondo % Rechazado' = VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= media * 1.08, 'Tokens'[_Color Sentiment Negative Base], v >= media, 'Tokens'[_Color Sentiment Negative 100], 'Tokens'[_Color Surface Visual] )
+		displayFolder: Colores
+
+	/// Cell text colour that keeps contrast over the background of Fondo % Rechazado.
+	measure 'Texto % Rechazado' = VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) RETURN IF ( v >= media * 1.08, 'Tokens'[_Color Text OnBrand], 'Tokens'[_Color Text Body] )
+		displayFolder: Colores
 
 	/// Placeholder column so the table can exist.
 	column Columna

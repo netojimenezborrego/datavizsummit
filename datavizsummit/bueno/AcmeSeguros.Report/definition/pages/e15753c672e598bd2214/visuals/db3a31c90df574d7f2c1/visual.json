@@ -3,11 +3,11 @@
   "name": "db3a31c90df574d7f2c1",
   "position": {
     "x": 32,
-    "y": 733,
-    "z": 13000,
-    "height": 315,
+    "y": 764,
+    "z": 14000,
+    "height": 284,
     "width": 1856,
-    "tabOrder": 13000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProduct.ProductName",
-              "nativeQueryRef": "ProductName"
+              "nativeQueryRef": "ProductName",
+              "displayName": "Producto"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
+              "nativeQueryRef": "Siniestros",
+              "displayName": "Siniestros"
             },
             {
               "field": {
@@ -51,11 +53,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros año anterior"
+                  "Property": "Siniestros (año ant.)"
                 }
               },
-              "queryRef": "Medidas.Siniestros año anterior",
-              "nativeQueryRef": "Siniestros año anterior"
+              "queryRef": "Medidas.Siniestros (año ant.)",
+              "nativeQueryRef": "Siniestros (año ant.)",
+              "displayName": "Año anterior"
             },
             {
               "field": {
@@ -65,11 +68,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var. % vs año anterior"
+                  "Property": "Var. Siniestros"
                 }
               },
-              "queryRef": "Medidas.Var. % vs año anterior",
-              "nativeQueryRef": "Var. % vs año anterior"
+              "queryRef": "Medidas.Var. Siniestros",
+              "nativeQueryRef": "Var. Siniestros",
+              "displayName": "Variación"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Medidas.Importe pagado",
-              "nativeQueryRef": "Importe pagado"
+              "nativeQueryRef": "Importe pagado",
+              "displayName": "Importe pagado"
             },
             {
               "field": {
@@ -97,7 +102,23 @@
                 }
               },
               "queryRef": "Medidas.% Pagado",
-              "nativeQueryRef": "% Pagado"
+              "nativeQueryRef": "% Pagado",
+              "displayName": "% Pagado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. % Pagado"
+                }
+              },
+              "queryRef": "Medidas.Var. % Pagado",
+              "nativeQueryRef": "Var. % Pagado",
+              "displayName": "Var. % Pagado"
             },
             {
               "field": {
@@ -111,7 +132,23 @@
                 }
               },
               "queryRef": "Medidas.Días medios de cierre",
-              "nativeQueryRef": "Días medios de cierre"
+              "nativeQueryRef": "Días medios de cierre",
+              "displayName": "Días de cierre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. Días medios de cierre"
+                }
+              },
+              "queryRef": "Medidas.Var. Días medios de cierre",
+              "nativeQueryRef": "Var. Días medios de cierre",
+              "displayName": "Var. días"
             }
           ]
         }
@@ -152,6 +189,98 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color Var. Siniestros"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Medidas.Var. Siniestros"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color Var. % Pagado"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Medidas.Var. % Pagado"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color Var. Días medios de cierre"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Medidas.Var. Días medios de cierre"
           }
         }
       ]
@@ -196,7 +325,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla: siniestros, variación frente al año anterior, importe pagado, porcentaje pagado y días de cierre por producto.'"
+                  "Value": "'Tabla: por producto, siniestros y variación, importe pagado, porcentaje pagado y días de cierre.'"
                 }
               }
             }

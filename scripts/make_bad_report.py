@@ -100,9 +100,38 @@ def messy_container(vc):
         vc["dropShadow"] = [{"properties": {"show": b(True)}}]
 
 
+def no_fx(node):
+    """Quita los enlaces fx: cada color ligado a una medida pasa a un hex escrito a mano,
+    y desaparece el formato condicional por columna (selector con metadata)."""
+    if isinstance(node, dict):
+        c = node.get("solid", {}).get("color") if isinstance(node.get("solid"), dict) else None
+        if isinstance(c, dict) and "Measure" in c.get("expr", {}):
+            node["solid"]["color"] = {"expr": {"Literal": {"Value": f"'{rng.choice(BLUES + OTHERS)}'"}}}
+        for k, val in list(node.items()):
+            if k == "values" and isinstance(val, list):
+                node[k] = [e for e in val if "metadata" not in e.get("selector", {})]
+            no_fx(node[k])
+    elif isinstance(node, list):
+        for x in node:
+            no_fx(x)
+
+
+def plain_names(node):
+    """Sin nombres para mostrar: ejes y encabezados con el nombre tecnico del campo."""
+    if isinstance(node, dict):
+        node.pop("displayName", None)
+        for val in node.values():
+            plain_names(val)
+    elif isinstance(node, list):
+        for x in node:
+            plain_names(x)
+
+
 def scatter_visual(v):
     vt = v["visual"]["visualType"]
     vis = v["visual"]
+    no_fx(vis)
+    plain_names(vis.get("query", {}))
     vc = vis.setdefault("visualContainerObjects", {})
     for k in ("stylePreset", "general"):  # sin preset y sin texto alternativo
         vc.pop(k, None)

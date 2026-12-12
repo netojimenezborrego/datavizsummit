@@ -59,16 +59,19 @@ def meas_field(table, prop):
     return {"Measure": {"Expression": {"SourceRef": {"Entity": table}}, "Property": prop}}
 
 
-def proj(kind, table, prop, active=None):
+def proj(kind, table, prop, active=None, name=None):
+    """name: texto que ve el usuario (ejes, encabezados, leyendas) en lugar del nombre del campo."""
     f = col_field(table, prop) if kind == "col" else meas_field(table, prop)
     p = {"field": f, "queryRef": f"{table}.{prop}", "nativeQueryRef": prop}
+    if name:
+        p["displayName"] = name
     if active is not None:
         p["active"] = active
     return p
 
 
-def mproj(prop):
-    return proj("meas", "Medidas", prop)
+def mproj(prop, name=None):
+    return proj("meas", "Medidas", prop, name=name)
 
 
 def region(c1, r1, c2, r2):
@@ -79,10 +82,12 @@ def region(c1, r1, c2, r2):
     return round(x), round(y), round(w), round(h)
 
 
-def fx_color(measure_name):
-    """Color enlazado a una medida _Color de la tabla Tokens (ruta Excel)."""
+def fx_color(measure_name, table=None):
+    """Color enlazado a una medida: las _Color viven en Tokens (ruta Excel); las de color
+    con significado (Color ...) viven en Medidas y a su vez leen de Tokens."""
+    table = table or ("Tokens" if measure_name.startswith("_") else "Medidas")
     return {"solid": {"color": {"expr": {"Measure": {
-        "Expression": {"SourceRef": {"Entity": "Tokens"}}, "Property": measure_name}}}}}
+        "Expression": {"SourceRef": {"Entity": table}}, "Property": measure_name}}}}}
 
 
 def vco(title=None, alt=None, preset=None, padding=None):
@@ -105,8 +110,9 @@ def sort_def(table, prop, kind, direction):
 
 
 class Page:
-    def __init__(self, key, display, title):
+    def __init__(self, key, display, title, extra=None):
         self.key, self.display, self.title = key, display, title
+        self.extra = extra or {}
         self.id = hid("page", key)
         self.visuals = []
         self.z = 0
@@ -154,91 +160,154 @@ def navigator(page, rect):
                           "Detalle de rechazos y Mantenimiento."))
 
 
-def slicer(page, vid, rect, table, column, mode, label, alt, sync=None):
+def slicer(page, vid, rect, table, column, mode, label, alt, sync=None, single=False, default=None):
+    objects = {"data": [{"properties": {"mode": s(mode)}}],
+               "header": [{"properties": {"show": boolean(True), "text": s(label)}}]}
+    if single:
+        objects["selection"] = [{"properties": {"strictSingleSelect": boolean(True)}}]
+    if default is not None:
+        objects["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2,
+            "From": [{"Name": "t", "Entity": table, "Type": 0}],
+            "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}},
+                                            "Property": column}}],
+                "Values": [[{"Literal": {"Value": default}}]]}}}]}}}}]
     page.add(vid, rect, {"visualType": "slicer"},
              query={"queryState": {"Values": {"projections": [proj("col", table, column)]}}},
-             objects={"data": [{"properties": {"mode": s(mode)}}],
-                      "header": [{"properties": {"show": boolean(True), "text": s(label)}}]},
-             vcos=vco(alt=alt, padding=8), sync=sync)
+             objects=objects, vcos=vco(alt=alt, padding=8), sync=sync)
 
 
-def kpi(page, vid, rect, measure, context, color_measure, alt):
+def label_card(page, vid, rect, measure, label, alt):
+    """Tarjeta de texto pequeña (sin acento) para el periodo comparado."""
+    page.add(vid, rect, {"visualType": "cardVisual"},
+             query={"queryState": {"Data": {"projections": [mproj(measure)]}}},
+             objects={
+                 "value": [{"properties": {"fontSize": num(12), "bold": boolean(False)},
+                            "selector": {"id": "default"}}],
+                 "label": [{"properties": {"text": s(label)}, "selector": {"id": "default"}}],
+                 "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}]},
+             vcos=vco(alt=alt))
+
+
+def kpi(page, vid, rect, base, label, color_measure, tips, alt):
+    """KPI del año de referencia: valor, variación frente al año anterior (color semántico
+    del Excel) y tendencia mensual en la propia tarjeta."""
     page.add(vid, rect, {"visualType": "cardVisual"},
              query={"queryState": {
-                 "Data": {"projections": [mproj(measure)]},
-                 "Tooltips": {"projections": [mproj(context)]}}},
+                 "Data": {"projections": [mproj(f"{base} (año ref.)", label)]},
+                 "TrendVisualCategory": {"projections": [proj("col", "DimDate", "Month", name="Mes")]},
+                 "Tooltips": {"projections": [mproj(m, n) for m, n in tips]}}},
              objects={
                  "value": [{"properties": {"fontColor": fx_color(color_measure)},
                             "selector": {"id": "default"}}],
+                 "label": [{"properties": {"text": s(label)}, "selector": {"id": "default"}}],
                  "accentBar": [{"properties": {"show": boolean(True),
                                                "color": fx_color(color_measure)},
                                 "selector": {"id": "default"}}],
+                 "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}],
+                 "referenceLabel": [{"properties": {"value": {"expr": meas_field("Medidas", f"Var. {base}")}}}],
+                 "referenceLabelTitle": [{"properties": {"show": boolean(True),
+                                                         "titleText": s("vs. año anterior")},
+                                          "selector": {"id": "default"}}],
+                 "referenceLabelValue": [{"properties": {
+                     "valueFontColor": {"solid": {"color": {"expr": meas_field("Medidas", f"Color Var. {base}")}}}},
+                     "selector": {"id": "default"}}],
+                 "trendVisualLibrary": [{"properties": {"show": boolean(True), "chartType": s("line"),
+                                                        "showTooltip": boolean(True)}}],
+                 "lineTrendVisual": [{"properties": {"lineColor": fx_color(color_measure),
+                                                     "lineShape": s("linear"),
+                                                     "fillArea": boolean(True),
+                                                     "fillAreaTransparency": num(85)}}],
              },
              vcos={**vco(alt=alt, preset="DVF KPI Primary"),
                    "visualTooltip": [{"properties": {"show": boolean(True)}}]})
 
 
-def line_chart(page, vid, rect, title, cat, meas, color_now, color_prev, alt):
-    """Dos series: año de referencia (fx marca) y año anterior (fx neutro)."""
-    now, prev = meas
+def tip_page_ref(page_id):
+    return {"visualTooltip": [{"properties": {"show": boolean(True), "type": s("Canvas"),
+                                              "section": s(page_id)}}]}
+
+
+def line_chart(page, vid, rect, title, cat, now, prev, color_now, color_prev, tips, alt):
+    """Año de referencia (marca, con etiquetas) frente al anterior (neutro, sin etiquetas)."""
     page.add(vid, rect, {"visualType": "lineChart"},
              query={"queryState": {
-                 "Category": {"projections": [proj("col", *cat)]},
-                 "Y": {"projections": [mproj(now), mproj(prev)]}}},
+                 "Category": {"projections": [proj("col", *cat, name="Mes")]},
+                 "Y": {"projections": [mproj(now[0], now[1]), mproj(prev[0], prev[1])]},
+                 "Tooltips": {"projections": [mproj(m, n) for m, n in tips]}}},
              objects={
                  "lineStyles": [
+                     {"properties": {"lineChartType": s("linear"), "strokeWidth": num(3)}},
                      {"properties": {"strokeColor": fx_color(color_now)},
-                      "selector": {"metadata": f"Medidas.{now}"}},
-                     {"properties": {"strokeColor": fx_color(color_prev)},
-                      "selector": {"metadata": f"Medidas.{prev}"}}],
+                      "selector": {"metadata": f"Medidas.{now[0]}"}},
+                     {"properties": {"strokeColor": fx_color(color_prev), "strokeWidth": num(2),
+                                     "lineStyle": s("dashed")},
+                      "selector": {"metadata": f"Medidas.{prev[0]}"}}],
+                 "labels": [
+                     {"properties": {"show": boolean(True)}},
+                     {"properties": {"showSeries": boolean(False)},
+                      "selector": {"metadata": f"Medidas.{prev[0]}"}}],
+                 "valueAxis": [{"properties": {"show": boolean(False), "gridlineShow": boolean(False)}}],
                  "legend": [{"properties": {"show": boolean(True), "position": s("Top")}}]},
              vcos=vco(title=title, alt=alt))
 
 
-def bar_chart(page, vid, rect, vtype, title, cat, meas, color_measure, alt, fx=True):
-    objects = None
-    if fx:
-        objects = {"dataPoint": [{"properties": {"fill": fx_color(color_measure)},
-                                  "selector": {"data": [{"roles": ["Category"]}]}}]}
-    page.add(vid, rect, {"visualType": vtype},
-             query={"queryState": {
-                 "Category": {"projections": [proj("col", *cat)]},
-                 "Y": {"projections": [mproj(meas)]}},
-                 "sortDefinition": sort_def("Medidas", meas, "meas", "Descending")},
-             objects=objects, vcos=vco(title=title, alt=alt))
+def bar_chart(page, vid, rect, vtype, title, cat, meas, color_measure, alt, tips=(), tip_page=None):
+    """Una sola serie con etiquetas de datos; el eje de valores sobra y se oculta."""
+    query = {"queryState": {
+        "Category": {"projections": [proj("col", cat[0], cat[1], name=cat[2])]},
+        "Y": {"projections": [mproj(meas[0], meas[1])]}},
+        "sortDefinition": sort_def("Medidas", meas[0], "meas", "Descending")}
+    if tips:
+        query["queryState"]["Tooltips"] = {"projections": [mproj(m, n) for m, n in tips]}
+    vcos = vco(title=title, alt=alt)
+    if tip_page:
+        vcos.update(tip_page_ref(tip_page))
+    page.add(vid, rect, {"visualType": vtype}, query=query,
+             objects={"dataPoint": [{"properties": {"fill": fx_color(color_measure)},
+                                     "selector": {"data": [{"roles": ["Category"]}]}}],
+                      "valueAxis": [{"properties": {"show": boolean(False), "gridlineShow": boolean(False)}}],
+                      "categoryAxis": [{"properties": {"showAxisTitle": boolean(False)}}]},
+             vcos=vcos)
 
 
-def table(page, vid, rect, title, cols, sort, alt):
-    projections = [proj(k, t, p) for (k, t, p) in cols]
+def table(page, vid, rect, title, cols, sort, alt, colors=None):
+    """cols: (kind, table, field, encabezado). colors: {medida: medida de color fx}."""
+    projections = [proj(k, t, p, name=n) for (k, t, p, n) in cols]
     objects = {"columnHeaders": [{"properties": {
         "autoSizeColumnWidth": boolean(True), "columnAdjustment": s("growToFit")}}]}
+    if colors:
+        objects["values"] = [
+            {"properties": {"fontColor": {"solid": {"color": {"expr": meas_field("Medidas", c)}}}},
+             "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
+                          "metadata": f"Medidas.{m}"}} for m, c in colors.items()]
     page.add(vid, rect, {"visualType": "tableEx"},
              query={"queryState": {"Values": {"projections": projections}},
                     "sortDefinition": sort_def(*sort)},
              objects=objects, vcos=vco(title=title, alt=alt, preset="DVF Comfortable"))
 
 
-def heatmap(page, vid, rect, title, alt):
+def heatmap(page, vid, rect, title, alt, tip_page=None):
     measure = "% Rechazado"
-    gradient = {"solid": {"color": {"expr": {"FillRule": {
-        "Input": {"SelectRef": {"ExpressionName": f"Medidas.{measure}"}},
-        "FillRule": {"linearGradient2": {
-            "min": {"color": {"Literal": {"Value": "'#E3E5E8'"}}},
-            "max": {"color": {"Literal": {"Value": "'#1F3A5F'"}}},
-            "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}}}}}
+    sel = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": f"Medidas.{measure}"}
+    vcos = vco(title=title, alt=alt, preset="DVF Comfortable")
+    if tip_page:
+        vcos.update(tip_page_ref(tip_page))
     page.add(vid, rect, {"visualType": "pivotTable"},
              query={"queryState": {
-                 "Rows": {"projections": [proj("col", "DimRegion", "Region")]},
-                 "Columns": {"projections": [proj("col", "DimProduct", "ProductLine")]},
+                 "Rows": {"projections": [proj("col", "DimRegion", "Region", name="Región")]},
+                 "Columns": {"projections": [proj("col", "DimProduct", "ProductLine", name="Línea")]},
                  "Values": {"projections": [mproj(measure)]}},
                  "sortDefinition": sort_def("DimRegion", "Region", "col", "Ascending")},
              objects={
                  "columnHeaders": [{"properties": {
                      "autoSizeColumnWidth": boolean(True), "columnAdjustment": s("growToFit")}}],
-                 "values": [{"properties": {"backColor": gradient},
-                             "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
-                                          "metadata": f"Medidas.{measure}"}}]},
-             vcos=vco(title=title, alt=alt, preset="DVF Comfortable"))
+                 "values": [{"properties": {
+                     "backColor": {"solid": {"color": {"expr": meas_field("Medidas", "Fondo % Rechazado")}}},
+                     "fontColor": {"solid": {"color": {"expr": meas_field("Medidas", "Texto % Rechazado")}}}},
+                     "selector": sel}]},
+             vcos=vcos)
 
 
 # ------------------------------------------------------------------ paginas
@@ -248,10 +317,12 @@ FILTER_H = 76
 Y_FILTERS = MARGIN + round(RH) + GUTTER           # fila de filtros, igual en todas las paginas
 Y0 = Y_FILTERS + FILTER_H + GUTTER                # arranque del contenido
 BOTTOM = H - MARGIN
+DEFAULT_YEAR = "2026L"                            # ultimo año con datos (hasta noviembre)
 FILTERS = [("year_slicer", "DimDate", "Year", "Año"),
            ("line_slicer", "DimProduct", "ProductLine", "Línea de producto"),
            ("region_slicer", "DimRegion", "Region", "Región"),
            ("channel_slicer", "DimChannel", "Channel", "Canal")]
+TIP_PAGE = hid("page", "tip")
 
 
 def band(c1, c2, y, h):
@@ -260,52 +331,70 @@ def band(c1, c2, y, h):
 
 
 def filter_row(p):
-    """Mismos cuatro desplegables, misma posicion y mismo estilo en cada pagina."""
-    x, _, w, _ = region(1, 1, 13, 2)
+    """Mismos desplegables, misma posicion y mismo estilo en cada pagina, y a la derecha
+    el periodo que se compara. El año es de seleccion unica (por defecto el ultimo)."""
+    x, _, w, _ = region(1, 1, 9, 2)
     sw = round((w - 3 * GUTTER) / 4)
     for i, (vid, t, c, label) in enumerate(FILTERS):
+        year = c == "Year"
         slicer(p, vid, (x + i * (sw + GUTTER), Y_FILTERS, sw, FILTER_H), t, c, "Dropdown", label,
-               f"Filtro desplegable por {label.lower()}.", sync=c)
+               f"Filtro desplegable por {label.lower()}.", sync=c,
+               single=year, default=DEFAULT_YEAR if year else None)
+    label_card(p, "period_card", band(9, 13, Y_FILTERS, FILTER_H), "Periodo de referencia",
+               "Periodo comparado", "Tarjeta: periodo del año seleccionado y periodo del año anterior con el que se compara.")
 
 
 def page1():
-    p = Page("p1", "Resumen", "Siniestros 2024-2025: ¿cuánto se paga y cuánto tarda en cerrarse?")
+    p = Page("p1", "Resumen", "Siniestros: ¿pagamos más y cerramos antes que el año pasado?")
     title_box(p, region(1, 1, 9, 2))
     navigator(p, region(9, 1, 13, 2))
     filter_row(p)
-    kh = 150
+    kh = 190
     kx, _, kw, _ = region(1, 1, 13, 2)
     cw4 = round((kw - 3 * GUTTER) / 4)
     specs = [
-        ("kpi_claims", "Siniestros", "Siniestros abiertos", "_Color Seed Brand Primary",
-         "Tarjeta: total de siniestros; el tooltip muestra cuántos siguen abiertos."),
-        ("kpi_paid_rate", "% Pagado", "% Rechazado", "_Color Sentiment Positive Base",
-         "Tarjeta: porcentaje de siniestros pagados; el tooltip muestra el porcentaje rechazado."),
-        ("kpi_paid_amount", "Importe pagado", "% Cobertura", "_Color Seed Brand Accent",
-         "Tarjeta: importe pagado; el tooltip muestra la cobertura sobre lo reclamado."),
-        ("kpi_days", "Días medios de cierre", "Días medios de cierre (pagados)",
-         "_Color Sentiment Warning Base",
-         "Tarjeta: días medios de cierre; el tooltip muestra los días de los siniestros pagados."),
+        ("kpi_claims", "Siniestros", "_Color Seed Brand Primary",
+         [("Siniestros (año ant.)", "Año anterior"), ("Siniestros abiertos", "Abiertos")],
+         "Tarjeta: siniestros del año, variación frente al año anterior y tendencia mensual."),
+        ("kpi_paid_rate", "% Pagado", "_Color Sentiment Positive Base",
+         [("% Pagado (año ant.)", "Año anterior"), ("% Rechazado", "% Rechazado")],
+         "Tarjeta: porcentaje pagado, variación en puntos frente al año anterior y tendencia mensual."),
+        ("kpi_paid_amount", "Importe pagado", "_Color Seed Brand Accent",
+         [("Importe pagado (año ant.)", "Año anterior"), ("% Cobertura", "Cobertura")],
+         "Tarjeta: importe pagado, variación frente al año anterior y tendencia mensual."),
+        ("kpi_days", "Días medios de cierre", "_Color Sentiment Warning Base",
+         [("Días medios de cierre (año ant.)", "Año anterior"),
+          ("Días medios de cierre (pagados)", "Días (solo pagados)")],
+         "Tarjeta: días medios de cierre, variación en días frente al año anterior y tendencia mensual."),
     ]
-    for i, (vid, m, ctx, colr, alt) in enumerate(specs):
-        kpi(p, vid, (kx + i * (cw4 + GUTTER), Y0, cw4, kh), m, ctx, colr, alt)
+    for i, (vid, base, colr, tips, alt) in enumerate(specs):
+        kpi(p, vid, (kx + i * (cw4 + GUTTER), Y0, cw4, kh), base, base, colr, tips, alt)
     y2 = Y0 + kh + GUTTER
-    mid = y2 + round((BOTTOM - y2 - GUTTER) * 0.5)
+    mid = y2 + round((BOTTOM - y2 - GUTTER) * 0.52)
     line_chart(p, "claims_trend", band(1, 7, y2, mid - y2),
-               "Siniestros por mes: año de referencia frente al anterior",
-               ("DimDate", "Month"), ["Siniestros año actual", "Siniestros año anterior"],
+               "Siniestros por mes frente al año anterior",
+               ("DimDate", "Month"), ("Siniestros (año ref.)", "Año seleccionado"),
+               ("Siniestros (año ant.)", "Año anterior"),
                "_Color Seed Brand Primary", "_Color Neutral 400",
+               [("Var. Siniestros", "Variación"), ("Importe pagado (año ref.)", "Importe pagado")],
                "Gráfico de líneas: siniestros de cada mes del año seleccionado frente al mismo mes del año anterior.")
     bar_chart(p, "claims_by_line", band(7, 13, y2, mid - y2), "barChart", "Siniestros por línea de producto",
-              ("DimProduct", "ProductLine"), "Siniestros", "_Color Seed Brand Primary",
-              "Gráfico de barras: siniestros por línea de producto, de mayor a menor.")
+              ("DimProduct", "ProductLine", "Línea"), ("Siniestros", "Siniestros"), "_Color Seed Brand Primary",
+              "Gráfico de barras: siniestros por línea de producto, de mayor a menor.", tip_page=TIP_PAGE)
     table(p, "product_detail", band(1, 13, mid + GUTTER, BOTTOM - mid - GUTTER), "Detalle por producto", [
-        ("col", "DimProduct", "ProductName"), ("meas", "Medidas", "Siniestros"),
-        ("meas", "Medidas", "Siniestros año anterior"), ("meas", "Medidas", "Var. % vs año anterior"),
-        ("meas", "Medidas", "Importe pagado"),
-        ("meas", "Medidas", "% Pagado"), ("meas", "Medidas", "Días medios de cierre")],
+        ("col", "DimProduct", "ProductName", "Producto"),
+        ("meas", "Medidas", "Siniestros", "Siniestros"),
+        ("meas", "Medidas", "Siniestros (año ant.)", "Año anterior"),
+        ("meas", "Medidas", "Var. Siniestros", "Variación"),
+        ("meas", "Medidas", "Importe pagado", "Importe pagado"),
+        ("meas", "Medidas", "% Pagado", "% Pagado"),
+        ("meas", "Medidas", "Var. % Pagado", "Var. % Pagado"),
+        ("meas", "Medidas", "Días medios de cierre", "Días de cierre"),
+        ("meas", "Medidas", "Var. Días medios de cierre", "Var. días")],
         ("Medidas", "Siniestros", "meas", "Descending"),
-        "Tabla: siniestros, variación frente al año anterior, importe pagado, porcentaje pagado y días de cierre por producto.")
+        "Tabla: por producto, siniestros y variación, importe pagado, porcentaje pagado y días de cierre.",
+        colors={"Var. Siniestros": "Color Var. Siniestros", "Var. % Pagado": "Color Var. % Pagado",
+                "Var. Días medios de cierre": "Color Var. Días medios de cierre"})
     return p
 
 
@@ -317,22 +406,32 @@ def page2():
     filter_row(p)
     hh = round((BOTTOM - Y0 - 2 * GUTTER) * 0.36)
     y2 = Y0 + hh + GUTTER
-    mh = round((BOTTOM - Y0 - 2 * GUTTER) * 0.30)
+    mh = round((BOTTOM - Y0 - 2 * GUTTER) * 0.32)
     y3 = y2 + mh + GUTTER
-    heatmap(p, "rejection_heatmap", band(1, 13, Y0, hh), "% Rechazado por región y línea de producto",
-            "Matriz: porcentaje de rechazo por región y línea de producto; más oscuro significa más rechazo.")
-    bar_chart(p, "paid_by_channel", band(1, 7, y2, mh), "barChart", "% Pagado por canal",
-              ("DimChannel", "Channel"), "% Pagado", "_Color Seed Brand Primary",
-              "Gráfico de barras: porcentaje de siniestros pagados por canal.")
-    bar_chart(p, "days_by_line", band(7, 13, y2, mh), "columnChart", "Días medios de cierre por línea",
-              ("DimProduct", "ProductLine"), "Días medios de cierre", "_Color Seed Brand Primary",
-              "Gráfico de columnas: días medios de cierre por línea de producto.")
+    heatmap(p, "rejection_heatmap", band(1, 13, Y0, hh),
+            "% Rechazado por región y línea: en rojo, por encima de la media",
+            "Matriz: porcentaje de rechazo por región y línea de producto; las celdas por encima de la media se marcan en rojo.",
+            tip_page=TIP_PAGE)
+    bar_chart(p, "paid_by_channel", band(1, 7, y2, mh), "barChart",
+              "% Pagado por canal: el canal más bajo, resaltado",
+              ("DimChannel", "Channel", "Canal"), ("% Pagado", "% Pagado"), "Color % Pagado por canal",
+              "Gráfico de barras: porcentaje de siniestros pagados por canal; el canal más bajo va en color de realce.",
+              tips=[("Siniestros", "Siniestros"), ("% Rechazado", "% Rechazado"), ("Var. % Pagado", "Var. % Pagado")])
+    bar_chart(p, "days_by_line", band(7, 13, y2, mh), "columnChart",
+              "Días medios de cierre por línea: en ámbar, más lentas que la media",
+              ("DimProduct", "ProductLine", "Línea"), ("Días medios de cierre", "Días de cierre"),
+              "Color Días por línea",
+              "Gráfico de columnas: días medios de cierre por línea; las más lentas que la media van en ámbar.",
+              tip_page=TIP_PAGE)
     table(p, "product_table", band(1, 13, y3, BOTTOM - y3), "Productos con más importe y rechazos", [
-        ("col", "DimProduct", "ProductName"), ("meas", "Medidas", "Siniestros"),
-        ("meas", "Medidas", "Importe reclamado"), ("meas", "Medidas", "Importe pagado"),
-        ("meas", "Medidas", "% Rechazado")],
+        ("col", "DimProduct", "ProductName", "Producto"),
+        ("meas", "Medidas", "Siniestros", "Siniestros"),
+        ("meas", "Medidas", "Siniestros rechazados", "Rechazados"),
+        ("meas", "Medidas", "% Rechazado", "% Rechazado"),
+        ("meas", "Medidas", "Importe reclamado", "Importe reclamado"),
+        ("meas", "Medidas", "Importe pagado", "Importe pagado")],
         ("Medidas", "Siniestros", "meas", "Descending"),
-        "Tabla: siniestros, importes y porcentaje rechazado por producto.")
+        "Tabla: siniestros, rechazados, porcentaje rechazado e importes por producto.")
     return p
 
 
@@ -340,21 +439,47 @@ def page3():
     p = Page("p3", "Mantenimiento", "Cómo se mantiene este reporte: un color, una sola fuente")
     title_box(p, region(1, 1, 9, 2))
     navigator(p, region(9, 1, 13, 2))
-    textbox(p, "text_source", region(1, 2, 5, 8),
+    textbox(p, "text_source", band(1, 5, Y_FILTERS, 300),
             "Una fuente de verdad. El color vive en el archivo del cliente (tres colores de "
             "marca y una tipografía). El build genera el tema, el Excel de tokens, las medidas "
-            "y la documentación.", size="26px")
-    textbox(p, "text_routes", region(5, 2, 9, 8),
+            "y la documentación.", size="22px")
+    textbox(p, "text_routes", band(5, 9, Y_FILTERS, 300),
             "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el "
-            "modelo. El tema cambia todo lo demás al aplicarlo y sincronizar.", size="26px")
-    textbox(p, "text_checklist", region(9, 2, 13, 8),
+            "modelo: barras, líneas, KPIs, variaciones y la matriz de rechazos. El tema cambia "
+            "todo lo demás al aplicarlo.", size="22px")
+    textbox(p, "text_checklist", band(9, 13, Y_FILTERS, 300),
             "Antes de publicar. Validación en PASSED, Excel y tema actualizados a la vez, "
-            "reporte revisado página por página en Power BI Desktop.", size="26px")
-    table(p, "token_table", region(1, 8, 13, 13), "Tokens leídos del Lakehouse", [
-        ("col", "Tokens", "category"), ("col", "Tokens", "token_id"),
-        ("col", "Tokens", "value"), ("col", "Tokens", "tier")],
+            "reporte revisado página por página en Power BI Desktop.", size="22px")
+    y = Y_FILTERS + 300 + GUTTER
+    table(p, "token_table", band(1, 13, y, BOTTOM - y), "Tokens leídos del Lakehouse (Tokens.xlsx)", [
+        ("col", "Tokens", "category", "Categoría"), ("col", "Tokens", "token_id", "Token"),
+        ("col", "Tokens", "value", "Valor"), ("col", "Tokens", "tier", "Nivel")],
         ("Tokens", "category", "col", "Ascending"),
         "Tabla: tokens de diseño (categoría, identificador, valor y nivel) leídos del Lakehouse.")
+    return p
+
+
+def tooltip_page():
+    """Página de tooltip (320x240): ficha de la categoría sobre la que pasa el ratón."""
+    p = Page("tip", "Tooltip ficha", "", extra={
+        "pageBinding": {"name": "Pod", "type": "Tooltip", "parameters": []},
+        "visibility": "HiddenInViewMode", "width": 320, "height": 240,
+        "displayOption": "ActualSize"})
+    p.id = TIP_PAGE
+    measures = [("Siniestros", "Siniestros"), ("Var. Siniestros", "vs. año anterior"),
+                ("% Pagado", "% Pagado"), ("% Rechazado", "% Rechazado"),
+                ("Importe pagado", "Importe pagado"), ("Días medios de cierre", "Días de cierre")]
+    p.add("tip_card", (8, 8, 304, 224), {"visualType": "cardVisual"},
+          query={"queryState": {"Data": {"projections": [mproj(m, n) for m, n in measures]}}},
+          objects={
+              "layout": [{"properties": {"style": s("Cards"), "columnCount": lit("2L"),
+                                         "maxTiles": lit("6L")}, "selector": {"id": "default"}}],
+              "value": [{"properties": {"fontSize": num(16)}, "selector": {"id": "default"}},
+                        {"properties": {"fontColor": {"solid": {"color": {"expr": meas_field(
+                            "Medidas", "Color Var. Siniestros")}}}},
+                         "selector": {"metadata": "Medidas.Var. Siniestros"}}],
+              "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}]},
+          vcos=vco(alt="Ficha de tooltip: siniestros, variación, porcentajes, importe y días de cierre."))
     return p
 
 
@@ -365,7 +490,7 @@ def write_json(path, obj):
 
 
 def main():
-    pages = [page1(), page2(), page3()]
+    pages = [page1(), page2(), page3(), tooltip_page()]
 
     # paginas y visuales (se reescriben por completo)
     pages_dir = DEF / "pages"
@@ -374,7 +499,7 @@ def main():
     for pg in pages:
         write_json(pages_dir / pg.id / "page.json", {
             "$schema": PAGE_SCHEMA, "name": pg.id, "displayName": pg.display,
-            "displayOption": "FitToPage", "height": H, "width": W})
+            "displayOption": "FitToPage", "height": H, "width": W, **pg.extra})
         for v in pg.visuals:
             write_json(pages_dir / pg.id / "visuals" / v["name"] / "visual.json", v)
     write_json(pages_dir / "pages.json", {
@@ -399,6 +524,9 @@ def main():
     pkgs.append({"name": "RegisteredResources", "type": "RegisteredResources",
                  "items": [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]})
     rep["resourcePackages"] = pkgs
+    # panel de filtros cerrado al abrir: los filtros que importan ya estan en la pagina
+    rep.setdefault("objects", {})["outspacePane"] = [
+        {"properties": {"expanded": boolean(False)}}]
     write_json(rp, rep)
     print(f"OK: {len(pages)} paginas, {sum(len(p.visuals) for p in pages)} visuales")
 

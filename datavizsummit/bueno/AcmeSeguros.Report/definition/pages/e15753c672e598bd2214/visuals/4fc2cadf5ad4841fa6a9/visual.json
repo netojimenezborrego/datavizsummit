@@ -3,11 +3,11 @@
   "name": "4fc2cadf5ad4841fa6a9",
   "position": {
     "x": 32,
-    "y": 393,
-    "z": 11000,
-    "height": 316,
+    "y": 433,
+    "z": 12000,
+    "height": 307,
     "width": 916,
-    "tabOrder": 11000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimDate.Month",
-              "nativeQueryRef": "Month"
+              "nativeQueryRef": "Month",
+              "displayName": "Mes"
             }
           ]
         },
@@ -41,11 +42,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros año actual"
+                  "Property": "Siniestros (año ref.)"
                 }
               },
-              "queryRef": "Medidas.Siniestros año actual",
-              "nativeQueryRef": "Siniestros año actual"
+              "queryRef": "Medidas.Siniestros (año ref.)",
+              "nativeQueryRef": "Siniestros (año ref.)",
+              "displayName": "Año seleccionado"
             },
             {
               "field": {
@@ -55,11 +57,46 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros año anterior"
+                  "Property": "Siniestros (año ant.)"
                 }
               },
-              "queryRef": "Medidas.Siniestros año anterior",
-              "nativeQueryRef": "Siniestros año anterior"
+              "queryRef": "Medidas.Siniestros (año ant.)",
+              "nativeQueryRef": "Siniestros (año ant.)",
+              "displayName": "Año anterior"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. Siniestros"
+                }
+              },
+              "queryRef": "Medidas.Var. Siniestros",
+              "nativeQueryRef": "Var. Siniestros",
+              "displayName": "Variación"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Importe pagado (año ref.)"
+                }
+              },
+              "queryRef": "Medidas.Importe pagado (año ref.)",
+              "nativeQueryRef": "Importe pagado (año ref.)",
+              "displayName": "Importe pagado"
             }
           ]
         }
@@ -67,6 +104,24 @@
     },
     "objects": {
       "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        },
         {
           "properties": {
             "strokeColor": {
@@ -87,7 +142,7 @@
             }
           },
           "selector": {
-            "metadata": "Medidas.Siniestros año actual"
+            "metadata": "Medidas.Siniestros (año ref.)"
           }
         },
         {
@@ -107,10 +162,71 @@
                   }
                 }
               }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
             }
           },
           "selector": {
-            "metadata": "Medidas.Siniestros año anterior"
+            "metadata": "Medidas.Siniestros (año ant.)"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Siniestros (año ant.)"
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ],
@@ -149,7 +265,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Siniestros por mes: año de referencia frente al anterior'"
+                  "Value": "'Siniestros por mes frente al año anterior'"
                 }
               }
             }

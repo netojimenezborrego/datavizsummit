@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "db3a31c90df574d7f2c1",
   "position": {
-    "x": 48,
-    "y": 735,
-    "z": 13000,
-    "height": 334,
-    "width": 1853,
-    "tabOrder": 13000
+    "x": 19,
+    "y": 768,
+    "z": 14000,
+    "height": 288,
+    "width": 1856,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "tableEx",
@@ -51,11 +51,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Siniestros año anterior"
+                  "Property": "Siniestros (año ant.)"
                 }
               },
-              "queryRef": "Medidas.Siniestros año anterior",
-              "nativeQueryRef": "Siniestros año anterior"
+              "queryRef": "Medidas.Siniestros (año ant.)",
+              "nativeQueryRef": "Siniestros (año ant.)"
             },
             {
               "field": {
@@ -65,11 +65,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Var. % vs año anterior"
+                  "Property": "Var. Siniestros"
                 }
               },
-              "queryRef": "Medidas.Var. % vs año anterior",
-              "nativeQueryRef": "Var. % vs año anterior"
+              "queryRef": "Medidas.Var. Siniestros",
+              "nativeQueryRef": "Var. Siniestros"
             },
             {
               "field": {
@@ -107,11 +107,39 @@
                       "Entity": "Medidas"
                     }
                   },
+                  "Property": "Var. % Pagado"
+                }
+              },
+              "queryRef": "Medidas.Var. % Pagado",
+              "nativeQueryRef": "Var. % Pagado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
                   "Property": "Días medios de cierre"
                 }
               },
               "queryRef": "Medidas.Días medios de cierre",
               "nativeQueryRef": "Días medios de cierre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. Días medios de cierre"
+                }
+              },
+              "queryRef": "Medidas.Var. Días medios de cierre",
+              "nativeQueryRef": "Var. Días medios de cierre"
             }
           ]
         }
@@ -141,21 +169,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibri'"
+                  "Value": "'Times New Roman'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -175,7 +203,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F5597'"
+                      "Value": "'#1B4F8F'"
                     }
                   }
                 }
@@ -204,14 +232,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Arial'"
+                  "Value": "'Comic Sans MS'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -231,7 +259,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FAFAFA'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -242,7 +270,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FAFAFA'"
+                      "Value": "'#F7F2E8'"
                     }
                   }
                 }
@@ -266,7 +294,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C00000'"
+                      "Value": "'#1B4F8F'"
                     }
                   }
                 }
@@ -275,7 +303,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "3D"
                 }
               }
             }
@@ -284,6 +312,65 @@
       ]
     },
     "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por producto'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Georgia'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3465A4'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "subTitle": [
         {
           "properties": {
@@ -297,13 +384,38 @@
           }
         }
       ],
-      "dropShadow": [
+      "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3A5F'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
                 }
               }
             }

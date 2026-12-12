@@ -92,9 +92,12 @@ def q(name):
 
 
 def measure(name, expr, fmt, folder, desc):
+    if fmt and '"' in fmt:
+        fmt = '"%s"' % fmt.replace('"', '""')
+    fs = "\t\tformatString: %s\n" % fmt if fmt else ""
     return (
-        "\t/// %s\n\tmeasure %s = %s\n\t\tformatString: %s\n\t\tdisplayFolder: %s\n"
-        % (desc, q(name), expr, fmt, folder)
+        "\t/// %s\n\tmeasure %s = %s\n%s\t\tdisplayFolder: %s\n"
+        % (desc, q(name), expr, fs, folder)
     )
 
 
@@ -168,7 +171,7 @@ def main():
     tables = {}
     tables["DimDate"] = table_file(
         "DimDate",
-        "Calendar at daily grain, one row per date from 2024-01-01 to 2025-12-31.",
+        "Calendar at daily grain, one row per date from 2024-01-01 to 2026-12-31. Claims run to 2026-11-30.",
         col("DateKey", "int64", hidden=True, fmt="0", desc="Date as yyyymmdd. Key used by FactClaim.")
         + "\n" + col("Date", "dateTime", fmt="dd/mm/yyyy", key=True)
         + "\n" + col("Year", "int64", fmt="0")
@@ -195,7 +198,7 @@ def main():
 
     # --- fact
     tables["FactClaim"] = table_file(
-        "FactClaim", "Insurance claims. One row is one claim; 50,000 synthetic claims over 2024-2025.",
+        "FactClaim", "Insurance claims. One row is one claim; 74,478 synthetic claims from January 2024 to November 2026.",
         col("ClaimID", "int64", hidden=True, fmt="0", desc="Claim identifier.")
         + "\n" + col("DateKey", "int64", hidden=True, fmt="0", desc="Claim date as yyyymmdd.")
         + "\n" + col("ProductKey", "int64", hidden=True, fmt="0")
@@ -222,17 +225,63 @@ def main():
     M.append(measure("% Abierto", "DIVIDE ( [Siniestros abiertos], [Siniestros] )", "0.0%", "Ratios", "Share of claims still Abierto, by number of claims."))
     M.append(measure("Días medios de cierre", "AVERAGE ( %s[DaysToClose] )" % f, "0.0", "Tiempos", "Average days to close. Open claims have no value and are left out."))
     M.append(measure("Días medios de cierre (pagados)", "CALCULATE ( [Días medios de cierre], %s[Status] = \"Pagado\" )" % f, "0.0", "Tiempos", "Average days to close for claims that ended Pagado."))
-    ref = "SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ) ) )"
-    M.append(measure("Año de referencia", ref, "0", "Comparativa", "Year selected in the slicer; with no selection, the latest year in the data."))
-    M.append(measure("Siniestros año actual",
-        "VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )",
-        "#,##0", "Comparativa", "Claims in the reference year, keeping the month on the axis."))
-    M.append(measure("Siniestros año anterior",
-        "VAR y = [Año de referencia] RETURN CALCULATE ( [Siniestros], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1 )",
-        "#,##0", "Comparativa", "Claims in the year before the reference year, same month."))
-    M.append(measure("Var. % vs año anterior",
-        "DIVIDE ( [Siniestros año actual] - [Siniestros año anterior], [Siniestros año anterior] )",
-        "+0.0%;-0.0%;0.0%", "Comparativa", "Change in claims against the previous year. Blank when there is no previous year."))
+    # --- comparativa interanual: año de referencia frente al mismo periodo del año anterior
+    M.append(measure("Año de referencia",
+        "SELECTEDVALUE ( DimDate[Year], CALCULATE ( MAX ( DimDate[Year] ), ALLSELECTED ( DimDate ), %s ) )" % f,
+        "0", "Comparativa", "Year selected in the slicer; with no selection, the latest year with claims."))
+    M.append(measure("Corte año de referencia",
+        "VAR y = [Año de referencia] RETURN CALCULATE ( MAX ( %s[DateKey] ), REMOVEFILTERS ( DimDate ), DimDate[Year] = y )" % f,
+        "0", "Comparativa", "Last claim date (yyyymmdd) of the reference year. The previous year is cut at the same day."))
+    M.append(measure("Periodo de referencia",
+        'VAR y = [Año de referencia] VAR k = [Corte año de referencia] '
+        'VAR m = FORMAT ( DATE ( y, MOD ( INT ( k / 100 ), 100 ), 1 ), "mmm" ) '
+        'RETURN "ene–" & m & " " & y & " frente a ene–" & m & " " & ( y - 1 )',
+        "", "Comparativa", "Text that names the two periods being compared."))
+    comp = [("Siniestros", "#,##0", "pct", "neg"), ("Importe pagado", "#,##0", "pct", "neutral"),
+            ("% Pagado", "0.0%", "pp", "pos"), ("Días medios de cierre", "0.0", "abs", "neg")]
+    for base, fmt, kind, sense in comp:
+        M.append(measure(base + " (año ref.)",
+            "VAR y = [Año de referencia] RETURN CALCULATE ( [%s], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y )" % base,
+            fmt, "Comparativa", "%s in the reference year. Keeps the month on the axis." % base))
+        M.append(measure(base + " (año ant.)",
+            "VAR y = [Año de referencia] VAR k = [Corte año de referencia] RETURN "
+            "CALCULATE ( [%s], REMOVEFILTERS ( DimDate[Year] ), DimDate[Year] = y - 1, DimDate[DateKey] <= k - 10000 )" % base,
+            fmt, "Comparativa", "%s in the previous year, cut at the same day as the reference year." % base))
+        cur, prev = "[%s (año ref.)]" % base, "[%s (año ant.)]" % base
+        if kind == "pct":
+            expr, vfmt = "DIVIDE ( %s - %s, %s )" % (cur, prev, prev), '"▲ "+0.0%;"▼ "-0.0%;"= "0.0%'
+        elif kind == "pp":
+            expr, vfmt = "IF ( NOT ISBLANK ( %s ), ( %s - %s ) * 100 )" % (prev, cur, prev), '"▲ "+0.0" pp";"▼ "-0.0" pp";"= 0 pp"'
+        else:
+            expr, vfmt = "IF ( NOT ISBLANK ( %s ), %s - %s )" % (prev, cur, prev), '"▲ "+0.0" días";"▼ "-0.0" días";"= 0 días"'
+        M.append(measure("Var. " + base, expr, vfmt, "Comparativa",
+            "Change of %s against the same period of the previous year." % base))
+        # color semantico leido del Excel de tokens
+        up = {"neg": "'Tokens'[_Color Sentiment Negative Base]", "pos": "'Tokens'[_Color Sentiment Positive Base]",
+              "neutral": "'Tokens'[_Color Text Muted]"}[sense]
+        down = {"neg": "'Tokens'[_Color Sentiment Positive Base]", "pos": "'Tokens'[_Color Sentiment Negative Base]",
+                "neutral": "'Tokens'[_Color Text Muted]"}[sense]
+        M.append(measure("Color Var. " + base,
+            "VAR v = [Var. %s] RETURN SWITCH ( TRUE (), ISBLANK ( v ), 'Tokens'[_Color Text Muted], v > 0, %s, v < 0, %s, 'Tokens'[_Color Text Muted] )" % (base, up, down),
+            "", "Colores", "Sentiment colour for the change of %s, read from Tokens.xlsx." % base))
+    # --- colores con significado, todos leidos del Excel de tokens
+    M.append(measure("Color % Pagado por canal",
+        "VAR v = [% Pagado] VAR peor = MINX ( ALLSELECTED ( DimChannel[Channel] ), [% Pagado] ) "
+        "RETURN IF ( v = peor, 'Tokens'[_Color Seed Brand Highlight], 'Tokens'[_Color Seed Brand Primary] )",
+        "", "Colores", "Highlight colour for the channel with the lowest paid rate; brand primary for the rest."))
+    M.append(measure("Color Días por línea",
+        "VAR v = [Días medios de cierre] VAR media = CALCULATE ( [Días medios de cierre], ALLSELECTED ( DimProduct[ProductLine] ) ) "
+        "RETURN IF ( v > media, 'Tokens'[_Color Sentiment Warning Base], 'Tokens'[_Color Seed Brand Primary] )",
+        "", "Colores", "Warning colour for lines that close slower than the average; brand primary for the rest."))
+    M.append(measure("Fondo % Rechazado",
+        "VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) "
+        "RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= media * 1.08, 'Tokens'[_Color Sentiment Negative Base], "
+        "v >= media, 'Tokens'[_Color Sentiment Negative 100], 'Tokens'[_Color Surface Visual] )",
+        "", "Colores", "Cell background: strong negative 8% over the average rejection rate, soft negative above it, plain otherwise."))
+    M.append(measure("Texto % Rechazado",
+        "VAR v = [% Rechazado] VAR media = CALCULATE ( [% Rechazado], ALLSELECTED ( DimRegion ), ALLSELECTED ( DimProduct ) ) "
+        "RETURN IF ( v >= media * 1.08, 'Tokens'[_Color Text OnBrand], 'Tokens'[_Color Text Body] )",
+        "", "Colores", "Cell text colour that keeps contrast over the background of Fondo % Rechazado."))
     tables["Medidas"] = table_file(
         "Medidas", "Measures of the claims model. It holds no data.",
         "\n".join(M) + "\n" + col("Columna", "int64", hidden=True, fmt="0", desc="Placeholder column so the table can exist."),

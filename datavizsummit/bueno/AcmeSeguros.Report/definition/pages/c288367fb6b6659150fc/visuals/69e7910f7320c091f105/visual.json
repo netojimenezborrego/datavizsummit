@@ -4,10 +4,10 @@
   "position": {
     "x": 32,
     "y": 524,
-    "z": 8000,
-    "height": 234,
+    "z": 9000,
+    "height": 250,
     "width": 916,
-    "tabOrder": 8000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "barChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimChannel.Channel",
-              "nativeQueryRef": "Channel"
+              "nativeQueryRef": "Channel",
+              "displayName": "Canal"
             }
           ]
         },
@@ -45,7 +46,57 @@
                 }
               },
               "queryRef": "Medidas.% Pagado",
-              "nativeQueryRef": "% Pagado"
+              "nativeQueryRef": "% Pagado",
+              "displayName": "% Pagado"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Siniestros"
+                }
+              },
+              "queryRef": "Medidas.Siniestros",
+              "nativeQueryRef": "Siniestros",
+              "displayName": "Siniestros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% Rechazado"
+                }
+              },
+              "queryRef": "Medidas.% Rechazado",
+              "nativeQueryRef": "% Rechazado",
+              "displayName": "% Rechazado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. % Pagado"
+                }
+              },
+              "queryRef": "Medidas.Var. % Pagado",
+              "nativeQueryRef": "Var. % Pagado",
+              "displayName": "Var. % Pagado"
             }
           ]
         }
@@ -79,10 +130,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Tokens"
+                          "Entity": "Medidas"
                         }
                       },
-                      "Property": "_Color Seed Brand Primary"
+                      "Property": "Color % Pagado por canal"
                     }
                   }
                 }
@@ -97,6 +148,39 @@
                 ]
               }
             ]
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -115,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Pagado por canal'"
+                  "Value": "'% Pagado por canal: el canal más bajo, resaltado'"
                 }
               }
             }
@@ -141,7 +225,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gráfico de barras: porcentaje de siniestros pagados por canal.'"
+                  "Value": "'Gráfico de barras: porcentaje de siniestros pagados por canal; el canal más bajo va en color de realce.'"
                 }
               }
             }

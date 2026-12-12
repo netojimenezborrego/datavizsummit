@@ -3,11 +3,11 @@
   "name": "982ba2088d10237282c6",
   "position": {
     "x": 32,
-    "y": 782,
-    "z": 10000,
-    "height": 266,
+    "y": 798,
+    "z": 11000,
+    "height": 250,
     "width": 1856,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProduct.ProductName",
-              "nativeQueryRef": "ProductName"
+              "nativeQueryRef": "ProductName",
+              "displayName": "Producto"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Medidas.Siniestros",
-              "nativeQueryRef": "Siniestros"
+              "nativeQueryRef": "Siniestros",
+              "displayName": "Siniestros"
             },
             {
               "field": {
@@ -51,25 +53,12 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Importe reclamado"
+                  "Property": "Siniestros rechazados"
                 }
               },
-              "queryRef": "Medidas.Importe reclamado",
-              "nativeQueryRef": "Importe reclamado"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Importe pagado"
-                }
-              },
-              "queryRef": "Medidas.Importe pagado",
-              "nativeQueryRef": "Importe pagado"
+              "queryRef": "Medidas.Siniestros rechazados",
+              "nativeQueryRef": "Siniestros rechazados",
+              "displayName": "Rechazados"
             },
             {
               "field": {
@@ -83,7 +72,38 @@
                 }
               },
               "queryRef": "Medidas.% Rechazado",
-              "nativeQueryRef": "% Rechazado"
+              "nativeQueryRef": "% Rechazado",
+              "displayName": "% Rechazado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Importe reclamado"
+                }
+              },
+              "queryRef": "Medidas.Importe reclamado",
+              "nativeQueryRef": "Importe reclamado",
+              "displayName": "Importe reclamado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Importe pagado"
+                }
+              },
+              "queryRef": "Medidas.Importe pagado",
+              "nativeQueryRef": "Importe pagado",
+              "displayName": "Importe pagado"
             }
           ]
         }
@@ -168,7 +188,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tabla: siniestros, importes y porcentaje rechazado por producto.'"
+                  "Value": "'Tabla: siniestros, rechazados, porcentaje rechazado e importes por producto.'"
                 }
               }
             }

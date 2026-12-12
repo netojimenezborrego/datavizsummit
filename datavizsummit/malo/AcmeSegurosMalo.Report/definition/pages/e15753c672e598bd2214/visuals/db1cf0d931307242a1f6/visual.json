@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "db1cf0d931307242a1f6",
   "position": {
-    "x": 26,
-    "y": 27,
+    "x": 34,
+    "y": 28,
     "z": 1000,
-    "height": 48,
-    "width": 1237,
+    "height": 52,
+    "width": 1229,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,16 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "Siniestros 2024-2025: ¿cuánto se paga y cuánto tarda en cerrarse?",
+                    "value": "Siniestros: ¿pagamos más y cerramos antes que el año pasado?",
                     "textStyle": {
-                      "fontFamily": "Times New Roman",
-                      "fontSize": "15px",
-                      "fontWeight": "normal",
-                      "color": "#255FA8"
+                      "fontFamily": "Tahoma",
+                      "fontSize": "17px",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -36,7 +36,7 @@
       ]
     },
     "visualContainerObjects": {
-      "border": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -51,23 +51,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C00000'"
+                      "Value": "'#E8EEF5'"
                     }
                   }
                 }
               }
             },
-            "radius": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }

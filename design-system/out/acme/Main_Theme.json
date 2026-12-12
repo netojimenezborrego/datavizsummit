@@ -1095,6 +1095,88 @@
         ]
       }
     },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6D7785"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#4E555F"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E3E5E8"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6D7785"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#4E555F"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E3E5E8"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#4E555F"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#4E555F"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#4E555F"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F3A5F"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 12.0
+          }
+        ]
+      }
+    },
     "bookmarkNavigator": {
       "*": {
         "fill": [
@@ -1184,6 +1266,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1304,6 +1387,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1424,6 +1508,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1544,6 +1629,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1664,6 +1750,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1740,82 +1827,7 @@
         ],
         "labels": [
           {
-            "color": {
-              "solid": {
-                "color": "#4E555F"
-              }
-            }
-          }
-        ],
-        "title": [
-          {
-            "fontColor": {
-              "solid": {
-                "color": "#1F3A5F"
-              }
-            },
-            "fontFamily": "Segoe UI",
-            "fontSize": 12.0
-          }
-        ]
-      }
-    },
-    "lineChart": {
-      "*": {
-        "categoryAxis": [
-          {
-            "labelColor": {
-              "solid": {
-                "color": "#6D7785"
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": "#4E555F"
-              }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": "#E3E5E8"
-              }
-            }
-          }
-        ],
-        "valueAxis": [
-          {
-            "labelColor": {
-              "solid": {
-                "color": "#6D7785"
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": "#4E555F"
-              }
-            },
-            "gridlineColor": {
-              "solid": {
-                "color": "#E3E5E8"
-              }
-            }
-          }
-        ],
-        "legend": [
-          {
-            "labelColor": {
-              "solid": {
-                "color": "#4E555F"
-              }
-            },
-            "titleColor": {
-              "solid": {
-                "color": "#4E555F"
-              }
-            }
-          }
-        ],
-        "labels": [
-          {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1892,6 +1904,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -1968,6 +1981,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2044,6 +2058,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2120,6 +2135,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2196,6 +2212,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2272,6 +2289,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2348,6 +2366,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2424,6 +2443,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2500,6 +2520,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2576,6 +2597,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2652,6 +2674,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2728,6 +2751,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2804,6 +2828,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2880,6 +2905,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -2956,6 +2982,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"
@@ -3032,6 +3059,7 @@
         ],
         "labels": [
           {
+            "show": true,
             "color": {
               "solid": {
                 "color": "#4E555F"

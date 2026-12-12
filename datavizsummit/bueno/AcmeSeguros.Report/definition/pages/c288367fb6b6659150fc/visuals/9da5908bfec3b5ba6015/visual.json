@@ -4,10 +4,10 @@
   "position": {
     "x": 32,
     "y": 219,
-    "z": 7000,
+    "z": 8000,
     "height": 281,
     "width": 1856,
-    "tabOrder": 7000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimRegion.Region",
-              "nativeQueryRef": "Region"
+              "nativeQueryRef": "Region",
+              "displayName": "Región"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "DimProduct.ProductLine",
-              "nativeQueryRef": "ProductLine"
+              "nativeQueryRef": "ProductLine",
+              "displayName": "Línea"
             }
           ]
         },
@@ -114,37 +116,29 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "SelectRef": {
-                          "ExpressionName": "Medidas.% Rechazado"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
                         }
                       },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#E3E5E8'"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#1F3A5F'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
+                      "Property": "Fondo % Rechazado"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
                         }
-                      }
+                      },
+                      "Property": "Texto % Rechazado"
                     }
                   }
                 }
@@ -178,7 +172,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Rechazado por región y línea de producto'"
+                  "Value": "'% Rechazado por región y línea: en rojo, por encima de la media'"
                 }
               }
             }
@@ -204,7 +198,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matriz: porcentaje de rechazo por región y línea de producto; más oscuro significa más rechazo.'"
+                  "Value": "'Matriz: porcentaje de rechazo por región y línea de producto; las celdas por encima de la media se marcan en rojo.'"
                 }
               }
             }
@@ -218,6 +212,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'DVF Comfortable'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'b062a9fb18604e48392b'"
                 }
               }
             }

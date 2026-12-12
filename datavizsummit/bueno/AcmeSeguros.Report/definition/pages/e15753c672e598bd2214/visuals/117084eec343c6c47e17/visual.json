@@ -4,10 +4,10 @@
   "position": {
     "x": 1442,
     "y": 219,
-    "z": 10000,
-    "height": 150,
+    "z": 11000,
+    "height": 190,
     "width": 446,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,31 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Días medios de cierre"
+                  "Property": "Días medios de cierre (año ref.)"
                 }
               },
-              "queryRef": "Medidas.Días medios de cierre",
-              "nativeQueryRef": "Días medios de cierre"
+              "queryRef": "Medidas.Días medios de cierre (año ref.)",
+              "nativeQueryRef": "Días medios de cierre (año ref.)",
+              "displayName": "Días medios de cierre"
+            }
+          ]
+        },
+        "TrendVisualCategory": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "DimDate.Month",
+              "nativeQueryRef": "Month",
+              "displayName": "Mes"
             }
           ]
         },
@@ -41,11 +61,27 @@
                       "Entity": "Medidas"
                     }
                   },
+                  "Property": "Días medios de cierre (año ant.)"
+                }
+              },
+              "queryRef": "Medidas.Días medios de cierre (año ant.)",
+              "nativeQueryRef": "Días medios de cierre (año ant.)",
+              "displayName": "Año anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
                   "Property": "Días medios de cierre (pagados)"
                 }
               },
               "queryRef": "Medidas.Días medios de cierre (pagados)",
-              "nativeQueryRef": "Días medios de cierre (pagados)"
+              "nativeQueryRef": "Días medios de cierre (pagados)",
+              "displayName": "Días (solo pagados)"
             }
           ]
         }
@@ -68,6 +104,22 @@
                       "Property": "_Color Sentiment Warning Base"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Días medios de cierre'"
                 }
               }
             }
@@ -108,6 +160,158 @@
             "id": "default"
           }
         }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Var. Días medios de cierre"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vs. año anterior'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabelValue": [
+        {
+          "properties": {
+            "valueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color Var. Días medios de cierre"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "trendVisualLibrary": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "chartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'line'"
+                }
+              }
+            },
+            "showTooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineTrendVisual": [
+        {
+          "properties": {
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Tokens"
+                        }
+                      },
+                      "Property": "_Color Sentiment Warning Base"
+                    }
+                  }
+                }
+              }
+            },
+            "lineShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
+            "fillArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fillAreaTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -117,7 +321,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: días medios de cierre; el tooltip muestra los días de los siniestros pagados.'"
+                  "Value": "'Tarjeta: días medios de cierre, variación en días frente al año anterior y tendencia mensual.'"
                 }
               }
             }
