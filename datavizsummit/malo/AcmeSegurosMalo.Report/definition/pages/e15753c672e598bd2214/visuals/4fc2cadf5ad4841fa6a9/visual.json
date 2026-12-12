@@ -3,9 +3,9 @@
   "name": "4fc2cadf5ad4841fa6a9",
   "position": {
     "x": 34,
-    "y": 416,
+    "y": 456,
     "z": 12000,
-    "height": 298,
+    "height": 278,
     "width": 932,
     "tabOrder": 12000
   },
@@ -98,6 +98,23 @@
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F4C81'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "lineStyles": [
         {
           "properties": {
@@ -216,23 +233,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F4C81'"
-                    }
-                  }
                 }
               }
             }

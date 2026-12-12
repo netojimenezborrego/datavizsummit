@@ -5,7 +5,7 @@
     "x": 989,
     "y": 237,
     "z": 10000,
-    "height": 171,
+    "height": 211,
     "width": 484,
     "tabOrder": 10000
   },
@@ -92,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F3A5F'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -101,14 +101,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "18D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibri'"
+                  "Value": "'Tahoma'"
                 }
               }
             },
@@ -149,7 +149,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibri'"
+                  "Value": "'Courier New'"
                 }
               }
             }
@@ -165,7 +165,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -174,7 +174,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E3C72'"
+                      "Value": "'#1B4F8F'"
                     }
                   }
                 }
@@ -192,7 +192,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -228,29 +228,18 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "referenceLabelTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vs. año anterior'"
-                }
-              }
-            }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Importe pagado (año ref.)",
+            "id": "814e6c77-0ca3-5ca5-4a25-aafacaf52000",
+            "order": 0
           }
         }
       ],
@@ -270,7 +259,16 @@
             }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Importe pagado (año ref.)",
+            "id": "814e6c77-0ca3-5ca5-4a25-aafacaf52000",
+            "order": 0
           }
         }
       ],
@@ -304,17 +302,6 @@
       "lineTrendVisual": [
         {
           "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1B4F8F'"
-                    }
-                  }
-                }
-              }
-            },
             "lineShape": {
               "expr": {
                 "Literal": {

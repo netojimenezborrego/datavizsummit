@@ -3,9 +3,9 @@
   "name": "4fc2cadf5ad4841fa6a9",
   "position": {
     "x": 32,
-    "y": 433,
+    "y": 473,
     "z": 12000,
-    "height": 307,
+    "height": 287,
     "width": 916,
     "tabOrder": 12000
   },
@@ -103,28 +103,10 @@
       }
     },
     "objects": {
-      "lineStyles": [
+      "dataPoint": [
         {
           "properties": {
-            "lineChartType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'linear'"
-                }
-              }
-            },
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "3D"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "strokeColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -147,7 +129,7 @@
         },
         {
           "properties": {
-            "strokeColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
@@ -162,7 +144,34 @@
                   }
                 }
               }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Siniestros (año ant.)"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
             },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
             "strokeWidth": {
               "expr": {
                 "Literal": {

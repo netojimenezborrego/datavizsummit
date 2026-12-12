@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "117084eec343c6c47e17",
   "position": {
-    "x": 1427,
-    "y": 226,
+    "x": 1425,
+    "y": 235,
     "z": 11000,
-    "height": 189,
-    "width": 403,
+    "height": 194,
+    "width": 430,
     "tabOrder": 11000
   },
   "visual": {
@@ -92,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A5298'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -101,21 +101,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "31D"
+                  "Value": "22D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comic Sans MS'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -142,14 +142,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "11D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tahoma'"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -165,7 +165,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -174,7 +174,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E3C72'"
+                      "Value": "'#1B4F8F'"
                     }
                   }
                 }
@@ -192,7 +192,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -201,7 +201,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E75B6'"
+                      "Value": "'#C00000'"
                     }
                   }
                 }
@@ -228,29 +228,18 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "referenceLabelTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vs. año anterior'"
-                }
-              }
-            }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Días medios de cierre (año ref.)",
+            "id": "e87a301d-0fea-f3bc-95e8-4f2f7b272ea7",
+            "order": 0
           }
         }
       ],
@@ -270,7 +259,16 @@
             }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Días medios de cierre (año ref.)",
+            "id": "e87a301d-0fea-f3bc-95e8-4f2f7b272ea7",
+            "order": 0
           }
         }
       ],
@@ -304,17 +302,6 @@
       "lineTrendVisual": [
         {
           "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1B4F8F'"
-                    }
-                  }
-                }
-              }
-            },
             "lineShape": {
               "expr": {
                 "Literal": {
@@ -354,7 +341,7 @@
           }
         }
       ],
-      "title": [
+      "border": [
         {
           "properties": {
             "show": {
@@ -364,42 +351,28 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Calibri'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C00000'"
+                      "Value": "'#2E75B6'"
                     }
                   }
                 }
               }
             },
-            "alignment": {
+            "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "16D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -421,7 +394,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EEF3F8'"
+                      "Value": "'#F2F6FA'"
                     }
                   }
                 }
@@ -431,19 +404,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

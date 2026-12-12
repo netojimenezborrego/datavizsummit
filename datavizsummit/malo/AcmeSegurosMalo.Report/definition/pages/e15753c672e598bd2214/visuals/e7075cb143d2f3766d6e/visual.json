@@ -5,7 +5,7 @@
     "x": 489,
     "y": 212,
     "z": 9000,
-    "height": 201,
+    "height": 241,
     "width": 436,
     "tabOrder": 9000
   },
@@ -92,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E75B6'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }
@@ -108,14 +108,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Georgia'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -142,7 +142,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "10D"
                 }
               }
             },
@@ -228,29 +228,18 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "referenceLabelTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vs. año anterior'"
-                }
-              }
-            }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.% Pagado (año ref.)",
+            "id": "7edcd6d6-2f87-2153-e91a-7b579eff8eb3",
+            "order": 0
           }
         }
       ],
@@ -270,7 +259,16 @@
             }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.% Pagado (año ref.)",
+            "id": "7edcd6d6-2f87-2153-e91a-7b579eff8eb3",
+            "order": 0
           }
         }
       ],
@@ -304,17 +302,6 @@
       "lineTrendVisual": [
         {
           "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F3A5F'"
-                    }
-                  }
-                }
-              }
-            },
             "lineShape": {
               "expr": {
                 "Literal": {

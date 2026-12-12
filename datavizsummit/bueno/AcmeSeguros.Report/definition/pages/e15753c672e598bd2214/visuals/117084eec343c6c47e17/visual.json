@@ -5,7 +5,7 @@
     "x": 1442,
     "y": 219,
     "z": 11000,
-    "height": 190,
+    "height": 230,
     "width": 446,
     "tabOrder": 11000
   },
@@ -192,29 +192,18 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "referenceLabelTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vs. año anterior'"
-                }
-              }
-            }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Días medios de cierre (año ref.)",
+            "id": "e87a301d-0fea-f3bc-95e8-4f2f7b272ea7",
+            "order": 0
           }
         }
       ],
@@ -239,7 +228,16 @@
             }
           },
           "selector": {
-            "id": "default"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "Medidas.Días medios de cierre (año ref.)",
+            "id": "e87a301d-0fea-f3bc-95e8-4f2f7b272ea7",
+            "order": 0
           }
         }
       ],
@@ -273,22 +271,6 @@
       "lineTrendVisual": [
         {
           "properties": {
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Tokens"
-                        }
-                      },
-                      "Property": "_Color Sentiment Warning Base"
-                    }
-                  }
-                }
-              }
-            },
             "lineShape": {
               "expr": {
                 "Literal": {

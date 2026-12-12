@@ -35,6 +35,11 @@ def hid(*parts):
     return hashlib.sha1("|".join(parts).encode()).hexdigest()[:20]
 
 
+def hid_uuid(*parts):
+    h = hashlib.sha1("|".join(parts).encode()).hexdigest()
+    return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:32]}"
+
+
 def lit(v):
     return {"expr": {"Literal": {"Value": v}}}
 
@@ -156,6 +161,8 @@ def title_box(page, rect):
 
 def navigator(page, rect):
     page.add("page_nav", rect, {"visualType": "pageNavigator"},
+             objects={"pages": [{"properties": {"showHiddenPages": boolean(False),
+                                                "showTooltipPages": boolean(False)}}]},
              vcos=vco(alt="Navegacion entre las tres paginas del reporte: Resumen, "
                           "Detalle de rechazos y Mantenimiento."))
 
@@ -192,7 +199,9 @@ def label_card(page, vid, rect, measure, label, alt):
 
 def kpi(page, vid, rect, base, label, color_measure, tips, alt):
     """KPI del año de referencia: valor, variación frente al año anterior (color semántico
-    del Excel) y tendencia mensual en la propia tarjeta."""
+    del Excel) y tendencia mensual en la propia tarjeta (necesita ~230 px de alto)."""
+    ref = {"data": [{"dataViewWildcard": {"matchingOption": 0}}],
+           "metadata": f"Medidas.{base} (año ref.)", "id": hid_uuid("ref", base), "order": 0}
     page.add(vid, rect, {"visualType": "cardVisual"},
              query={"queryState": {
                  "Data": {"projections": [mproj(f"{base} (año ref.)", label)]},
@@ -206,17 +215,16 @@ def kpi(page, vid, rect, base, label, color_measure, tips, alt):
                                                "color": fx_color(color_measure)},
                                 "selector": {"id": "default"}}],
                  "outline": [{"properties": {"show": boolean(False)}, "selector": {"id": "default"}}],
-                 "referenceLabel": [{"properties": {"value": {"expr": meas_field("Medidas", f"Var. {base}")}}}],
-                 "referenceLabelTitle": [{"properties": {"show": boolean(True),
-                                                         "titleText": s("vs. año anterior")},
-                                          "selector": {"id": "default"}}],
+                 # etiqueta de referencia: variacion frente al año anterior, color semantico del Excel.
+                 # El selector (comodin + metadata + id + order) es el que Power BI necesita para pintarla.
+                 "referenceLabel": [{"properties": {"value": {"expr": meas_field("Medidas", f"Var. {base}")}},
+                                     "selector": ref}],
                  "referenceLabelValue": [{"properties": {
                      "valueFontColor": {"solid": {"color": {"expr": meas_field("Medidas", f"Color Var. {base}")}}}},
-                     "selector": {"id": "default"}}],
+                     "selector": ref}],
                  "trendVisualLibrary": [{"properties": {"show": boolean(True), "chartType": s("line"),
                                                         "showTooltip": boolean(True)}}],
-                 "lineTrendVisual": [{"properties": {"lineColor": fx_color(color_measure),
-                                                     "lineShape": s("linear"),
+                 "lineTrendVisual": [{"properties": {"lineShape": s("linear"),
                                                      "fillArea": boolean(True),
                                                      "fillAreaTransparency": num(85)}}],
              },
@@ -237,12 +245,14 @@ def line_chart(page, vid, rect, title, cat, now, prev, color_now, color_prev, ti
                  "Y": {"projections": [mproj(now[0], now[1]), mproj(prev[0], prev[1])]},
                  "Tooltips": {"projections": [mproj(m, n) for m, n in tips]}}},
              objects={
+                 "dataPoint": [
+                     {"properties": {"fill": fx_color(color_now)},
+                      "selector": {"metadata": f"Medidas.{now[0]}"}},
+                     {"properties": {"fill": fx_color(color_prev)},
+                      "selector": {"metadata": f"Medidas.{prev[0]}"}}],
                  "lineStyles": [
                      {"properties": {"lineChartType": s("linear"), "strokeWidth": num(3)}},
-                     {"properties": {"strokeColor": fx_color(color_now)},
-                      "selector": {"metadata": f"Medidas.{now[0]}"}},
-                     {"properties": {"strokeColor": fx_color(color_prev), "strokeWidth": num(2),
-                                     "lineStyle": s("dashed")},
+                     {"properties": {"strokeWidth": num(2), "lineStyle": s("dashed")},
                       "selector": {"metadata": f"Medidas.{prev[0]}"}}],
                  "labels": [
                      {"properties": {"show": boolean(True)}},
@@ -349,7 +359,7 @@ def page1():
     title_box(p, region(1, 1, 9, 2))
     navigator(p, region(9, 1, 13, 2))
     filter_row(p)
-    kh = 190
+    kh = 230
     kx, _, kw, _ = region(1, 1, 13, 2)
     cw4 = round((kw - 3 * GUTTER) / 4)
     specs = [
@@ -439,18 +449,18 @@ def page3():
     p = Page("p3", "Mantenimiento", "Cómo se mantiene este reporte: un color, una sola fuente")
     title_box(p, region(1, 1, 9, 2))
     navigator(p, region(9, 1, 13, 2))
-    textbox(p, "text_source", band(1, 5, Y_FILTERS, 300),
+    textbox(p, "text_source", band(1, 5, Y_FILTERS, 160),
             "Una fuente de verdad. El color vive en el archivo del cliente (tres colores de "
             "marca y una tipografía). El build genera el tema, el Excel de tokens, las medidas "
             "y la documentación.", size="22px")
-    textbox(p, "text_routes", band(5, 9, Y_FILTERS, 300),
+    textbox(p, "text_routes", band(5, 9, Y_FILTERS, 160),
             "Dos vías. El Excel del Lakehouse cambia lo enlazado por fx al actualizar el "
             "modelo: barras, líneas, KPIs, variaciones y la matriz de rechazos. El tema cambia "
             "todo lo demás al aplicarlo.", size="22px")
-    textbox(p, "text_checklist", band(9, 13, Y_FILTERS, 300),
+    textbox(p, "text_checklist", band(9, 13, Y_FILTERS, 160),
             "Antes de publicar. Validación en PASSED, Excel y tema actualizados a la vez, "
             "reporte revisado página por página en Power BI Desktop.", size="22px")
-    y = Y_FILTERS + 300 + GUTTER
+    y = Y_FILTERS + 160 + GUTTER
     table(p, "token_table", band(1, 13, y, BOTTOM - y), "Tokens leídos del Lakehouse (Tokens.xlsx)", [
         ("col", "Tokens", "category", "Categoría"), ("col", "Tokens", "token_id", "Token"),
         ("col", "Tokens", "value", "Valor"), ("col", "Tokens", "tier", "Nivel")],

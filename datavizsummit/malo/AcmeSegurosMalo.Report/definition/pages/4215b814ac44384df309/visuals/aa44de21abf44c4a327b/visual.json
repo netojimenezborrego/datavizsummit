@@ -11,47 +11,27 @@
   },
   "visual": {
     "visualType": "pageNavigator",
-    "visualContainerObjects": {
-      "border": [
+    "objects": {
+      "pages": [
         {
           "properties": {
-            "show": {
+            "showHiddenPages": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#2F5597'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
+            "showTooltipPages": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "3D"
+                  "Value": "false"
                 }
               }
             }
           }
         }
-      ]
-    },
-    "objects": {
+      ],
       "text": [
         {
           "properties": {
@@ -139,6 +119,46 @@
           },
           "selector": {
             "id": "selected"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2F5597'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
           }
         }
       ]
