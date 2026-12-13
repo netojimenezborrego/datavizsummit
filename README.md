@@ -2,12 +2,15 @@
 
 Demo de Design System para Power BI con datos y marca ficticios ("Acme Seguros").
 
+Presentada en The DataViz Factor Expert Summit (13/12/2026), etiqueta `charla-dvf-2026-12`. **Para volver a darla, empieza por [CHARLA.md](CHARLA.md)**: montaje desde cero, ensayo, guion de la demo y lecciones aprendidas.
+
 ## Estructura
 
 | Carpeta | Contenido |
 |---|---|
 | `design-system/` | Generador DVF: un YAML por cliente produce tema, Excel de tokens, medidas DAX y documentación |
 | `design-system/guia-interactiva.html` | Guía paso a paso interactiva (ábrela en el navegador) |
+| `design-system/asistente.cmd` | Asistente de la demo: doble clic y ejecuta cada paso (build, tema, limpieza, git) con botones |
 | `design-system/clients/acme.yaml` | Marca ficticia de la demo |
 | `design-system/out/acme/` | Artefactos generados para Acme (no se editan a mano) |
 | `data/` | Generador del dataset sintético de siniestros (`python data/generate_dataset.py`) |
@@ -41,7 +44,8 @@ python3 scripts/make_bad_report.py    # reporte malo (a partir del bueno)
 
 - [x] Generador DVF copiado, sin datos de clientes reales.
 - [x] Marca Acme definida y tema validado.
-- [x] Dataset sintético de seguros (50.000 siniestros, 2024-2025).
+- [x] Dataset sintético de seguros (74.478 siniestros, de 2024 a noviembre de 2026).
 - [x] Modelo semántico y reporte bien organizado (generados y validados con `powerbi-report-author validate`).
 - [x] Reporte mal diseñado; el limpiador lo detecta en ensayo (`clean.py --client acme --report datavizsummit/malo`).
-- [ ] Prueba en Power BI Desktop y publicación en el workspace de trial.
+- [x] Probado en Power BI Desktop y sincronizado por Git con el workspace de trial.
+- [x] Charla presentada el 13/12/2026.
