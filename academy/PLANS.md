@@ -1,0 +1,11 @@
+# Plan de trabajo
+
+**Entorno confirmado por el estudiante:** `ws-neto-trial`, Fabric Trial FTL64, West Europe, Workspace Admin. Un workspace disponible; segundo posible, no asignado. No se presupone rol de tenant o capacidad. Pendientes: expiración y carpeta Git exacta. No bloquean documentación local; verificar expiración o vigencia antes de planificar ejecuciones dependientes de Trial y carpeta antes de versionar ítems nativos.
+
+**Método:** el estudiante implementa; el instructor plantea experimentos, revisa evidencias y ayuda con pistas. Cada ficha cubre contexto, objetivos, prerrequisitos, tiempo, requisitos, actividades, aceptación, pistas, validaciones, evidencias, referencias, alternativas, rendimiento/seguridad y recuperación cuando corresponda.
+
+**Organización:** formación en esta carpeta; ningún cambio a la demo. Definiciones nativas nuevas únicamente dentro del alcance Git comprobado, con prefijo `ACA_`; carpeta Fabric `Fabric_Academy` solo si compatible. Registrar nombre/tipo, ubicación, dependencias, configuración y método de reconstrucción por ítem. No incrustar IDs de entorno si se pueden resolver por configuración.
+
+**Recuperación:** conservar definiciones admitidas por Git o exportación autorizada, semilla y versión de datos, parámetros sin secretos, orden de carga y pruebas. En destino autorizado: comprobar capacidad y permisos; desplegar definiciones en orden; recrear conexiones, identidades, permisos, shortcuts y configuración no cubierta; regenerar datos; comparar recuentos, claves y consultas. No considerar Git copia de OneLake, ni simulación equivalente a DEV→TEST real.
+
+**Verificación oficial, 18/12/2026:** [novedades de Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new), [Deployment Pipelines](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines) y [Deployment Plans](https://learn.microsoft.com/en-us/fabric/cicd/deployment-plan/how-to-create-deployment-plan). Plans figura como Preview en Learn. La consulta no confirmó un anuncio específico fechado en diciembre de 2026 ni la disponibilidad de YAML en este tenant. Para LAB 26–27, contrastar fecha, formato y mecanismo de despliegue en documentación oficial y visibilidad en el workspace, sin cambiar ajustes.

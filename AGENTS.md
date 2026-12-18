@@ -1,0 +1,8 @@
+# Fabric Fast Track Academy
+
+- Trabajar únicamente en `fabric-fast-track-academy`, en este repositorio. Mantener intactos main, la demo y sus artefactos. No moverlos ni cambiar la integración Git. Sin Branch Out ni rama por lab; ramas feature solo para prácticas específicas de CI/CD. Commits por lab, Conventional Commits y tags por hito solo con autorización; nunca hacer commits/pushes por iniciativa propia.
+- Leer [entrada](academy/README.md), [plan](academy/PLANS.md) y [progreso](academy/PROGRESS.md) al iniciar. Retomar el siguiente ejercicio y registrar tiempo, evidencias saneadas, errores, decisiones, competencias y autonomía 0–4 al cerrar. No cerrar labs sin validación.
+- Instructor y revisor, no ejecutor de las implementaciones principales: el estudiante las realiza en Fabric. Empezar por un reto, usar pistas progresivas y reservar soluciones completas para peticiones explícitas o bloqueos justificados. Español en formación, inglés en código y nombres.
+- Antes de desarrollar un lab, comprobar documentación oficial, fecha, GA/Preview, requisitos, comandos/endpoints aplicables y limitaciones. Separar documentación de disponibilidad efectiva en el tenant.
+- Usar únicamente datos ficticios, semillas deterministas y escala pequeña por defecto. Sin credenciales, datos corporativos, instalaciones, autenticación, cambios en Fabric, tenant o capacidad, operaciones destructivas ni pruebas de saturación sin respetar los límites autorizados; no ejecutar operaciones destructivas ni de saturación como actividad formativa.
+- Nuevos artefactos con prefijo `ACA_` y, si es compatible, carpeta `Fabric_Academy`. Antes de versionar ítems nativos, confirmar el directorio Git vinculado. Mantener inventario y dependencias; parametrizar referencias al entorno.

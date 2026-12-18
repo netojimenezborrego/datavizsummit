@@ -1,0 +1,817 @@
+{
+    "updated_on":  "2026-12-18",
+    "next_lab":  "00",
+    "next_step":  "Revisar acceso y carpeta Git en el portal, sin cambios.",
+    "labs":  [
+                 {
+                     "id":  "00",
+                     "status":  "IN_PROGRESS",
+                     "minutes":  0,
+                     "evidence":  [
+                                      "Trial: fecha no visible en la consulta actual. El estudiante recuerda una lectura anterior de 11 días restantes, sin fecha de observación confirmada."
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+                                       "Tratar la vigencia como no confirmada y priorizar los ejercicios que requieren capacidad activa."
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "01",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "02",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "03",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "04",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "05",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "06",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "07",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "08",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "09",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "10",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "11",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "12",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "13",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "14",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "15",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "16",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "17",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "18",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "19",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "20",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "21",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "22",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "23",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "24",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "25",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "26",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "27",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "28",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "29",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "30",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "31",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "32",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "33",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "34",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "35",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "36",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "37",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "38",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "39",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "40",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "41",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "42",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "43",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 },
+                 {
+                     "id":  "44",
+                     "status":  "NOT_STARTED",
+                     "minutes":  0,
+                     "evidence":  [
+
+                                  ],
+                     "errors":  [
+
+                                ],
+                     "decisions":  [
+
+                                   ],
+                     "competencies":  [
+
+                                      ],
+                     "autonomy":  null
+                 }
+             ]
+}
